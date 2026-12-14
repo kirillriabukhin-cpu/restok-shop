@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ReStok_Shop — стрітвір і кросівки з Китаю (12–15 днів)</title>
+<style>
+  :root {
+    --bg: #040914;
+    --card: #091326;
+    --card2: #0d1b36;
+    --blue: #2575f5;
+    --blue2: #5aa2ff;
+    --text: #f4f8ff;
+    --muted: #8ea4c2;
+    --border: rgba(110, 174, 255, 0.22);
+    --orange: #e67e22;
+    --green: #2ecc71;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 2; }
+
+  .splash {
+    position: fixed; inset: 0; z-index: 999;
+    perspective: 1100px;
+    transform-style: preserve-3d;
+    background:
+      radial-gradient(ellipse at 50% 42%, rgba(45, 125, 255, 0.45), transparent 58%),
+      linear-gradient(180deg, #06142e 0%, #0b2452 48%, #030814 52%, #061530 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity .35s ease, transform .35s ease;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .splash::before {
+    content: "";
+    position: absolute;
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(90,162,255,.22), transparent 65%);
+    transform: translateZ(-120px);
+    pointer-events: none;
+  }
+  .splash-3d-stage {
+    --rx: 0deg;
+    --ry: 0deg;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform .18s ease-out;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 20px;
+  }
+  .splash.out {
+    opacity: 0;
+    transform: scale(1.08);
+    pointer-events: none;
+  }
+  .splash.hidden {
+    display: none !important;
+    pointer-events: none !important;
+  }
+  .splash-logo {
+    font-size: clamp(42px, 11vw, 76px);
+    font-weight: 900; line-height: 0.94; text-align: center; text-transform: uppercase;
+    color: #fff;
+    transform: translateZ(65px);
+    text-shadow:
+      0 2px 0 #2b7cff,
+      0 4px 0 #1f64d6,
+      0 6px 0 #174aa6,
+      0 8px 0 #103578,
+      0 22px 42px rgba(37,117,245,.88);
+    animation: splashFloat3d 3s ease-in-out infinite;
+  }
+  .splash-logo span {
+    display: block;
+    color: #5aa2ff;
+    transform: translateZ(25px);
+  }
+  .splash-line {
+    width: min(360px, 82vw); height: 3px; margin: 16px 0 10px;
+    transform: translateZ(40px);
+    background: linear-gradient(90deg, transparent, #8ec5ff, #ffffff, #8ec5ff, transparent);
+    box-shadow: 0 0 24px #5aa2ff, 0 0 48px #2575f5;
+  }
+  .splash-refl {
+    font-size: clamp(38px, 9.5vw, 66px);
+    font-weight: 900; line-height: 0.9; text-align: center; text-transform: uppercase;
+    transform: translateZ(15px) scaleY(-1);
+    background: linear-gradient(180deg, rgba(140,198,255,.35), transparent 75%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: blur(1.4px);
+  }
+  .splash-enter-btn {
+    margin-top: 26px;
+    transform: translateZ(50px);
+    font-size: 13px; font-weight: 800; color: #fff; letter-spacing: .1em; text-transform: uppercase;
+    padding: 10px 22px; border-radius: 999px;
+    background: linear-gradient(90deg, #2575f5, #4b96ff);
+    border: 1px solid rgba(142,197,255,.55);
+    box-shadow: 0 8px 24px rgba(37,117,245,.55);
+    cursor: pointer;
+  }
+  @keyframes splashFloat3d {
+    0%,100% { transform: translateZ(65px) translateY(0px) rotateZ(-1deg); }
+    50% { transform: translateZ(85px) translateY(-8px) rotateZ(1deg); }
+  }
+
+  .ticker {
+    position: relative; z-index: 10; background: #07142b;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap; overflow: hidden; padding: 6px 0; font-size: 11px; color: #cfe3ff;
+  }
+  .ticker span { display: inline-block; padding-left: 100%; animation: marq 28s linear infinite; }
+  @keyframes marq { 0%{transform:translateX(0)} 100%{transform:translateX(-100%)} }
+
+  .header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(4, 9, 20, 0.92); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .h-group { display: flex; align-items: center; gap: 8px; }
+  .icon-btn {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--card2);
+    color: #fff; font-size: 14px; display: grid; place-items: center; cursor: pointer;
+  }
+  .lang-pill {
+    padding: 6px 11px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--card2);
+    color: #fff; font-size: 11px; font-weight: 800; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .brand { font-size: 16px; font-weight: 900; letter-spacing: .03em; text-transform: uppercase; }
+  .brand span { color: var(--blue2); }
+
+  .container { position: relative; z-index: 5; max-width: 960px; margin: 0 auto; padding: 12px 14px 96px; }
+  .view { display: none; }
+  .view.active { display: block; animation: viewIn .35s ease; }
+  @keyframes viewIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero { text-align: center; padding: 8px 0 18px; }
+  .live-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 14px; border-radius: 999px;
+    background: var(--card2); border: 1px solid var(--border);
+    font-size: 12px; font-weight: 700; margin-bottom: 10px;
+  }
+  .green-dot { width: 8px; height: 8px; border-radius: 50%; background: #2ecc71; box-shadow: 0 0 8px #2ecc71; }
+  .now-pill {
+    display: inline-block; padding: 5px 12px; border-radius: 999px;
+    background: rgba(15, 36, 72, 0.8); border: 1px solid var(--border);
+    font-size: 11px; color: #cfe3ff; margin-bottom: 14px;
+  }
+  .hero-logo {
+    font-size: clamp(34px, 9.5vw, 58px); font-weight: 900; line-height: .94;
+    text-transform: uppercase; margin-bottom: 14px;
+    text-shadow: 0 3px 0 #1f64d6, 0 6px 0 #103578, 0 14px 30px rgba(37,117,245,.6);
+  }
+  .hero-logo span { display: block; color: var(--blue2); }
+
+  .seg-tabs {
+    display: inline-flex; padding: 4px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--border); margin-bottom: 16px;
+  }
+  .seg-btn {
+    border: none; background: transparent; color: #dcebff;
+    padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .seg-btn.active { background: #fff; color: #061327; }
+
+  .carousel {
+    background: radial-gradient(circle at 50% 45%, rgba(47,128,255,.22), rgba(9,19,38,.95));
+    border: 1px solid var(--border); border-radius: 22px; padding: 16px; margin-bottom: 16px; cursor: pointer;
+  }
+  .car-stage {
+    position: relative;
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .car-stage img { max-height: 100%; max-width: 100%; border-radius: 14px; object-fit: contain; }
+  .car-name { font-size: 15px; font-weight: 800; margin-bottom: 8px; }
+  .car-price {
+    display: inline-block; padding: 6px 16px; border-radius: 999px;
+    border: 1px solid rgba(130,185,255,.35); background: #050d1c; font-weight: 900; font-size: 15px;
+  }
+
+  .timer-row { display: flex; justify-content: center; gap: 8px; margin: 8px 0 12px; }
+  .t-box { width: 64px; padding: 9px 4px; border-radius: 14px; background: var(--card2); border: 1px solid var(--border); }
+  .t-num { font-size: 18px; font-weight: 900; }
+  .t-lbl { font-size: 11px; color: var(--muted); }
+
+  .drop-notify-wrap { margin-bottom: 16px; }
+  .drop-notify-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border-radius: 999px;
+    background: rgba(37, 117, 245, 0.16); border: 1px solid rgba(90, 162, 255, 0.45);
+    color: #cfe3ff; font-size: 12px; font-weight: 800; text-decoration: none;
+  }
+
+  .cta-row { display: flex; gap: 10px; justify-content: center; margin-bottom: 18px; }
+  .btn-main {
+    flex: 1; max-width: 210px; border: none; border-radius: 14px; padding: 13px 16px;
+    background: linear-gradient(90deg, #2575f5, #4b96ff); color: #fff; font-size: 14px; font-weight: 800; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .btn-dark {
+    flex: 1; max-width: 210px; border: 1px solid var(--border); border-radius: 14px; padding: 13px 16px;
+    background: var(--card2); color: #fff; font-size: 14px; font-weight: 800; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; text-align: left; }
+  .info-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px; }
+  .info-card h4 { font-size: 13px; font-weight: 800; margin-bottom: 4px; }
+  .info-card p { font-size: 11px; color: var(--muted); line-height: 1.35; }
+
+  .sec-head { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 12px; }
+  .sec-head h2 { font-size: 19px; font-weight: 900; display: flex; align-items: center; gap: 7px; }
+  .badge-top { background: var(--blue); font-size: 10px; padding: 3px 7px; border-radius: 6px; }
+  .link-blue { border: none; background: none; color: var(--blue2); font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; }
+
+  .swipe-box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px;
+  }
+
+  .reviews-scroll {
+    display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 18px;
+  }
+  .rev-card {
+    min-width: 245px; max-width: 260px; flex-shrink: 0;
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px;
+  }
+  .rev-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .rev-ttn {
+    font-size: 10px; font-weight: 800; color: #7ef29d;
+    background: rgba(46, 204, 113, 0.14); border: 1px solid rgba(46, 204, 113, 0.35);
+    padding: 2px 7px; border-radius: 999px;
+  }
+
+  .loyalty {
+    background: linear-gradient(145deg, #0d2147, #081329);
+    border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin: 18px 0;
+  }
+  .qr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .qr-card {
+    background: #fff; color: #061327; border-radius: 14px; padding: 12px 10px;
+    text-align: center; font-size: 11px; font-weight: 900; text-decoration: none;
+    display: block; transition: transform .15s ease;
+  }
+  .qr-card:active { transform: scale(.97); }
+
+  .faq { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; cursor: pointer; }
+  .faq-q { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; }
+  .faq-a { display: none; margin-top: 8px; font-size: 12px; color: #cfe3ff; line-height: 1.4; }
+  .faq.open .faq-a { display: block; }
+
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+  .chip {
+    border: 1px solid var(--border); background: var(--card); color: #dcebff;
+    padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; cursor: pointer;
+  }
+  .chip.active { background: #fff; color: #061327; border-color: #fff; }
+  .inp {
+    width: 100%; background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; color: #fff; padding: 10px 13px; font-size: 13px; margin-bottom: 10px; outline: none;
+  }
+  .inp:focus { border-color: var(--blue2); }
+
+  .ac-wrap { position: relative; }
+  .ac-list {
+    display: none;
+    position: absolute; left: 0; right: 0; top: calc(100% - 8px); z-index: 60;
+    background: #0d1f3d; border: 1px solid var(--blue2); border-radius: 12px;
+    max-height: 185px; overflow-y: auto; box-shadow: 0 12px 28px rgba(0,0,0,.55);
+  }
+  .ac-list.open { display: block; }
+  .ac-item {
+    padding: 9px 12px; font-size: 13px; border-bottom: 1px solid rgba(110,174,255,.12);
+    cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+  }
+  .ac-item:last-child { border-bottom: none; }
+  .ac-item:active, .ac-item:hover { background: rgba(37,117,245,.25); }
+  .ac-sub { font-size: 10px; color: var(--muted); }
+
+  .prod-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+  @media (min-width: 720px) { .prod-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  .card {
+    background: linear-gradient(180deg, #0f2142 0%, #081327 100%);
+    border: 1px solid var(--border); border-radius: 18px; padding: 8px;
+    display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
+  }
+  .thumb {
+    position: relative; aspect-ratio: 1/1.05; border-radius: 14px;
+    background: radial-gradient(circle at 50% 80%, rgba(47,128,255,.25), #060f20);
+    overflow: hidden; display: flex; align-items: center; justify-content: center;
+  }
+  .thumb img.full-photo { width: 100%; height: 100%; object-fit: cover; }
+  .thumb img.crop-photo { position: absolute; max-width: none; pointer-events: none; }
+  .stub { padding: 10px; text-align: center; color: #b7d6ff; font-size: 11px; font-weight: 700; }
+  .fav-btn {
+    position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.2); background: rgba(5,13,28,.8); color: #fff; font-size: 14px; cursor: pointer; z-index: 2;
+  }
+  .fav-btn.on { color: #ff5c8a; }
+  .cam-tag {
+    position: absolute; top: 8px; left: 8px; padding: 3px 7px; border-radius: 999px;
+    background: rgba(5,13,28,.82); border: 1px solid rgba(255,255,255,.2); font-size: 10px; font-weight: 700; z-index: 2;
+  }
+  .plus-btn {
+    position: absolute; right: 8px; bottom: 8px; width: 34px; height: 34px; border-radius: 50%;
+    border: none; background: var(--blue); color: #fff; font-size: 20px; cursor: pointer;
+    box-shadow: 0 6px 16px rgba(37,117,245,.55); z-index: 2;
+  }
+  .c-body { padding: 8px 3px 2px; }
+  .c-title { font-size: 13px; font-weight: 800; line-height: 1.25; }
+  .c-meta { font-size: 11px; color: var(--muted); margin: 3px 0 6px; }
+  .c-prices { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+  .c-price { font-size: 14px; font-weight: 900; }
+  .c-old { font-size: 11px; color: var(--muted); text-decoration: line-through; }
+  .b-new { background: var(--blue); color: #fff; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 5px; }
+  .b-low {
+    display: inline-block; margin-top: 4px; background: rgba(230,126,34,.2);
+    border: 1px solid rgba(230,126,34,.5); color: #f5b041; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 5px;
+  }
+
+  .nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    background: rgba(4, 9, 20, 0.96); border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(5, 1fr); padding: 7px 4px 11px;
+  }
+  .nav button {
+    position: relative; border: none; background: none; color: var(--muted);
+    font-size: 10px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
+  }
+  .nav button.active { color: #fff; }
+  .nav span.ico { font-size: 17px; }
+  .nav .cnt {
+    position: absolute; top: -2px; right: 20%; background: var(--blue); color: #fff;
+    font-size: 9px; font-weight: 800; min-width: 15px; height: 15px; border-radius: 999px; display: grid; place-items: center; padding: 0 3px;
+  }
+
+  .overlay {
+    display: none; position: fixed; inset: 0; z-index: 90;
+    background: rgba(2, 6, 15, 0.85); align-items: flex-end; justify-content: center; padding: 12px;
+  }
+  .overlay.center { align-items: center; }
+  .overlay.open { display: flex; }
+  .sheet {
+    width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+    background: #0a1830; border: 1px solid var(--border); border-radius: 22px; padding: 18px;
+  }
+  .sz-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+  .sz-btn {
+    border: 1px solid var(--border); background: #050e1f; color: #fff;
+    border-radius: 12px; padding: 10px 4px; font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .sz-btn.active, .sz-btn:hover { background: var(--blue); border-color: var(--blue2); }
+
+  .size-calc {
+    background: #061124; border: 1px solid var(--border); border-radius: 14px;
+    padding: 11px; margin: 10px 0;
+  }
+  .size-calc-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-top: 8px; }
+  .size-calc-row .inp { margin-bottom: 0; padding: 8px 10px; font-size: 12px; }
+
+  .fit-warn {
+    background: rgba(230, 126, 34, 0.14);
+    border: 1px solid rgba(245, 176, 65, 0.45);
+    color: #ffe0ad;
+    border-radius: 12px;
+    padding: 9px 11px;
+    font-size: 11px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  .tinder-card {
+    background: radial-gradient(circle at 50% 35%, rgba(47,128,255,.28), #071226);
+    border: 1px solid var(--blue2); border-radius: 20px; padding: 16px;
+    text-align: center; user-select: none; touch-action: pan-y;
+    transition: transform .22s ease, opacity .22s ease;
+  }
+  .tinder-img {
+    position: relative;
+    height: 210px; display: flex; align-items: center; justify-content: center;
+    background: #040b18; border-radius: 14px; overflow: hidden; margin-bottom: 12px;
+  }
+  .tinder-img img.full-photo { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .tinder-img img.crop-photo { position: absolute; max-width: none; pointer-events: none; }
+  .tinder-btns { display: flex; justify-content: center; gap: 14px; margin-top: 14px; }
+  .t-act {
+    flex: 1; padding: 12px; border-radius: 14px; font-size: 14px; font-weight: 900; cursor: pointer; border: none;
+  }
+  .t-no { background: rgba(231, 76, 60, 0.2); border: 1px solid rgba(231, 76, 60, 0.55); color: #ff8a7a; }
+  .t-yes { background: linear-gradient(90deg, #2575f5, #4b96ff); color: #fff; }
+
+  .cart-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px; margin-bottom: 8px;
+  }
+  .pay-opt {
+    border: 1px solid var(--border); background: var(--card); border-radius: 16px;
+    padding: 13px; margin-bottom: 10px; cursor: pointer;
+  }
+  .pay-opt.active { border-color: var(--blue2); background: rgba(37,117,245,.16); }
+
+  .combo-banner {
+    background: rgba(46, 204, 113, 0.14); border: 1px solid rgba(46, 204, 113, 0.45);
+    color: #9ff7ba; border-radius: 12px; padding: 9px 12px; font-size: 12px; font-weight: 700; margin-bottom: 10px;
+  }
+  .rem-calc {
+    background: #071733; border: 1px solid rgba(90, 162, 255, 0.35);
+    border-radius: 12px; padding: 9px 12px; font-size: 11px; color: #cfe3ff; margin-bottom: 12px;
+  }
+  .promo-row { display: flex; gap: 8px; margin-bottom: 12px; }
+  .promo-row .inp { margin-bottom: 0; }
+
+  .order-box {
+    margin-top: 14px;
+    background: #0b2147;
+    border: 1px solid var(--blue2);
+    border-radius: 16px;
+    padding: 14px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .order-title {
+    font-size: 15px;
+    font-weight: 900;
+    color: #9be7ff;
+    margin-bottom: 6px;
+  }
+  .err-note {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(230, 126, 34, 0.16);
+    border: 1px solid rgba(245, 176, 65, 0.45);
+    color: #ffd699;
+    font-size: 11px;
+    word-break: break-word;
+  }
+  .order-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .toast {
+    position: fixed; left: 16px; right: 16px; bottom: 72px; max-width: 440px; margin: 0 auto; z-index: 120;
+    background: #0e244a; border: 1px solid var(--blue2); border-radius: 14px; padding: 11px 14px;
+    font-size: 12px; display: none; align-items: center; gap: 8px;
+  }
+  .toast.show { display: flex; }
+</style>
+</head>
+<body>
+
+  <div class="splash" id="splash">
+    <div class="splash-3d-stage" id="splashStage">
+      <div class="splash-logo">RESTOK<span>SHOP</span></div>
+      <div class="splash-line"></div>
+      <div class="splash-refl">RESTOK SHOP</div>
+      <button class="splash-enter-btn" id="enterShopBtn" type="button">Увійти в магазин →</button>
+    </div>
+  </div>
+
+  <canvas id="snow"></canvas>
+
+  <div class="ticker">
+    <span>❄ Доставка з Китаю 12–15 днів • Передплата 50% від вартості товару • У Китаї часто маломірить ~на 0.5 розміру (не на всіх моделях) • Одяг S–XL, взуття 38–46 • Комплект -5% ❄</span>
+  </div>
+
+  <header class="header">
+    <div class="h-group">
+      <button class="icon-btn" id="menuBtn" type="button">☰</button>
+      <button class="lang-pill" id="splashBtn" type="button">✨ 3D Вхід</button>
+    </div>
+    <div class="brand">RESTOK<span>SHOP</span></div>
+    <div class="h-group">
+      <a class="lang-pill" href="https://t.me/ReStok_Shop" target="_blank" rel="noopener noreferrer">✈ TG</a>
+      <button class="icon-btn" id="searchTopBtn" type="button">🔍</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="view active" id="v-home">
+      <div class="hero">
+        <div class="live-badge"><span class="green-dot"></span> <span id="totalModelsTxt">228 моделей доступно до замовлення</span></div><br>
+        <div class="now-pill" id="nowTicker">Щойно в дропі: Air force custom — червоно-жовті шнурки • 38–46</div>
+        <div class="hero-logo">RESTOK<span>SHOP</span></div>
+
+        <div class="seg-tabs" id="heroSeg">
+          <button class="seg-btn active" data-seg="clothes" type="button">Одяг</button>
+          <button class="seg-btn" data-seg="shoes" type="button">Кросівки</button>
+          <button class="seg-btn" data-seg="acc" type="button">Аксесуари</button>
+        </div>
+
+        <div class="carousel" id="carouselBox">
+          <div class="car-stage" id="carStage"></div>
+          <div class="car-name" id="carName"></div>
+          <div class="car-price" id="carPrice"></div>
+        </div>
+
+        <div style="font-size:12px;color:var(--muted)">Наступний дроп через</div>
+        <div class="timer-row">
+          <div class="t-box"><div class="t-num" id="tD">01</div><div class="t-lbl">днів</div></div>
+          <div class="t-box"><div class="t-num" id="tH">00</div><div class="t-lbl">год</div></div>
+          <div class="t-box"><div class="t-num" id="tM">26</div><div class="t-lbl">хв</div></div>
+          <div class="t-box"><div class="t-num" id="tS">38</div><div class="t-lbl">сек</div></div>
+        </div>
+
+        <div class="drop-notify-wrap">
+          <a class="drop-notify-btn" href="https://t.me/ReStok_Shop" target="_blank" rel="noopener noreferrer">🔔 Нагадати про дроп у неділю в Telegram</a>
+        </div>
+
+        <div class="cta-row">
+          <button class="btn-main" id="btnToCat" type="button">Дивитись каталог</button>
+          <button class="btn-dark" id="btnToDrop" type="button">Новий дроп →</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card"><h4>✈️ Доставка з Китаю 12–15 днів</h4><p>Пряма доставка в Україну та передача на Нову Пошту</p></div>
+          <div class="info-card"><h4>💳 Передплата 50%</h4><p>Сплачуєте половину вартості, решту — при отриманні</p></div>
+          <div class="info-card"><h4>📐 Маломірність у Китаї</h4><p>В основному маломірить ~на 0.5 розміру, але не на всіх моделях — звіряйте посадку</p></div>
+          <div class="info-card"><h4>🔄 Обмін 14 днів</h4><p>Не підійшов розмір? Замінимо без проблем</p></div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2>Обери своє</h2>
+        <button class="link-blue" id="allFromSwipe" type="button">Весь каталог →</button>
+      </div>
+      <div class="swipe-box">
+        <div>
+          <span class="b-new">ТІНДЕР-ПІДБІР</span>
+          <div style="font-size:16px;font-weight:900;margin:6px 0 4px">Обери свій стиль свайпами</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Свайпай вправо або вліво — у кінці отримаєш свій «Лут із дропу» та зможеш додати все в кошик.</div>
+          <button class="btn-main" style="padding:9px 16px;font-size:12px" id="openSwipeBtn" type="button">Запустити свайпер →</button>
+        </div>
+        <div style="font-size:44px">🔥</div>
+      </div>
+
+      <div class="sec-head">
+        <h2>Хіти продажів <span class="badge-top">TOP</span></h2>
+        <button class="link-blue" id="allFromHits" type="button">Весь каталог →</button>
+      </div>
+      <div class="prod-grid" id="hitsGrid"></div>
+
+      <div class="sec-head">
+        <h2>Останні замовлення та відгуки</h2>
+        <a class="link-blue" href="https://t.me/ReStok_Shop" target="_blank" rel="noopener noreferrer">Більше в TG →</a>
+      </div>
+      <div class="reviews-scroll">
+        <div class="rev-card">
+          <div class="rev-top"><strong style="font-size:12px">Олександр • Київ</strong><span class="rev-ttn">ТТН доставлено ✓</span></div>
+          <p style="font-size:11px;color:#cfe3ff;line-height:1.4">Замовляв Moncler puffer (L) з передплатою 50%. Приїхав за 13 днів, якість топ, фурнітура 1:1.</p>
+        </div>
+        <div class="rev-card">
+          <div class="rev-top"><strong style="font-size:12px">Максим • Одеса</strong><span class="rev-ttn">ТТН доставлено ✓</span></div>
+          <p style="font-size:11px;color:#cfe3ff;line-height:1.4">Брав Lanvin Curb (43) і худі Gucci. Отримав знижку -5% за комплект, доїхало за 14 днів на НП №14.</p>
+        </div>
+        <div class="rev-card">
+          <div class="rev-top"><strong style="font-size:12px">Денис • Львів</strong><span class="rev-ttn">ТТН доставлено ✓</span></div>
+          <p style="font-size:11px;color:#cfe3ff;line-height:1.4">Canada Goose сів ідеально за підбором зросту/ваги. Другу половину сплатив вже на пошті.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:8px">
+        <div class="info-card"><div id="statCount" style="font-size:22px;font-weight:900">228</div><p>брендів та позицій доступно до замовлення</p></div>
+        <div class="info-card"><div style="font-size:22px;font-weight:900">12–15</div><p>днів доставка з Китаю</p></div>
+      </div>
+
+      <div class="loyalty">
+        <span class="b-new">ДЛЯ ЗАРЕЄСТРОВАНИХ</span>
+        <h3 style="margin:8px 0 6px">Картка клієнта -5%</h3>
+        <p style="font-size:12px;color:var(--muted);line-height:1.4">Зареєструйтесь і зробіть перше замовлення: ми покладемо фізичну картку в посилку разом із речами. З нею ваше наступне замовлення буде на 5% дешевше.</p>
+        <div class="qr-grid">
+          <a class="qr-card" href="https://t.me/ReStok_Shop" target="_blank" rel="noopener noreferrer">
+            📲 TELEGRAM<br><span style="font-size:10px;color:#2575f5">t.me/ReStok_Shop</span>
+          </a>
+          <a class="qr-card" href="https://www.tiktok.com/@restok_shop2" target="_blank" rel="noopener noreferrer">
+            🎵 TIKTOK<br><span style="font-size:10px;color:#2575f5">@restok_shop2</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sec-head"><h2>Як замовити</h2></div>
+      <div class="grid-2">
+        <div class="info-card"><strong style="color:var(--blue2);font-size:20px">1</strong><h4>Оберіть розмір</h4><p>Одяг S–XL, взуття 38–46 — враховуйте маломірність ~0.5</p></div>
+        <div class="info-card"><strong style="color:var(--blue2);font-size:20px">2</strong><h4>Вкажіть місто та НП</h4><p>Зручний пошук міста й відділення</p></div>
+        <div class="info-card"><strong style="color:var(--blue2);font-size:20px">3</strong><h4>Оплатіть 50% або 100%</h4><p>Половина суми одразу на Банку або карту</p></div>
+        <div class="info-card"><strong style="color:var(--blue2);font-size:20px">4</strong><h4>Отримайте за 12–15 днів</h4><p>Доставка з Китаю та ТТН Нової Пошти</p></div>
+      </div>
+
+      <div class="sec-head"><h2>Питання та відповіді</h2></div>
+      <div class="faq open">
+        <div class="faq-q"><span>Як працює передплата 50%?</span><span>−</span></div>
+        <div class="faq-a">Ви переказуєте 50% від вартості замовлення на Банку Монобанк або на карту. Решту 50% оплачуєте при отриманні на Новій Пошті або можете сплатити всю суму одразу.</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q"><span>Чи маломірять речі з Китаю?</span><span>+</span></div>
+        <div class="faq-a">Так, у Китаї багато моделей в основному маломірять приблизно на пів розміру (0.5), але це залежить від конкретної моделі — не на всіх позиціях так. Якщо вагаєтесь між розмірами, краще уточнити посадку перед оплатою.</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q"><span>Скільки триває доставка з Китаю?</span><span>+</span></div>
+        <div class="faq-a">Доставка з Китаю займає 12–15 днів. Після прибуття в Україну посилка їде на ваше відділення або поштомат Нової Пошти, а ТТН приходить вам у повідомленні.</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q"><span>Чи можна обміняти розмір?</span><span>+</span></div>
+        <div class="faq-a">Так, обмін або повернення протягом 14 днів після отримання.</div>
+      </div>
+    </section>
+
+    <section class="view" id="v-catalog">
+      <div class="sec-head" style="margin-top:4px">
+        <h2>Каталог <span id="catCnt" style="font-size:13px;color:var(--muted)"></span></h2>
+      </div>
+      <div class="chips" id="catChips">
+        <button class="chip active" data-c="all">Усе</button>
+        <button class="chip" data-c="drop">🔴 Дроп</button>
+        <button class="chip" data-c="outerwear">Пуховики / куртки</button>
+        <button class="chip" data-c="hoodie">Худі / світшоти</button>
+        <button class="chip" data-c="pants">Штани / джинси</button>
+        <button class="chip" data-c="shoes">Кросівки / взуття</button>
+        <button class="chip" data-c="acc">Аксесуари</button>
+      </div>
+      <div class="chips" id="priceChips">
+        <button class="chip active" data-pr="all">Будь-яка ціна</button>
+        <button class="chip" data-pr="low">До 3 000 ₴</button>
+        <button class="chip" data-pr="mid">3 000 – 4 500 ₴</button>
+        <button class="chip" data-pr="high">4 500+ ₴</button>
+      </div>
+      <input class="inp" id="searchInp" type="search" placeholder="Пошук: Moncler, Stone Island, Balenciaga, Jordan..." />
+      <div class="prod-grid" id="catGrid"></div>
+    </section>
+
+    <section class="view" id="v-fav">
+      <div class="sec-head" style="margin-top:4px"><h2>Обране</h2></div>
+      <div class="prod-grid" id="favGrid"></div>
+    </section>
+
+    <section class="view" id="v-cart">
+      <div class="sec-head" style="margin-top:4px"><h2>Кошик</h2></div>
+      <div id="cartItems"></div>
+
+      <div id="checkoutBox" style="display:none;margin-top:14px">
+        <div class="fit-warn">
+          ⚠️ <strong>Важливо щодо розміру:</strong> речі з Китаю в основному маломірять приблизно на <strong>0.5 розміру</strong>, але не на всіх моделях. Звірте обраний розмір перед оплатою 50%.
+        </div>
+
+        <div id="comboBanner" class="combo-banner" style="display:none"></div>
+
+        <div class="promo-row">
+          <input class="inp" id="promoInp" placeholder="Промокод (напр. TIKTOK5 або RESTOK)" />
+          <button class="btn-dark" id="applyPromoBtn" type="button" style="max-width:120px;padding:10px 12px;font-size:12px">Застосувати</button>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:900;margin-bottom:4px">
+          <span>Разом</span>
+          <span id="cartSum">0 ₴</span>
+        </div>
+        <div id="discountLine" style="font-size:11px;color:#7ef29d;margin-bottom:4px;display:none"></div>
+        <div id="remCalcBox" class="rem-calc"></div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:14px">Доставка з Китаю 12–15 днів. Зараз сплачуєте 50% від суми або повну вартість — на Банку Монобанк або на карту.</div>
+
+        <h4 style="margin-bottom:8px">Контакти</h4>
+        <input class="inp" id="cLast" placeholder="Прізвище *" />
+        <input class="inp" id="cFirst" placeholder="Ім'я *" />
+        <input class="inp" id="cPhone" placeholder="+380 XX XXX XX XX *" />
+
+        <h4 style="margin:12px 0 8px">Доставка (Китай → Нова Пошта, 12–15 днів)</h4>
+        <div class="chips" id="delChips">
+          <button class="chip active" data-d="Відділення НП">📦 Відділення</button>
+          <button class="chip" data-d="Поштомат НП">🗄 Поштомат</button>
+          <button class="chip" data-d="Кур'єр НП">🚚 Кур'єр</button>
+        </div>
+
+        <div class="ac-wrap">
+          <input class="inp" id="cCity" autocomplete="off" placeholder="Місто: почніть вводити (Одеса, Київ, Львів...) *" />
+          <div class="ac-list" id="cityAc"></div>
+        </div>
+
+        <div class="ac-wrap">
+          <input class="inp" id="cBranch" autocomplete="off" placeholder="Відділення / поштомат НП: почніть вводити номер або адресу *" />
+          <div class="ac-list" id="branchAc"></div>
+        </div>
+
+        <h4 style="margin:12px 0 8px">Спосіб і сума оплати</h4>
+        <div class="pay-opt active" data-pay="prepay">
+          <div style="display:flex;justify-content:space-between;font-weight:900;font-size:14px">
+            <span>🔘 Передплата 50% (пів ціни)</span>
+            <span id="halfPaySum">0 ₴</span>
+          </div>
+          <p style="font-size:11px;color:var(--muted);margin-top:4px">Решту 50% оплачуєте при отриманні на Новій Пошті.</p>
+        </div>
+
+        <div class="pay-opt" data-pay="full">
+          <div style="display:flex;justify-content:space-between;font-weight:900;font-size:14px">
+            <span>⚪ Повна оплата (100%)</span>
+            <span id="fullPaySum">0 ₴</span>
+          </div>
+          <p style="font-size:11px;color:var(--muted);margin-top:4px">Оплата всієї суми одразу на Банку або карту.</p>
+        </div>
+
+        <div class="info-card" style="margin-bottom:10px">
+          <h4>🏺 Банка Монобанк та картка</h4>
+          <p style="margin-top:4px">Банка: <a href="https://send.monobank.ua/jar/APRBp5cK7D" target="_blank" rel="noopener noreferrer" style="color:var(--blue2);font-weight:800">send.monobank.ua/jar/APRBp5cK7D</a></p>
+          <p style="margin-top:4px">Картка: <strong id="cardNumberTxt" style="color:#fff">4441114438632257</strong></p>
+          <div class="order-actions">
+            <a class="lang-pill" href="https://send.monobank.ua/jar/APRBp5cK7D" target="_blank" rel="noopener noreferrer">🏺 Відкрити Банку</a>
+            <button class="lang-pill" id="copyCardBtn" type="button">📋 Копіювати картку</button>
+          </div>
+        </div>
+
+        <input class="inp" id="cComment" placeholder="Коментар до замовлення (необов'язково)" />
+        <button class="btn-main" id="paySubmitBtn" type="button" style="max-width:100%;width:100%">Оплатити 50%</button>
+      </div>
+
+      <div id="orderMsg" class="order-box" style="display:none"></div>
+    </section>
+
+    <section class="view" id="v-profile">
+      <div class="sec-head" style="margin-top:4px"><h2>Особистий кабінет</h2></div>
+      <div class="info-card" style="margin-bottom:12px">
+        <span class="b-new">КАРТКА КЛІЄНТА -5%</span>
+        <h3 style="margin:6px 0">Реєстрація та вхід</h3>
+        <p style="margin-bottom:10px">Без пароля й email: вхід за номером телефону.</p>
+        <input class="inp" id="pPhone" placeholder="+380" />
+        <input class="inp" id="pName" placeholder="Ім'я та прізвище: як вас звати?" />
+        <input class="inp" id="pCity" placeholder="Місто та відділення НП за замовчуванням" />
+        <button class="btn-main" id="saveProf" type="button" style="max-width:100%;width:100%">Зберегти профіль</button>
+      </div>
+      <h4 style="margin-bottom:8px">Історія замовлень</h4>
+      <div id="ordersBox"></div>
+    </section>
+  </main>
+
+  <nav class="nav" id="bottomNav">
+    <button class="active" data-v="home"><span class="ico">⌂</span><span>Головна</span></button>
+    <button data-v="catalog"><span class="ico">🔍</span><span>Каталог</span></button>
+    <button data-v="fav"><span class="ico">♡</span><span>Обране</span><span class="cnt" id="bFav">0</span></button>
+    <button data-v="cart"><span class="ico">🛍</span><span>Кошик</span><span class="cnt" id="bCart">0</span></button>
+    <button data-v="profile"><span class="ico">👤</span><span>Профіль</span></button>
+  </nav>
+
+  <div class="overlay" id="szOverlay">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div id="szTitle" style="font-weight:900;font-size:15px"></div>
+          <div id="szSub" style="font-size:12px;color:var(--muted)"></div>
+        </div>
+        <button class="icon-btn" id="closeSz">✕</button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-top:12px">У Китаї часто маломірить ~на 0.5 розміру (не на всіх моделях). Оберіть розмір для кошика:</p>
+      <div class="sz-grid" id="szGrid"></div>
+      <button class="btn-dark" id="szDetailBtn" type="button" style="max-width:100%;width:100%">Детальніше про товар + підбір розміру</button>
+    </div>
+  </div>
+
+  <div class="overlay center" id="itemOverlay">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+        <div>
+          <div style="font-size:11px;color:var(--muted)" id="dArt"></div>
+          <div style="font-size:18px;font-weight:900" id="dName"></div>
+          <div style="font-size:12px;color:var(--muted)" id="dColor"></div>
+        </div>
+        <button class="icon-btn" id="closeItem">✕</button>
+      </div>
+      <div id="dImgBox" style="position:relative;height:220px;border-radius:16px;background:#050e1f;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div>
+          <div style="font-size:22px;font-weight:900" id="dPrice"></div>
+          <div style="font-size:11px;color:#9be7ff" id="dHalfPrice"></div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="lang-pill" id="dShareBtn" type="button">📤 Поділитись</button>
+          <label class="lang-pill" style="cursor:pointer">📷 Фото<input type="file" id="dFile" accept="image/*" multiple hidden /></label>
+          <button class="lang-pill" id="dClear" type="button">Скинути</button>
+        </div>
+      </div>
+
+      <div class="fit-warn">
+        📐 <strong>Зверніть увагу:</strong> у Китаї моделі в основному маломірять приблизно на <strong>0.5 розміру</strong>, але не на всіх позиціях. Якщо сумніваєтесь — краще врахувати це при виборі.
+      </div>
+
+      <div class="size-calc">
+        <div style="font-size:12px;font-weight:800">📏 Підібрати розмір за зростом і вагою</div>
+        <div class="size-calc-row">
+          <input class="inp" id="calcHeight" type="number" placeholder="Зріст (см), напр. 178" />
+          <input class="inp" id="calcWeight" type="number" placeholder="Вага (кг), напр. 72" />
+          <button class="btn-dark" id="calcSizeBtn" type="button" style="padding:8px 12px;font-size:12px">Підібрати</button>
+        </div>
+        <div id="calcSizeRes" style="font-size:11px;color:#9be7ff;margin-top:6px;display:none"></div>
+      </div>
+
+      <div class="sz-grid" id="dSizes"></div>
+      <button class="btn-main" id="dAddBtn" type="button" style="max-width:100%;width:100%">Обрати розмір та додати в кошик</button>
+    </div>
+  </div>
+
+  <div class="overlay center" id="tinderOverlay">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div>
+          <div style="font-size:16px;font-weight:900">🔥 Обери свій стиль</div>
+          <div style="font-size:11px;color:var(--muted)" id="tinderProgress">Свайпай вправо — подобається, вліво — далі</div>
+        </div>
+        <button class="icon-btn" id="closeTinder" type="button">✕</button>
+      </div>
+      <div id="tinderBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"><span style="width:8px;height:8px;border-radius:50%;background:#4b96ff"></span><span id="toastTxt"></span></div>
+
+<script>
+(() => {
+  const CONFIG = {
+    TELEGRAM_BOT_TOKEN: "9140837650:AAEpv4a7OGxM6ShxFAN-DQKMYbcWWy2YVys",
+    TELEGRAM_CHAT_ID: "5136677107",
+    TELEGRAM_URL: "https://t.me/ReStok_Shop",
+    BOT_URL: "https://t.me/ReStokShop_bot",
+    TIKTOK_URL: "https://www.tiktok.com/@restok_shop2",
+    PAYMENT_LINK: "https://send.monobank.ua/jar/APRBp5cK7D",
+    CARD_NUMBER: "4441114438632257"
+  };
+
+  const CLOTHES_SIZES = ["S", "M", "L", "XL"];
+  const SHOES_SIZES = ["38", "39", "40", "41", "42", "43", "44", "45", "46"];
+
+  const UA_CITIES = [
+    { name: "Київ", region: "Київська обл." },
+    { name: "Одеса", region: "Одеська обл." },
+    { name: "Львів", region: "Львівська обл." },
+    { name: "Харків", region: "Харківська обл." },
+    { name: "Дніпро", region: "Дніпропетровська обл." },
+    { name: "Запоріжжя", region: "Запорізька обл." },
+    { name: "Вінниця", region: "Вінницька обл." },
+    { name: "Полтава", region: "Полтавська обл." },
+    { name: "Миколаїв", region: "Миколаївська обл." },
+    { name: "Черкаси", region: "Черкаська обл." },
+    { name: "Хмельницький", region: "Хмельницька обл." },
+    { name: "Житомир", region: "Житомирська обл." },
+    { name: "Суми", region: "Сумська обл." },
+    { name: "Рівне", region: "Рівненська обл." },
+    { name: "Івано-Франківськ", region: "Івано-Франківська обл." },
+    { name: "Тернопіль", region: "Тернопільська обл." },
+    { name: "Луцьк", region: "Волинська обл." },
+    { name: "Чернівці", region: "Чернівецька обл." },
+    { name: "Ужгород", region: "Закарпатська обл." },
+    { name: "Кропивницький", region: "Кіровоградська обл." },
+    { name: "Чернігів", region: "Чернігівська обл." },
+    { name: "Кривий Ріг", region: "Дніпропетровська обл." },
+    { name: "Кременчук", region: "Полтавська обл." },
+    { name: "Біла Церква", region: "Київська обл." },
+    { name: "Чорноморськ", region: "Одеська обл." },
+    { name: "Ізмаїл", region: "Одеська обл." },
+    { name: "Бровари", region: "Київська обл." },
+    { name: "Ірпінь", region: "Київська обл." }
+  ];
+
+  const NP_BRANCH_TEMPLATES = [
+    "Відділення №1 (центральне вантажне)",
+    "Відділення №2 (до 30 кг)",
+    "Відділення №3 (до 30 кг)",
+    "Відділення №4 (до 30 кг)",
+    "Відділення №5 (до 30 кг)",
+    "Відділення №7 (до 30 кг)",
+    "Відділення №10 (до 30 кг)",
+    "Відділення №12 (до 30 кг)",
+    "Відділення №14 (до 30 кг)",
+    "Відділення №15 (до 30 кг)",
+    "Відділення №18 (до 30 кг)",
+    "Відділення №20 (до 30 кг)",
+    "Відділення №25 (до 30 кг)",
+    "Відділення №30 (до 30 кг)",
+    "Поштомат №101 (цілодобовий)",
+    "Поштомат №205 (біля ТРЦ)",
+    "Поштомат №312 (біля супермаркету)",
+    "Поштомат №504 (у під'їзді / ЖК)",
+    "Кур'єрська доставка Нової Пошти за адресою"
+  ];
+
+  const PROMO_CODES = {
+    TIKTOK5: { pct: 5, label: "TikTok -5%" },
+    RESTOK: { pct: 5, label: "ReStok -5%" },
+    DROP10: { pct: 10, label: "Дроп -10%" }
+  };
+
+  const RAW_PRODUCTS = [
+    { id: 1, art: "RS-2101", name: "Air force custom", color: "червоно-жовті шнурки", cat: "shoes", seg: "shoes", price: 3499, drop: true, soldOut: false },
+    { id: 2, art: "RS-2102", name: "Air force custom", color: "чорні з білими шнурками", cat: "shoes", seg: "shoes", price: 3499, soldOut: true },
+    { id: 3, art: "RS-2103", name: "Air force custom", color: "чорні з плетеними шнурками", cat: "shoes", seg: "shoes", price: 3499, soldOut: true },
+    { id: 4, art: "RS-2104", name: "Alyx X Moncler puffer", color: "хакі / коричневий", cat: "outerwear", seg: "clothes", price: 3750, drop: true, soldOut: false },
+    { id: 5, art: "RS-2105", name: "Alyx x Moncler puffer", color: "чорний глянцевий", cat: "outerwear", seg: "clothes", price: 3499, drop: true, soldOut: false },
+    { id: 6, art: "RS-2106", name: "Alyx X Moncler puffer", color: "чорний", cat: "outerwear", seg: "clothes", price: 3499, soldOut: false },
+    { id: 7, art: "RS-2107", name: "Amiri hoodie", color: "хакі / коричневий", cat: "hoodie", seg: "clothes", price: 2100, drop: true, soldOut: false },
+    { id: 8, art: "RS-2108", name: "Amiri hoodie", color: "з пальмами на рукавах", cat: "hoodie", seg: "clothes", price: 2200, old: 2699, disc: "-18%", soldOut: true },
+    { id: 9, art: "RS-2109", name: "Amiri hoodie", color: "сірий", cat: "hoodie", seg: "clothes", price: 1600, old: 1999, disc: "-20%", soldOut: true },
+    { id: 10, art: "RS-2110", name: "Amiri hoodie", color: "хакі / коричневий v2", cat: "hoodie", seg: "clothes", price: 1999, old: 2300, disc: "-13%", soldOut: true },
+    { id: 11, art: "RS-2111", name: "Amiri Hoodie", color: "чорний", cat: "hoodie", seg: "clothes", price: 2200, drop: true, hit: true, soldOut: false },
+    { id: 12, art: "RS-2112", name: "Amiri Jeans", color: "світлий з розрізами", cat: "pants", seg: "clothes", price: 2400, drop: true, soldOut: false },
+    { id: 13, art: "RS-2113", name: "Amiri MA1", color: "чорний", cat: "shoes", seg: "shoes", price: 3650, soldOut: true },
+    { id: 14, art: "RS-2114", name: "Amiri MA1", color: "чорно-білий", cat: "shoes", seg: "shoes", price: 3650, drop: true, hit: true, soldOut: false },
+    { id: 15, art: "RS-2115", name: "Amiri Runner", color: "чорний з жовтою підошвою", cat: "shoes", seg: "shoes", price: 4200, old: 4499, disc: "-7%", soldOut: true },
+    { id: 16, art: "RS-2116", name: "Amiri Slim Jeans", color: "чорний", cat: "pants", seg: "clothes", price: 2400, drop: true, soldOut: false },
+    { id: 17, art: "RS-2117", name: "Asics gel nyc", color: "темний", cat: "shoes", seg: "shoes", price: 1999, old: 2750, disc: "-27%", soldOut: true },
+    { id: 18, art: "RS-2118", name: "Asics Gel-Kayano 14", color: "бежево-білий", cat: "shoes", seg: "shoes", price: 2400, old: 2999, disc: "-20%", soldOut: true },
+    { id: 19, art: "RS-2119", name: "Balenciaga zip-hoodie", color: "бежевий", cat: "hoodie", seg: "clothes", price: 2450, drop: true, hit: true, soldOut: false },
+    { id: 20, art: "RS-2120", name: "Balenciaga sweatshirt", color: "бежево-білий", cat: "hoodie", seg: "clothes", price: 1999, old: 2500, disc: "-20%", soldOut: true },
+    { id: 21, art: "RS-2121", name: "Balenciaga Pants", color: "чорний", cat: "pants", seg: "clothes", price: 2199, soldOut: true },
+    { id: 22, art: "RS-2122", name: "Balenciaga Runner", color: "біло-чорний", cat: "shoes", seg: "shoes", price: 4500, old: 4999, disc: "-10%", soldOut: true },
+    { id: 23, art: "RS-2123", name: "Balenciaga Runner", color: "чорний", cat: "shoes", seg: "shoes", price: 4750, drop: true, hit: true, soldOut: false },
+    { id: 24, art: "RS-2124", name: "Balenciaga Runner", color: "чорний v2", cat: "shoes", seg: "shoes", price: 4500, old: 4999, disc: "-10%", soldOut: true },
+    { id: 25, art: "RS-2125", name: "Balenciaga Strike Boots", color: "чорний", cat: "shoes", seg: "shoes", price: 5499, soldOut: true },
+    { id: 26, art: "RS-2126", name: "Balenciaga Track", color: "чорний", cat: "shoes", seg: "shoes", price: 4750, soldOut: true },
+    { id: 27, art: "RS-2127", name: "Balenciaga Track", color: "чорно-білий", cat: "shoes", seg: "shoes", price: 4300, old: 4750, disc: "-9%", soldOut: true },
+    { id: 28, art: "RS-2128", name: "Balenciaga Track", color: "блакитно-червоний", cat: "shoes", seg: "shoes", price: 4300, old: 4750, disc: "-9%", soldOut: true },
+    { id: 29, art: "RS-2129", name: "Balenciaga Track", color: "чорно-червоно-білий", cat: "shoes", seg: "shoes", price: 4300, old: 4750, disc: "-9%", soldOut: true },
+    { id: 30, art: "RS-2130", name: "Balenciaga Track Led", color: "темний", cat: "shoes", seg: "shoes", price: 5250, soldOut: true },
+    { id: 31, art: "RS-2131", name: "Balenciaga Track Led", color: "сіро-рожевий", cat: "shoes", seg: "shoes", price: 5250, drop: true, soldOut: false },
+    { id: 32, art: "RS-2132", name: "Bape zip-hoodie", color: "жовто-чорний", cat: "hoodie", seg: "clothes", price: 2450, old: 2750, disc: "-11%", soldOut: true },
+    { id: 33, art: "RS-2133", name: "Bape zip-hoodie", color: "синьо-жовтий", cat: "hoodie", seg: "clothes", price: 2450, old: 2750, disc: "-11%", soldOut: true },
+    { id: 34, art: "RS-2134", name: "Bape Tiger Zip-Hoodie", color: "камуфляж", cat: "hoodie", seg: "clothes", price: 2850, drop: true, hit: true, soldOut: false },
+    { id: 35, art: "RS-2135", name: "Broken Planet pants", color: "чорний", cat: "pants", seg: "clothes", price: 1650, drop: true, soldOut: false },
+    { id: 36, art: "RS-2136", name: "Broken Planet pants", color: "сірий", cat: "pants", seg: "clothes", price: 1650, drop: true, soldOut: false },
+    { id: 37, art: "RS-2137", name: "Burberry jacket", color: "темний", cat: "outerwear", seg: "clothes", price: 3999, drop: true, soldOut: false },
+    { id: 38, art: "RS-2138", name: "Burberry zip-hoodie", color: "темно-коричневий", cat: "hoodie", seg: "clothes", price: 2300, drop: true, soldOut: false },
+    { id: 39, art: "RS-2139", name: "Burberry zip-hoodie", color: "сірий", cat: "hoodie", seg: "clothes", price: 2300, drop: true, soldOut: false },
+    { id: 40, art: "RS-2140", name: "Burberry beanie", color: "чорний", cat: "acc", seg: "acc", price: 699, soldOut: true },
+    { id: 41, art: "RS-2141", name: "Burberry puffer", color: "чорний", cat: "outerwear", seg: "clothes", price: 3999, drop: true, hit: true, soldOut: false },
+    { id: 42, art: "RS-2142", name: "Burberry Puffer", color: "коричнево-бронзовий", cat: "outerwear", seg: "clothes", price: 4999, drop: true, soldOut: false },
+    { id: 43, art: "RS-2143", name: "Burberry ramsey", color: "темний", cat: "shoes", seg: "shoes", price: 2999, old: 3499, disc: "-14%", soldOut: true },
+    { id: 44, art: "RS-2144", name: "Burberry ramsey", color: "сіро-бежевий", cat: "shoes", seg: "shoes", price: 2999, old: 3499, disc: "-14%", soldOut: true },
+    { id: 45, art: "RS-2145", name: "Canada parka", color: "з хутром на капюшоні", cat: "outerwear", seg: "clothes", price: 3999, drop: true, soldOut: false },
+    { id: 46, art: "RS-2146", name: "Canada Goose puffer", color: "темно-коричневий / бронзовий", cat: "outerwear", seg: "clothes", price: 4499, drop: true, hit: true, soldOut: false },
+    { id: 47, art: "RS-2147", name: "Canada Goose puffer", color: "світло-сірий / бежевий", cat: "outerwear", seg: "clothes", price: 4499, drop: true, soldOut: false },
+    { id: 48, art: "RS-2148", name: "Canada Goose puffer", color: "темний", cat: "outerwear", seg: "clothes", price: 4499, hit: true, soldOut: false },
+    { id: 49, art: "RS-2149", name: "Canada Goose puffer", color: "світлий", cat: "outerwear", seg: "clothes", price: 4200, drop: true, soldOut: false },
+    { id: 50, art: "RS-2150", name: "Carsicko zip-hoodie", color: "чорний", cat: "hoodie", seg: "clothes", price: 2499, drop: true, soldOut: false },
+    { id: 51, art: "RS-2151", name: "Cav Empt puffer", color: "темний", cat: "outerwear", seg: "clothes", price: 4750, soldOut: true },
+    { id: 52, art: "RS-2152", name: "Cav Empt sweatshirt", color: "світло-сірий", cat: "hoodie", seg: "clothes", price: 1599, soldOut: true },
+    { id: 53, art: "RS-2153", name: "Cav Empt світшот", color: "чорний", cat: "hoodie", seg: "clothes", price: 1450, old: 1650, disc: "-12%", soldOut: true },
+    { id: 54, art: "RS-2154", name: "Champion X Supreme Hoodie", color: "темно-синій", cat: "hoodie", seg: "clothes", price: 2150, soldOut: true },
+    { id: 55, art: "RS-2155", name: "Chrome Hearts zip-hoodie", color: "білий", cat: "hoodie", seg: "clothes", price: 2450, drop: true, soldOut: false },
+    { id: 56, art: "RS-2156", name: "Chrome Hearts pants", color: "чорний з кольоровими вставками", cat: "pants", seg: "clothes", price: 1900, old: 2100, disc: "-10%", soldOut: true },
+    { id: 57, art: "RS-2157", name: "Chrome Hearts hoodie", color: "сірий", cat: "hoodie", seg: "clothes", price: 2300, drop: true, soldOut: false },
+    { id: 58, art: "RS-2158", name: "Chrome Hearts sweatshirt", color: "світло-сірий з кольоровими рукавами", cat: "hoodie", seg: "clothes", price: 1500, old: 1750, disc: "-14%", soldOut: true },
+    { id: 59, art: "RS-2159", name: "Chrome Hearts longsleeve", color: "білий з кольоровими рукавами", cat: "hoodie", seg: "clothes", price: 1250, old: 1490, disc: "-16%", soldOut: true },
+    { id: 60, art: "RS-2160", name: "Chrome Hearts longsleeve", color: "чорний з кольоровими рукавами", cat: "hoodie", seg: "clothes", price: 1250, old: 1490, disc: "-16%", soldOut: true },
+    { id: 61, art: "RS-2161", name: "Chrome Hearts hoodie", color: "темно-сірий з кольоровими рукавами", cat: "hoodie", seg: "clothes", price: 1799, old: 2090, disc: "-14%", soldOut: true },
+    { id: 62, art: "RS-2162", name: "Chrome Hearts socks", color: "білий", cat: "acc", seg: "acc", price: 350, drop: true, low: true, soldOut: false },
+    { id: 63, art: "RS-2163", name: "Chrome Hearts socks", color: "чорний", cat: "acc", seg: "acc", price: 350, drop: true, low: true, soldOut: false },
+    { id: 64, art: "RS-2164", name: "Chrome Hearts longsleeve", color: "чорний", cat: "hoodie", seg: "clothes", price: 1850, drop: true, soldOut: false },
+    { id: 65, art: "RS-2165", name: "Chrome Hearts Hoodie", color: "синій", cat: "hoodie", seg: "clothes", price: 2300, soldOut: true },
+    { id: 66, art: "RS-2166", name: "Chrome Hearts Hoodie", color: "чорний", cat: "hoodie", seg: "clothes", price: 2300, soldOut: true },
+    { id: 67, art: "RS-2167", name: "Chrome Hearts longsleeve", color: "світлий", cat: "hoodie", seg: "clothes", price: 1850, drop: true, soldOut: false },
+    { id: 68, art: "RS-2168", name: "Chrome Hearts Pants", color: "світло-сірий", cat: "pants", seg: "clothes", price: 2300, drop: true, soldOut: false },
+    { id: 69, art: "RS-2169", name: "Chrome Hearts Pants", color: "чорний", cat: "pants", seg: "clothes", price: 2300, drop: true, hit: true, soldOut: false },
+    { id: 70, art: "RS-2170", name: "Corteiz pants", color: "чорний", cat: "pants", seg: "clothes", price: 1750, old: 2100, disc: "-17%", soldOut: true },
+    { id: 71, art: "RS-2171", name: "Cp company puffer", color: "гірчично-жовтий", cat: "outerwear", seg: "clothes", price: 4300, drop: true, soldOut: false },
+    { id: 72, art: "RS-2172", name: "Cp company puffer", color: "коричневий", cat: "outerwear", seg: "clothes", price: 3499, drop: true, soldOut: false },
+    { id: 73, art: "RS-2173", name: "Cp company puffer", color: "сіро-сталевий", cat: "outerwear", seg: "clothes", price: 3499, drop: true, soldOut: false },
+    { id: 74, art: "RS-2174", name: "Cp company puffer", color: "червоний", cat: "outerwear", seg: "clothes", price: 3500, drop: true, soldOut: false },
+    { id: 75, art: "RS-2175", name: "Cp Company puffer", color: "темно-сірий / чорний", cat: "outerwear", seg: "clothes", price: 4500, hit: true, soldOut: false },
+    { id: 76, art: "RS-2176", name: "Cp Company puffer", color: "синій", cat: "outerwear", seg: "clothes", price: 3499, soldOut: true },
+    { id: 77, art: "RS-2177", name: "Cp Company puffer", color: "чорний", cat: "outerwear", seg: "clothes", price: 4499, drop: true, hit: true, soldOut: false },
+    { id: 78, art: "RS-2178", name: "Cp Company outline puffer", color: "синій глянцевий", cat: "outerwear", seg: "clothes", price: 3999, old: 4499, disc: "-11%", soldOut: true },
+    { id: 79, art: "RS-2179", name: "Cp Company outline puffer", color: "червоний глянцевий", cat: "outerwear", seg: "clothes", price: 3999, old: 4499, disc: "-11%", soldOut: true },
+    { id: 80, art: "RS-2180", name: "Cp Company outline puffer", color: "чорний глянцевий", cat: "outerwear", seg: "clothes", price: 3999, old: 4500, disc: "-11%", soldOut: true },
+    { id: 81, art: "RS-2181", name: "Cp outline puffer", color: "салатово-жовтий", cat: "outerwear", seg: "clothes", price: 3999, old: 4500, disc: "-11%", soldOut: true },
+    { id: 82, art: "RS-2182", name: "Diesel pants", color: "чорний", cat: "pants", seg: "clothes", price: 1999, soldOut: true },
+    { id: 83, art: "RS-2183", name: "Diesel sweatshirt", color: "чорний", cat: "hoodie", seg: "clothes", price: 1850, drop: true, soldOut: false },
+    { id: 84, art: "RS-2184", name: "Dior b22", color: "білий", cat: "shoes", seg: "shoes", price: 3750, drop: true, hit: true, soldOut: false },
+    { id: 85, art: "RS-2185", name: "Dior b30", color: "чорно-білий", cat: "shoes", seg: "shoes", price: 3650, drop: true, hit: true, soldOut: false },
+    { id: 86, art: "RS-2186", name: "Dior b9", color: "чорний", cat: "shoes", seg: "shoes", price: 4999, soldOut: true },
+    { id: 87, art: "RS-2187", name: "Dior Zip-Hoodie", color: "чорний у клітинку", cat: "hoodie", seg: "clothes", price: 3499, drop: true, soldOut: false },
+    { id: 88, art: "RS-2188", name: "Double Mash sweatshirt", color: "оливково-зелений", cat: "hoodie", seg: "clothes", price: 2499, old: 2999, disc: "-17%", soldOut: true },
+    { id: 89, art: "RS-2189", name: "Droland Miller hoodie", color: "бежевий", cat: "hoodie", seg: "clothes", price: 1999, drop: true, soldOut: false },
+    { id: 90, art: "RS-2190", name: "Dsquared2 світшот", color: "біло-червоний", cat: "hoodie", seg: "clothes", price: 2199, drop: true, soldOut: false },
+    { id: 91, art: "RS-2191", name: "Dsquared2 світшот", color: "чорний", cat: "hoodie", seg: "clothes", price: 2200, soldOut: true },
+    { id: 92, art: "RS-2192", name: "Erd flared jeans", color: "сірий з потертостями", cat: "pants", seg: "clothes", price: 1999, old: 2300, disc: "-13%", soldOut: true },
+    { id: 93, art: "RS-2193", name: "Essentials pants", color: "світло-сірий", cat: "pants", seg: "clothes", price: 1650, drop: true, soldOut: false },
+    { id: 94, art: "RS-2194", name: "Essentials pants", color: "чорний", cat: "pants", seg: "clothes", price: 1650, drop: true, hit: true, soldOut: false },
+    { id: 95, art: "RS-2195", name: "Essentials wide pants", color: "чорний", cat: "pants", seg: "clothes", price: 1650, drop: true, soldOut: false },
+    { id: 96, art: "RS-2196", name: "Essentials hoodie", color: "темно-сірий", cat: "hoodie", seg: "clothes", price: 1850, drop: true, hit: true, soldOut: false },
+    { id: 97, art: "RS-2197", name: "Essentials hoodie", color: "бежевий", cat: "hoodie", seg: "clothes", price: 1899, drop: true, soldOut: false },
+    { id: 98, art: "RS-2198", name: "Essentials pants", color: "світло-сірий v2", cat: "pants", seg: "clothes", price: 1650, soldOut: false },
+    { id: 99, art: "RS-2199", name: "Essentials Zip-Hoodie", color: "світло-сірий", cat: "hoodie", seg: "clothes", price: 1850, soldOut: true },
+    { id: 100, art: "RS-2200", name: "Essentials Zip-Hoodie", color: "темно-коричневий / сірий", cat: "hoodie", seg: "clothes", price: 1850, drop: true, soldOut: false },
+    { id: 101, art: "RS-2201", name: "Ferragamo belt", color: "чорний", cat: "acc", seg: "acc", price: 950, drop: true, low: true, soldOut: false },
+    { id: 102, art: "RS-2202", name: "Ferragamo Belt", color: "чорний v2", cat: "acc", seg: "acc", price: 950, low: true, soldOut: false },
+    { id: 103, art: "RS-2203", name: "Flared jeans", color: "світлий", cat: "pants", seg: "clothes", price: 1890, soldOut: true },
+    { id: 104, art: "RS-2204", name: "Flared jeans", color: "темно-сірий", cat: "pants", seg: "clothes", price: 1890, soldOut: true },
+    { id: 105, art: "RS-2205", name: "Gallery dept jeans", color: "чорно-сірий", cat: "pants", seg: "clothes", price: 2190, soldOut: true },
+    { id: 106, art: "RS-2206", name: "Gallery dept zip-hoodie", color: "чорно-білий", cat: "hoodie", seg: "clothes", price: 1800, old: 2100, disc: "-14%", soldOut: true },
+    { id: 107, art: "RS-2207", name: "Gallery dept zip-hoodie", color: "сіро-білий", cat: "hoodie", seg: "clothes", price: 1800, old: 2100, disc: "-14%", soldOut: true },
+    { id: 108, art: "RS-2208", name: "Gallery dept flared jeans", color: "блакитний", cat: "pants", seg: "clothes", price: 2200, soldOut: true },
+    { id: 109, art: "RS-2209", name: "Gallery dept flared jeans", color: "сірий", cat: "pants", seg: "clothes", price: 1999, old: 2200, disc: "-9%", soldOut: true },
+    { id: 110, art: "RS-2210", name: "Gallery dept flared jeans", color: "темно-сірий", cat: "pants", seg: "clothes", price: 1999, old: 2200, disc: "-9%", soldOut: true },
+    { id: 111, art: "RS-2211", name: "Gallery dept jeans", color: "синій", cat: "pants", seg: "clothes", price: 1999, drop: true, soldOut: false },
+    { id: 112, art: "RS-2212", name: "Gallery dept jeans", color: "чорний кльош", cat: "pants", seg: "clothes", price: 1999, soldOut: true },
+    { id: 113, art: "RS-2213", name: "Givenchy zip-hoodie", color: "чорний", cat: "hoodie", seg: "clothes", price: 1999, old: 2499, disc: "-20%", soldOut: true },
+    { id: 114, art: "RS-2214", name: "Givenchy sweatshirt", color: "чорний з принтом", cat: "hoodie", seg: "clothes", price: 1650, drop: true, soldOut: false },
+    { id: 115, art: "RS-2215", name: "Givenchy bracelet", color: "чорний", cat: "acc", seg: "acc", price: 1499, soldOut: true },
+    { id: 116, art: "RS-2216", name: "Givenchy bracelet", color: "сріблястий", cat: "acc", seg: "acc", price: 1499, soldOut: true },
+    { id: 117, art: "RS-2217", name: "Givenchy hoodie", color: "темно-сірий", cat: "hoodie", seg: "clothes", price: 1999, drop: true, soldOut: false },
+    { id: 118, art: "RS-2218", name: "Givenchy hoodie", color: "білий", cat: "hoodie", seg: "clothes", price: 2200, drop: true, soldOut: false },
+    { id: 119, art: "RS-2219", name: "Givenchy Rottweiler sweatshirt", color: "з принтом", cat: "hoodie", seg: "clothes", price: 1999, soldOut: true },
+    { id: 120, art: "RS-2220", name: "Givenchy type shoes", color: "чорний", cat: "shoes", seg: "shoes", price: 3599, soldOut: true },
+    { id: 121, art: "RS-2221", name: "Givenchy Tyson", color: "біло-чорний", cat: "shoes", seg: "shoes", price: 3999, drop: true, soldOut: false },
+    { id: 122, art: "RS-2222", name: "Givenchy Ремінь", color: "чорний", cat: "acc", seg: "acc", price: 950, drop: true, low: true, soldOut: false },
+    { id: 123, art: "RS-2223", name: "Gucci hoodie", color: "темно-сірий", cat: "hoodie", seg: "clothes", price: 2499, old: 2999, disc: "-17%", soldOut: true },
+    { id: 124, art: "RS-2224", name: "Gucci belt", color: "чорний v1", cat: "acc", seg: "acc", price: 950, soldOut: true },
+    { id: 125, art: "RS-2225", name: "Gucci belt", color: "чорний v2", cat: "acc", seg: "acc", price: 950, soldOut: true },
+    { id: 126, art: "RS-2226", name: "Gucci Hoodie", color: "чорний зі смужками", cat: "hoodie", seg: "clothes", price: 2300, drop: true, soldOut: false },
+    { id: 127, art: "RS-2227", name: "Gucci hoodie", color: "чорний з червоним принтом", cat: "hoodie", seg: "clothes", price: 2750, soldOut: true },
+    { id: 128, art: "RS-2228", name: "Hellstar hoodie", color: "синій", cat: "hoodie", seg: "clothes", price: 1750, old: 1999, disc: "-12%", soldOut: true },
+    { id: 129, art: "RS-2229", name: "Hellstar hoodie", color: "сіро-чорний", cat: "hoodie", seg: "clothes", price: 1750, old: 1999, disc: "-12%", soldOut: true },
+    { id: 130, art: "RS-2230", name: "Hellstar pants", color: "чорний", cat: "pants", seg: "clothes", price: 1890, drop: true, soldOut: false },
+    { id: 131, art: "RS-2231", name: "Hellstar hoodie", color: "темно-сірий з принтом", cat: "hoodie", seg: "clothes", price: 2300, drop: true, hit: true, soldOut: false },
+    { id: 132, art: "RS-2232", name: "Hellstar pants", color: "чорно-білий", cat: "pants", seg: "clothes", price: 1890, drop: true, soldOut: false },
+    { id: 133, art: "RS-2233", name: "Hellstar Pants", color: "сіро-бежевий", cat: "pants", seg: "clothes", price: 1850, drop: true, soldOut: false },
+    { id: 134, art: "RS-2234", name: "Hermes belt", color: "з літерою H", cat: "acc", seg: "acc", price: 950, drop: true, low: true, soldOut: false },
+    { id: 135, art: "RS-2235", name: "Jeremy scott", color: "різнокольоровий", cat: "shoes", seg: "shoes", price: 3600, old: 3999, disc: "-10%", soldOut: true },
+    { id: 136, art: "RS-2236", name: "Jeremy scott", color: "червоно-біло-синій", cat: "shoes", seg: "shoes", price: 3750, drop: true, soldOut: false },
+    { id: 137, art: "RS-2237", name: "Jeremy scott", color: "чорно-білий", cat: "shoes", seg: "shoes", price: 3600, old: 3999, disc: "-10%", soldOut: true },
+    { id: 138, art: "RS-2238", name: "Jeremy scott", color: "рожевий", cat: "shoes", seg: "shoes", price: 3999, soldOut: true },
+    { id: 139, art: "RS-2239", name: "Jordan puffer", color: "жовтий", cat: "outerwear", seg: "clothes", price: 3200, old: 3750, disc: "-15%", soldOut: true },
+    { id: 140, art: "RS-2240", name: "Jordan 12", color: "чорно-червоний", cat: "shoes", seg: "shoes", price: 3499, drop: true, soldOut: false },
+    { id: 141, art: "RS-2241", name: "Jordan 12", color: "чорний", cat: "shoes", seg: "shoes", price: 3299, drop: true, soldOut: false },
+    { id: 142, art: "RS-2242", name: "Jordan 13", color: "чорний із золотим лого", cat: "shoes", seg: "shoes", price: 3499, soldOut: true },
+    { id: 143, art: "RS-2243", name: "Jordan 13", color: "чорний із жовтим акцентом", cat: "shoes", seg: "shoes", price: 3399, drop: true, soldOut: false },
+    { id: 144, art: "RS-2244", name: "Jordan 3", color: "чорний із червоним лого", cat: "shoes", seg: "shoes", price: 3499, drop: true, soldOut: false },
+    { id: 145, art: "RS-2245", name: "Jordan 5", color: "чорний", cat: "shoes", seg: "shoes", price: 3499, soldOut: true },
+    { id: 146, art: "RS-2246", name: "Jordan 6", color: "чорно-білий", cat: "shoes", seg: "shoes", price: 3499, drop: true, soldOut: false },
+    { id: 147, art: "RS-2247", name: "Jordan x off white", color: "сіро-жовтий", cat: "shoes", seg: "shoes", price: 3650, drop: true, soldOut: false },
+    { id: 148, art: "RS-2248", name: "Kenzo sweatshirt", color: "білий", cat: "hoodie", seg: "clothes", price: 1999, drop: true, soldOut: false },
+    { id: 149, art: "RS-2249", name: "Kenzo sweatshirt", color: "чорний", cat: "hoodie", seg: "clothes", price: 1999, drop: true, soldOut: false },
+    { id: 150, art: "RS-2250", name: "Ksubi flared jeans", color: "сірий", cat: "pants", seg: "clothes", price: 2400, soldOut: true },
+    { id: 151, art: "RS-2251", name: "Lanvin hoodie", color: "темний з бірюзовою вставкою", cat: "hoodie", seg: "clothes", price: 2500, old: 2750, disc: "-9%", soldOut: true },
+    { id: 152, art: "RS-2252", name: "Lanvin hoodie", color: "темний з коричнево-оранжевою вставкою", cat: "hoodie", seg: "clothes", price: 2500, old: 2750, disc: "-9%", soldOut: true },
+    { id: 153, art: "RS-2253", name: "Lanvin Curb", color: "чорно-білий", cat: "shoes", seg: "shoes", price: 5999, soldOut: true },
+    { id: 154, art: "RS-2254", name: "Lanvin curb", color: "хакі / коричневий", cat: "shoes", seg: "shoes", price: 3699, soldOut: true },
+    { id: 155, art: "RS-2255", name: "Lanvin Curb", color: "чорний", cat: "shoes", seg: "shoes", price: 3750, soldOut: true },
+    { id: 156, art: "RS-2256", name: "Lanvin Curb", color: "сіро-чорний", cat: "shoes", seg: "shoes", price: 3750, drop: true, soldOut: false },
+    { id: 157, art: "RS-2257", name: "Lanvin Curb", color: "чорний v2", cat: "shoes", seg: "shoes", price: 5999, drop: true, low: true, soldOut: false },
+    { id: 158, art: "RS-2258", name: "Lanvin Curb", color: "білий", cat: "shoes", seg: "shoes", price: 3750, drop: true, hit: true, soldOut: false },
+    { id: 159, art: "RS-2259", name: "Louis vuitton puffer", color: "з принтом", cat: "outerwear", seg: "clothes", price: 4999, drop: true, soldOut: false },
+    { id: 160, art: "RS-2260", name: "Louis Vuitton Swarovski", color: "чорний", cat: "shoes", seg: "shoes", price: 4500, soldOut: true },
+    { id: 161, art: "RS-2261", name: "LV Skate", color: "білий", cat: "shoes", seg: "shoes", price: 4499, drop: true, hit: true, soldOut: false },
+    { id: 162, art: "RS-2262", name: "LV Skate", color: "синьо-білий", cat: "shoes", seg: "shoes", price: 4499, soldOut: true },
+    { id: 163, art: "RS-2263", name: "Lv trainer", color: "чорний", cat: "shoes", seg: "shoes", price: 4499, drop: true, soldOut: false },
+    { id: 164, art: "RS-2264", name: "Maison Margiela evolution", color: "світлий", cat: "shoes", seg: "shoes", price: 3499, drop: true, soldOut: false },
+    { id: 165, art: "RS-2265", name: "Maison Margiela sweater", color: "молочний", cat: "hoodie", seg: "clothes", price: 1750, soldOut: true },
+    { id: 166, art: "RS-2266", name: "Maison Margiela Zip-Hoodie", color: "сірий", cat: "hoodie", seg: "clothes", price: 2300, drop: true, soldOut: false },
+    { id: 167, art: "RS-2267", name: "Marcelo Burlon puffer", color: "чорний з блакитними крилами", cat: "outerwear", seg: "clothes", price: 3300, old: 3750, disc: "-12%", soldOut: true },
+    { id: 168, art: "RS-2268", name: "Marcelo Burlon hoodie", color: "з блакитними крилами", cat: "hoodie", seg: "clothes", price: 2300, old: 2599, disc: "-12%", soldOut: true },
+    { id: 169, art: "RS-2269", name: "Marcelo Burlon puffer", color: "чорний з червоними крилами", cat: "outerwear", seg: "clothes", price: 3300, old: 3750, disc: "-12%", soldOut: true },
+    { id: 170, art: "RS-2270", name: "Marcelo Burlon hoodie", color: "з синьо-жовтими крилами", cat: "hoodie", seg: "clothes", price: 2300, old: 2599, disc: "-12%", soldOut: true },
+    { id: 171, art: "RS-2271", name: "Mcqueen hoodie", color: "білий", cat: "hoodie", seg: "clothes", price: 1999, soldOut: true },
+    { id: 172, art: "RS-2272", name: "Mcqueen hoodie", color: "чорний", cat: "hoodie", seg: "clothes", price: 1999, soldOut: true },
+    { id: 173, art: "RS-2273", name: "Mertra puffer", color: "коричневий", cat: "outerwear", seg: "clothes", price: 3200, old: 3750, disc: "-15%", soldOut: true },
+    { id: 174, art: "RS-2274", name: "Mertra sweatshirt", color: "світлий", cat: "hoodie", seg: "clothes", price: 1499, old: 1799, disc: "-17%", soldOut: true },
+    { id: 175, art: "RS-2275", name: "MM6 Future", color: "чорний високий", cat: "shoes", seg: "shoes", price: 3790, soldOut: true },
+    { id: 176, art: "RS-2276", name: "Moncler puffer", color: "чорний з хутром", cat: "outerwear", seg: "clothes", price: 3999, drop: true, soldOut: false },
+    { id: 177, art: "RS-2277", name: "Moncler puffer", color: "темний", cat: "outerwear", seg: "clothes", price: 3999, drop: true, soldOut: false },
+    { id: 178, art: "RS-2278", name: "Moncler puffer", color: "темно-сірий з лого збоку", cat: "outerwear", seg: "clothes", price: 4500, drop: true, hit: true, soldOut: false },
+    { id: 179, art: "RS-2279", name: "Moncler puffer", color: "чорний", cat: "outerwear", seg: "clothes", price: 3500, soldOut: true },
+    { id: 180, art: "RS-2280", name: "Moose Knuckles puffer", color: "чорний з білим хутром", cat: "outerwear", seg: "clothes", price: 5490, soldOut: true },
+    { id: 181, art: "RS-2281", name: "Moose Knuckles puffer", color: "чорний з темним хутром", cat: "outerwear", seg: "clothes", price: 5750, drop: true, hit: true, soldOut: false },
+    { id: 182, art: "RS-2282", name: "Numeris", color: "світлий", cat: "shoes", seg: "shoes", price: 2999, soldOut: true },
+    { id: 183, art: "RS-2283", name: "Off dye pants", color: "темний з ефектом фарбування", cat: "pants", seg: "clothes", price: 2500, old: 2999, disc: "-17%", soldOut: true },
+    { id: 184, art: "RS-2284", name: "Off-White hoodie", color: "білий", cat: "hoodie", seg: "clothes", price: 2300, drop: true, soldOut: false },
+    { id: 185, art: "RS-2285", name: "Off-White hoodie", color: "темно-сірий / оливковий", cat: "hoodie", seg: "clothes", price: 1999, old: 2300, disc: "-13%", soldOut: true },
+    { id: 186, art: "RS-2286", name: "Off-White wide pants", color: "темно-сірий", cat: "pants", seg: "clothes", price: 2190, drop: true, soldOut: false },
+    { id: 187, art: "RS-2287", name: "Off-White hoodie", color: "білий із синім принтом", cat: "hoodie", seg: "clothes", price: 1550, old: 1750, disc: "-11%", soldOut: true },
+    { id: 188, art: "RS-2288", name: "Off-White hoodie", color: "білий з принтом на рукавах", cat: "hoodie", seg: "clothes", price: 1750, old: 2300, disc: "-24%", soldOut: true },
+    { id: 189, art: "RS-2289", name: "Off-White hoodie", color: "темно-сірий v2", cat: "hoodie", seg: "clothes", price: 1999, old: 2300, disc: "-13%", soldOut: true },
+    { id: 190, art: "RS-2290", name: "Off-White odsy 1000", color: "чорно-білий", cat: "shoes", seg: "shoes", price: 3650, drop: true, soldOut: false },
+    { id: 191, art: "RS-2291", name: "Off-White Odsy 1000", color: "бежево-бузковий", cat: "shoes", seg: "shoes", price: 3400, old: 3650, disc: "-7%", soldOut: true },
+    { id: 192, art: "RS-2292", name: "Palm angels pants", color: "жовтий зі смужками", cat: "pants", seg: "clothes", price: 1899, old: 2300, disc: "-17%", soldOut: true },
+    { id: 193, art: "RS-2293", name: "Palm angels track jacket", color: "оливковий", cat: "outerwear", seg: "clothes", price: 1599, old: 1799, disc: "-11%", soldOut: true },
+    { id: 194, art: "RS-2294", name: "Palm angels pants", color: "коричневий з білими смужками", cat: "pants", seg: "clothes", price: 1550, old: 1750, disc: "-11%", soldOut: true },
+    { id: 195, art: "RS-2295", name: "Palm Angels Pants", color: "темно-синій зі смужками", cat: "pants", seg: "clothes", price: 1750, drop: true, soldOut: false },
+    { id: 196, art: "RS-2296", name: "Peace in war hoodie", color: "темно-синій з лого ЄС", cat: "hoodie", seg: "clothes", price: 2200, old: 2499, disc: "-12%", soldOut: true },
+    { id: 197, art: "RS-2297", name: "Peace in war pants", color: "темно-синій з лого ЄС", cat: "pants", seg: "clothes", price: 2100, old: 2499, disc: "-16%", soldOut: true },
+    { id: 198, art: "RS-2298", name: "Peace in war hoodie", color: "синій із жовтим хрестом", cat: "hoodie", seg: "clothes", price: 2499, soldOut: true },
+    { id: 199, art: "RS-2299", name: "Pepe Studio pants", color: "сірий", cat: "pants", seg: "clothes", price: 2200, drop: true, soldOut: false },
+    { id: 200, art: "RS-2300", name: "Philipp Plein hoodie", color: "чорний", cat: "hoodie", seg: "clothes", price: 2100, old: 2500, disc: "-16%", soldOut: true },
+    { id: 201, art: "RS-2301", name: "Polo Raulph Куртка", color: "чорний", cat: "outerwear", seg: "clothes", price: 2999, soldOut: true },
+    { id: 202, art: "RS-2302", name: "Polo Raulph Куртка", color: "темно-синій", cat: "outerwear", seg: "clothes", price: 2999, drop: true, soldOut: false },
+    { id: 203, art: "RS-2303", name: "Prada puffer", color: "сіро-коричневий", cat: "outerwear", seg: "clothes", price: 4200, old: 4499, disc: "-7%", soldOut: true },
+    { id: 204, art: "RS-2304", name: "Prada puffer", color: "оливково-коричневий", cat: "outerwear", seg: "clothes", price: 3750, drop: true, soldOut: false },
+    { id: 205, art: "RS-2305", name: "Prada puffer", color: "темний", cat: "outerwear", seg: "clothes", price: 3999, drop: true, hit: true, soldOut: false },
+    { id: 206, art: "RS-2306", name: "Project hoodie", color: "білий", cat: "hoodie", seg: "clothes", price: 1999, drop: true, soldOut: false },
+    { id: 207, art: "RS-2307", name: "Project hoodie", color: "сірий", cat: "hoodie", seg: "clothes", price: 1999, drop: true, soldOut: false },
+    { id: 208, art: "RS-2308", name: "Purple flared jeans", color: "темно-сірий", cat: "pants", seg: "clothes", price: 2400, drop: true, soldOut: false },
+    { id: 209, art: "RS-2309", name: "Purple flared jeans", color: "сірий", cat: "pants", seg: "clothes", price: 2400, soldOut: true },
+    { id: 210, art: "RS-2310", name: "Purple flared jeans", color: "світло-сірий з бризками", cat: "pants", seg: "clothes", price: 2400, drop: true, soldOut: false },
+    { id: 211, art: "RS-2311", name: "Purple flared jeans", color: "світлий", cat: "pants", seg: "clothes", price: 2400, drop: true, soldOut: false },
+    { id: 212, art: "RS-2312", name: "Purple flared jeans", color: "чорний", cat: "pants", seg: "clothes", price: 2400, soldOut: true },
+    { id: 213, art: "RS-2313", name: "Racer Worldwide pants", color: "чорний з білими смужками", cat: "pants", seg: "clothes", price: 2400, soldOut: true },
+    { id: 214, art: "RS-2314", name: "Racer Worldwide pants", color: "бежевий з темними смужками", cat: "pants", seg: "clothes", price: 2400, drop: true, soldOut: false },
+    { id: 215, art: "RS-2315", name: "Racer Worldwide pants", color: "світло-сірий", cat: "pants", seg: "clothes", price: 2400, drop: true, soldOut: false },
+    { id: 216, art: "RS-2316", name: "Runner Multicolour", color: "різнокольоровий", cat: "shoes", seg: "shoes", price: 4750, drop: true, soldOut: false },
+    { id: 217, art: "RS-2317", name: "Sprayground backpack", color: "темно-коричневий", cat: "acc", seg: "acc", price: 3499, drop: true, soldOut: false },
+    { id: 218, art: "RS-2318", name: "Sprayground pants", color: "світлий", cat: "pants", seg: "clothes", price: 2500, old: 2900, disc: "-14%", soldOut: true },
+    { id: 219, art: "RS-2319", name: "Stone island puffer", color: "коричнево-бронзовий", cat: "outerwear", seg: "clothes", price: 3750, soldOut: true },
+    { id: 220, art: "RS-2320", name: "Stone island hoodie", color: "світло-сірий", cat: "hoodie", seg: "clothes", price: 2499, drop: true, soldOut: false },
+    { id: 221, art: "RS-2321", name: "Stone island comfort tech jacket", color: "синій", cat: "outerwear", seg: "clothes", price: 3999, old: 4499, disc: "-11%", soldOut: true },
+    { id: 222, art: "RS-2322", name: "Stone island comfort tech jacket", color: "оливково-коричневий", cat: "outerwear", seg: "clothes", price: 3999, old: 4499, disc: "-11%", soldOut: true },
+    { id: 223, art: "RS-2323", name: "Stone island dazzle camo", color: "синьо-сірий у смужку", cat: "outerwear", seg: "clothes", price: 2999, old: 3499, disc: "-14%", soldOut: true },
+    { id: 224, art: "RS-2324", name: "Stone island x Supreme hoodie", color: "темно-сірий у смужку", cat: "hoodie", seg: "clothes", price: 2999, drop: true, soldOut: false },
+    { id: 225, art: "RS-2325", name: "Stone Island x Supreme hoodie", color: "біло-чорний", cat: "hoodie", seg: "clothes", price: 2999, drop: true, soldOut: false },
+    { id: 226, art: "RS-2326", name: "Stone Island x Supreme hoodie", color: "бірюзово-зелений", cat: "hoodie", seg: "clothes", price: 3499, drop: true, hit: true, soldOut: false },
+    { id: 227, art: "RS-2327", name: "Stone Island x Supreme puffer", color: "чорний", cat: "outerwear", seg: "clothes", price: 4499, drop: true, hit: true, soldOut: false },
+    { id: 228, art: "RS-2328", name: "Stone Island puffer", color: "хакі / оливковий", cat: "outerwear", seg: "clothes", price: 3999, soldOut: true }
+];const PRODUCT_IMAGES = { 1: "IMG_0465.jpg", 2: "IMG_0466.jpg", 3: "IMG_0467.jpg", 4: "IMG_0468.jpg", 5: "IMG_0469.jpg", 6: "IMG_0470.jpg", 7: "IMG_0471.jpg", 8: "IMG_0472.jpg", 9: "IMG_0473.jpg", 10: "IMG_0474.jpg", 11: "IMG_0475.jpg", 12: "IMG_0476.jpg", 13: "IMG_0477.jpg", 14: "IMG_0478.jpg", 15: "IMG_0479.jpg", 16: "IMG_0480.jpg", 17: "IMG_0481.jpg", 18: "IMG_0482.jpg", 19: "IMG_0483.jpg", 20: "IMG_0484.jpg", 21: "IMG_0485 2.jpg", 22: "IMG_0486.jpg", 23: "IMG_0487.jpg", 24: "IMG_0488.jpg", 25: "IMG_0489.jpg", 26: "IMG_0490.jpg", 27: "IMG_0491.jpg", 28: "IMG_0492.jpg", 29: "IMG_0493.jpg", 30: "IMG_0494.jpg", 31: "IMG_0495.jpg", 32: "IMG_0496.jpg", 33: "IMG_0497.jpg", 34: "IMG_0498.jpg", 35: "IMG_0499.jpg", 36: "IMG_0501.jpg", 37: "IMG_0502.jpg", 38: "IMG_0504.jpg", 39: "IMG_0505.jpg", 40: "IMG_0506.jpg", 41: "IMG_0507.jpg", 42: "IMG_0508.jpg", 43: "IMG_0509.jpg", 44: "IMG_0510.jpg", 45: "IMG_0511.jpg", 46: "IMG_0512.jpg", 47: "IMG_0513.jpg", 48: "IMG_0514.jpg", 49: "IMG_0515.jpg", 50: "IMG_0516.jpg", 51: "IMG_0517.jpg", 52: "IMG_0518.jpg", 53: "IMG_0519.jpg", 54: "IMG_0520.jpg", 55: "IMG_0521.jpg", 56: "IMG_0522.jpg", 57: "IMG_0523.jpg", 58: "IMG_0524.jpg", 59: "IMG_0525.jpg", 60: "IMG_0526.jpg", 61: "IMG_0527.jpg", 62: "IMG_0528.jpg", 63: "IMG_0529.jpg", 64: "IMG_0530.jpg", 65: "IMG_0531.jpg", 66: "IMG_0532.jpg", 67: "IMG_0533.jpg", 68: "IMG_0534.jpg", 69: "IMG_0535.jpg", 70: "IMG_0536.jpg", 71: "IMG_0537.jpg", 72: "IMG_0538.jpg", 73: "IMG_0539.jpg", 74: "IMG_0540.jpg", 75: "IMG_0541.jpg", 76: "IMG_0542.jpg", 77: "IMG_0543.jpg", 78: "IMG_0544.jpg", 79: "IMG_0545.jpg", 80: "IMG_0546.jpg", 81: "IMG_0547.jpg", 82: "IMG_0548.jpg", 83: "IMG_0549.jpg", 84: "IMG_0550.jpg", 85: "IMG_0551.jpg", 86: "IMG_0552.jpg", 87: "IMG_0553.jpg", 88: "IMG_0554.jpg", 89: "IMG_0555.jpg", 90: "IMG_0556.jpg", 91: "IMG_0557.jpg", 92: "IMG_0559.jpg", 93: "IMG_0560.jpg", 94: "IMG_0561.jpg", 95: "IMG_0562.jpg", 96: "IMG_0563.jpg", 97: "IMG_0564.jpg", 98: "IMG_0565.jpg", 99: "IMG_0566.jpg", 100: "IMG_0567.jpg", 101: "IMG_0568.jpg", 102: "IMG_0569.jpg", 103: "IMG_0570.jpg", 104: "IMG_0571.jpg", 105: "IMG_0573.jpg", 106: "IMG_0574.jpg", 107: "IMG_0575.jpg", 108: "IMG_0576.jpg", 109: "IMG_0578.jpg", 110: "IMG_0579.jpg", 111: "IMG_0580.jpg", 112: "IMG_0581.jpg", 113: "IMG_0582.jpg", 114: "IMG_0583.jpg", 115: "IMG_0584.jpg", 116: "IMG_0585.jpg", 117: "IMG_0586.jpg", 118: "IMG_0587.jpg", 119: "IMG_0588.jpg", 120: "IMG_0589.jpg", 121: "IMG_0590.jpg", 122: "IMG_0591.jpg", 123: "IMG_0592.jpg", 124: "IMG_0593.jpg", 125: "IMG_0594.jpg", 126: "IMG_0595.jpg", 127: "IMG_0596.jpg", 128: "IMG_0597.jpg", 129: "IMG_0598.jpg", 130: "IMG_0599.jpg", 131: "IMG_0601.jpg", 132: "IMG_0602.jpg", 133: "IMG_0603.jpg", 134: "IMG_0604.jpg", 135: "IMG_0605.jpg", 136: "IMG_0606.jpg", 137: "IMG_0607.jpg", 138: "IMG_0608.jpg", 139: "IMG_0609.jpg", 140: "IMG_0610.jpg", 141: "IMG_0611.jpg", 142: "IMG_0612.jpg", 143: "IMG_0613.jpg", 144: "IMG_0614.jpg", 145: "IMG_0615.jpg", 146: "IMG_0616.jpg", 147: "IMG_0617.jpg", 148: "IMG_0618.jpg", 149: "IMG_0619.jpg", 150: "IMG_0620.jpg", 151: "IMG_0621.jpg", 152: "IMG_0622.jpg", 153: "IMG_0623.jpg", 154: "IMG_0624.jpg", 155: "IMG_0825.jpg", 156: "IMG_0626.jpg", 157: "IMG_0627.jpg", 158: "IMG_0628.jpg", 159: "IMG_0629.jpg", 160: "IMG_0630.jpg", 161: "IMG_0631.jpg", 162: "IMG_0632.jpg", 163: "IMG_0633.jpg", 164: "IMG_0634.jpg", 165: "IMG_0635.jpg", 166: "IMG_0636.jpg", 167: "IMG_0638.jpg", 168: "IMG_0639.jpg", 169: "IMG_0640.jpg", 170: "IMG_0641.jpg", 171: "IMG_0642.jpg", 172: "IMG_0643.jpg", 173: "IMG_0644.jpg", 174: "IMG_0645.jpg", 175: "IMG_0646.jpg", 176: "IMG_0647.jpg", 177: "IMG_0648.jpg", 178: "IMG_0649.jpg", 179: "IMG_0650.jpg", 180: "IMG_0651.jpg", 181: "IMG_0654.jpg", 182: "IMG_0855.jpg", 183: "IMG_0656.jpg", 184: "IMG_0657.jpg", 185: "IMG_0658.jpg", 186: "IMG_0659.jpg", 187: "IMG_0660.jpg", 188: "IMG_0661.jpg", 189: "IMG_0662.jpg", 190: "IMG_0663.jpg", 191: "IMG_0664.jpg", 192: "IMG_0665.jpg", 193: "IMG_0666.jpg", 194: "IMG_0667.jpg", 195: "IMG_0668.jpg", 196: "IMG_0669.jpg", 197: "IMG_0670.jpg", 198: "IMG_0671.jpg", 199: "IMG_0672.jpg", 200: "IMG_0673.jpg", 201: "IMG_0674.jpg", 202: "IMG_0675.jpg", 203: "IMG_0676.jpg", 204: "IMG_0677.jpg", 205: "IMG_0678.jpg", 206: "IMG_0679.jpg", 207: "IMG_0680.jpg", 208: "IMG_0681.jpg", 209: "IMG_0882.jpg", 210: "IMG_0937.jpg", 211: "IMG_0938.jpg", 212: "IMG_0939.jpg", 213: "IMG_0940.jpg", 214: "IMG_0941.jpg", 215: "IMG_0942.jpg", 216: "IMG_0958.jpg", 217: "IMG_0959.jpg", 218: "IMG_0960.jpg", 219: "IMG_0961.jpg", 220: "IMG_0962.jpg", 221: "IMG_0963.jpg", 222: "IMG_0964.jpg", 223: "IMG_0965.jpg" };
+
+const PRODUCTS = RAW_PRODUCTS.map((p) => {
+  const file = PRODUCT_IMAGES[p.id];
+  const img = file ? (file.startsWith("img/") ? file : `img/${file}`) : "";
+  return {
+    ...p,
+    sizes:
+      p.cat === "shoes" || p.seg === "shoes"
+        ? [...SHOES_SIZES]
+        : [...CLOTHES_SIZES],
+    img,
+  };
+});
+
+
+  const getLS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+  const setLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+  const DB_NAME = "ReStokShopDB";
+  const DB_STORE = "photos";
+  let dbPromise = null;
+
+  function openPhotoDB() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve, reject) => {
+      if (!("indexedDB" in window)) {
+        reject(new Error("IndexedDB недоступний у цьому браузері"));
+        return;
+      }
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(DB_STORE)) {
+          db.createObjectStore(DB_STORE);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error("Помилка відкриття бази фото"));
+    });
+    return dbPromise;
+  }
+
+  async function savePhotoItemToDB(pid, list) {
+    const db = await openPhotoDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(DB_STORE, "readwrite");
+      const store = tx.objectStore(DB_STORE);
+      if (Array.isArray(list) && list.length > 0) {
+        store.put(list, String(pid));
+      } else {
+        store.delete(String(pid));
+      }
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error || new Error("Помилка збереження фото"));
+    });
+  }
+
+  async function loadAllPhotosFromDB() {
+    const legacyPhotos = getLS("rs_clone_photos", {});
+    try {
+      const db = await openPhotoDB();
+      const loaded = await new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, "readonly");
+        const store = tx.objectStore(DB_STORE);
+        const map = {};
+        const cursorReq = store.openCursor();
+        cursorReq.onsuccess = e => {
+          const cur = e.target.result;
+          if (cur) {
+            map[cur.key] = cur.value;
+            cur.continue();
+          } else {
+            resolve(map);
+          }
+        };
+        cursorReq.onerror = () => reject(cursorReq.error);
+      });
+
+      const merged = { ...legacyPhotos, ...loaded };
+      for (const [k, v] of Object.entries(legacyPhotos)) {
+        if (!(k in loaded) && Array.isArray(v) && v.length) {
+          await savePhotoItemToDB(k, v).catch(() => {});
+        }
+      }
+      return merged;
+    } catch {
+      return legacyPhotos;
+    }
+  }
+
+  let photos = {};
+  let cart = getLS("rs_clone_cart", []);
+  let fav = getLS("rs_clone_fav", []);
+  let prof = getLS("rs_clone_prof", { phone: "", name: "", city: "" });
+  let orders = getLS("rs_clone_orders", []);
+
+  let seg = "clothes", carIdx = 0, cat = "all", priceFilter = "all", query = "", delType = "Відділення НП", payType = "prepay";
+  let pickPid = null, detailPid = null, detailSz = "S", appliedPromo = null;
+  let tinderDeck = [], tinderIdx = 0, tinderLiked = [];
+
+  const fmt = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₴";
+  const toast = t => {
+    const el = document.getElementById("toast");
+    document.getElementById("toastTxt").textContent = t;
+    el.classList.add("show");
+    clearTimeout(window._tt);
+    window._tt = setTimeout(() => el.classList.remove("show"), 2300);
+  };
+
+  function getProductImgHTML(p, mode = "card", fallbackText = "") {
+    const customList = photos[p.id];
+    const hasCustom = Array.isArray(customList) && customList.length > 0;
+    const src = hasCustom ? customList[0] : p.img;
+    if (!src) {
+      return fallbackText ? `<div class="stub">${fallbackText}</div>` : "";
+    }
+    if (hasCustom) {
+      return `<img src="${src}" alt="${p.name}" class="full-photo" onerror="this.style.display='none'">`;
+    }
+    if (Array.isArray(p.crop) && p.crop.length === 3) {
+      const [left, top, scale] = p.crop;
+      return `<img src="${src}" alt="${p.name}" class="crop-photo" style="left:${left}%;top:${top}%;width:${scale}%" onerror="this.style.display='none'">`;
+    }
+    return `<img src="${src}" alt="${p.name}" class="full-photo" onerror="this.style.display='none'">`;
+  }
+
+  function getPhotoCount(p) {
+    const customCount = (photos[p.id] || []).length;
+    return customCount > 0 ? customCount : (p.img ? 1 : 0);
+  }
+
+  function calcCartPricing() {
+    const rawSum = cart.reduce((s, x) => s + x.price * x.qty, 0);
+    const totalQty = cart.reduce((s, x) => s + x.qty, 0);
+    const comboPct = totalQty >= 2 ? 5 : 0;
+    const promoPct = appliedPromo ? appliedPromo.pct : 0;
+    const discountPct = comboPct + promoPct;
+    const discountAmount = Math.round(rawSum * (discountPct / 100));
+    const finalTotal = Math.max(0, rawSum - discountAmount);
+    const halfSum = Math.round(finalTotal * 0.5);
+    const remSum = Math.max(0, finalTotal - halfSum);
+    return { rawSum, totalQty, comboPct, promoPct, discountPct, discountAmount, finalTotal, halfSum, remSum };
+  }
+
+  function updateBadges() {
+    document.getElementById("bFav").textContent = fav.length;
+    document.getElementById("bCart").textContent = cart.reduce((s, x) => s + x.qty, 0);
+  }
+
+  function showView(v) {
+    document.querySelectorAll(".view").forEach(el => el.classList.toggle("active", el.id === "v-" + v));
+    document.querySelectorAll("#bottomNav button").forEach(b => b.classList.toggle("active", b.dataset.v === v));
+    if (v === "catalog") renderCatalog();
+    if (v === "fav") renderFav();
+    if (v === "cart") renderCart();
+    if (v === "profile") renderProfile();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  const splash = document.getElementById("splash");
+  const splashStage = document.getElementById("splashStage");
+  const enterShopBtn = document.getElementById("enterShopBtn");
+
+  function closeSplash() {
+    splash.classList.add("out");
+    splash.classList.add("hidden");
+  }
+
+  function updateSplashTilt(clientX, clientY) {
+    const xRatio = (clientX / window.innerWidth - 0.5) * 2;
+    const yRatio = (clientY / window.innerHeight - 0.5) * 2;
+    splashStage.style.setProperty("--ry", `${(xRatio * 18).toFixed(1)}deg`);
+    splashStage.style.setProperty("--rx", `${(-yRatio * 15).toFixed(1)}deg`);
+  }
+  splash.addEventListener("mousemove", e => updateSplashTilt(e.clientX, e.clientY));
+  splash.addEventListener("touchmove", e => {
+    if (e.touches[0]) updateSplashTilt(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+  splash.addEventListener("click", closeSplash);
+  enterShopBtn.addEventListener("click", e => {
+    e.stopPropagation();
+    closeSplash();
+  });
+  document.getElementById("splashBtn").addEventListener("click", () => {
+    splashStage.style.setProperty("--rx", "0deg");
+    splashStage.style.setProperty("--ry", "0deg");
+    splash.classList.remove("hidden");
+    requestAnimationFrame(() => splash.classList.remove("out"));
+  });
+
+  document.getElementById("bottomNav").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (b) showView(b.dataset.v);
+  });
+  document.getElementById("menuBtn").onclick = () => showView("catalog");
+  document.getElementById("btnToCat").onclick = () => showView("catalog");
+  document.getElementById("btnToDrop").onclick = () => { cat = "drop"; showView("catalog"); };
+  document.getElementById("allFromSwipe").onclick = () => showView("catalog");
+  document.getElementById("allFromHits").onclick = () => showView("catalog");
+  document.getElementById("searchTopBtn").onclick = () => { showView("catalog"); setTimeout(() => document.getElementById("searchInp").focus(), 150); };
+
+  function startTinder() {
+    tinderDeck = [...PRODUCTS].sort(() => Math.random() - 0.5).slice(0, 12);
+    tinderIdx = 0;
+    tinderLiked = [];
+    renderTinderCard();
+    document.getElementById("tinderOverlay").classList.add("open");
+  }
+
+  function renderTinderCard() {
+    const body = document.getElementById("tinderBody");
+    const prog = document.getElementById("tinderProgress");
+    if (tinderIdx >= tinderDeck.length) {
+      prog.textContent = `Готово! Обрано речей: ${tinderLiked.length}`;
+      if (!tinderLiked.length) {
+        body.innerHTML = `<div style="text-align:center;padding:18px 0">
+          <p style="color:var(--muted);margin-bottom:12px">Ти пропустив усі картки. Спробуємо ще раз?</p>
+          <button class="btn-main" id="tinderRestartBtn" type="button" style="max-width:none;width:100%">Почати заново</button>
+        </div>`;
+      } else {
+        const defaultSz = p => p.cat === "shoes" || p.seg === "shoes" ? "42" : "L";
+        body.innerHTML = `
+          <div style="font-size:13px;font-weight:800;margin-bottom:8px;color:#9be7ff">Твій лут із дропу (передплата 50% — ${fmt(Math.round(tinderLiked.reduce((s, x) => s + x.price, 0) * 0.5))}):</div>
+          ${tinderLiked.map(p => `<div class="cart-row">
+            <div>
+              <div style="font-weight:800;font-size:13px">${p.name}</div>
+              <div style="font-size:11px;color:var(--muted)">${p.color} • розмір ${defaultSz(p)}</div>
+            </div>
+            <strong>${fmt(p.price)}</strong>
+          </div>`).join("")}
+          <button class="btn-main" id="tinderAddAllBtn" type="button" style="max-width:none;width:100%;margin-top:8px">🛍 Додати весь лут у кошик</button>
+        `;
+      }
+      const rBtn = document.getElementById("tinderRestartBtn");
+      if (rBtn) rBtn.onclick = startTinder;
+      const addAllBtn = document.getElementById("tinderAddAllBtn");
+      if (addAllBtn) {
+        addAllBtn.onclick = () => {
+          tinderLiked.forEach(p => addCart(p.id, p.cat === "shoes" || p.seg === "shoes" ? "42" : "L", true));
+          document.getElementById("tinderOverlay").classList.remove("open");
+          toast(`Додано ${tinderLiked.length} речей у кошик!`);
+          showView("cart");
+        };
+      }
+      return;
+    }
+
+    const p = tinderDeck[tinderIdx];
+    prog.textContent = `Картка ${tinderIdx + 1} з ${tinderDeck.length} • Вподобано: ${tinderLiked.length}`;
+    body.innerHTML = `
+      <div class="tinder-card" id="activeTinderCard">
+        <div class="tinder-img">
+          ${getProductImgHTML(p, "tinder", `<div style="font-size:52px">🧥</div>`)}
+        </div>
+        <div style="font-size:16px;font-weight:900">${p.name}</div>
+        <div style="font-size:12px;color:var(--muted);margin:4px 0 8px">${p.color} • Розміри: ${p.sizes[0]}–${p.sizes[p.sizes.length - 1]}</div>
+        <div style="font-size:18px;font-weight:900;color:#9be7ff">${fmt(p.price)} <span style="font-size:11px;color:var(--muted)">(50%: ${fmt(Math.round(p.price * 0.5))})</span></div>
+        <div class="tinder-btns">
+          <button class="t-act t-no" id="tNoBtn" type="button">✕ Ні</button>
+          <button class="t-act t-yes" id="tYesBtn" type="button">♥ Лайк</button>
+        </div>
+      </div>
+    `;
+
+    const cardEl = document.getElementById("activeTinderCard");
+    let startX = 0;
+    cardEl.addEventListener("touchstart", e => { startX = e.touches[0].clientX; }, { passive: true });
+    cardEl.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - startX;
+      if (dx > 55) voteTinder(true);
+      else if (dx < -55) voteTinder(false);
+    });
+
+    document.getElementById("tNoBtn").onclick = () => voteTinder(false);
+    document.getElementById("tYesBtn").onclick = () => voteTinder(true);
+  }
+
+  function voteTinder(liked) {
+    const p = tinderDeck[tinderIdx];
+    if (liked && p) tinderLiked.push(p);
+    tinderIdx++;
+    renderTinderCard();
+  }
+
+  document.getElementById("openSwipeBtn").onclick = startTinder;
+  document.getElementById("closeTinder").onclick = () => document.getElementById("tinderOverlay").classList.remove("open");
+
+  function renderCarousel() {
+    const list = PRODUCTS.filter(p => p.seg === seg);
+    const p = list[carIdx % list.length];
+    document.getElementById("carStage").innerHTML = getProductImgHTML(
+      p,
+      "carousel",
+      `<div style="font-size:52px">🧥</div>`
+    );
+    document.getElementById("carName").textContent = `${p.name} — ${p.color}`;
+    document.getElementById("carPrice").textContent = `${fmt(p.price)} • 50%: ${fmt(Math.round(p.price * 0.5))}`;
+    document.getElementById("nowTicker").textContent = `Щойно в дропі: ${p.name} — ${p.color} • ${p.sizes[0]}–${p.sizes[p.sizes.length - 1]}`;
+    document.getElementById("carouselBox").dataset.pid = p.id;
+  }
+
+  document.getElementById("heroSeg").addEventListener("click", e => {
+    const b = e.target.closest(".seg-btn"); if (!b) return;
+    document.querySelectorAll(".seg-btn").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    seg = b.dataset.seg; carIdx = 0; renderCarousel();
+  });
+  document.getElementById("carouselBox").onclick = function () { openDetail(+this.dataset.pid); };
+  setInterval(() => { carIdx++; renderCarousel(); }, 3400);
+
+  function cardHTML(p) {
+    const isFav = fav.includes(p.id);
+    const szLabel = `${p.sizes[0]}–${p.sizes[p.sizes.length - 1]}`;
+    return `<article class="card" data-pid="${p.id}">
+      <div class="thumb">
+        ${getProductImgHTML(p, "card", "")}
+        <span class="cam-tag">📷 ${getPhotoCount(p)}</span>
+        <button class="fav-btn ${isFav ? "on" : ""}" data-fav="${p.id}" type="button">${isFav ? "♥" : "♡"}</button>
+        <button class="plus-btn" data-plus="${p.id}" type="button">+</button>
+      </div>
+      <div class="c-body">
+        <div class="c-title">${p.name}</div>
+        <div class="c-meta">${p.color} • ${szLabel}</div>
+        <div class="c-prices">
+          <span class="c-price">${fmt(p.price)}</span>
+          ${p.old ? `<span class="c-old">${fmt(p.old)}</span>` : ""}
+          ${p.drop ? `<span class="b-new">НОВИЙ ДРОП</span>` : ""}
+          ${p.disc ? `<span class="b-new">${p.disc}</span>` : ""}
+        </div>
+        ${p.low ? `<span class="b-low">ЗАКІНЧУЄТЬСЯ</span>` : ""}
+      </div>
+    </article>`;
+  }
+
+  function renderHits() {
+    document.getElementById("hitsGrid").innerHTML = PRODUCTS.filter(p => p.hit).map(cardHTML).join("");
+  }
+
+  function renderCatalog() {
+    document.querySelectorAll("#catChips .chip").forEach(c => c.classList.toggle("active", c.dataset.c === cat));
+    document.querySelectorAll("#priceChips .chip").forEach(c => c.classList.toggle("active", c.dataset.pr === priceFilter));
+    const list = PRODUCTS.filter(p => {
+      const okCat = cat === "all" ? true : (cat === "drop" ? p.drop : p.cat === cat);
+      const okPr = priceFilter === "all"
+        ? true
+        : (priceFilter === "low" ? p.price < 3000 : (priceFilter === "mid" ? p.price >= 3000 && p.price <= 4500 : p.price > 4500));
+      const okQ = !query || p.name.toLowerCase().includes(query) || p.color.toLowerCase().includes(query) || p.art.toLowerCase().includes(query);
+      return okCat && okPr && okQ;
+    });
+    document.getElementById("catCnt").textContent = `${list.length} товарів`;
+    document.getElementById("catGrid").innerHTML = list.map(cardHTML).join("");
+  }
+
+  function renderFav() {
+    const list = PRODUCTS.filter(p => fav.includes(p.id));
+    document.getElementById("favGrid").innerHTML = list.length ? list.map(cardHTML).join("") : `<p style="color:var(--muted)">Обране порожнє. Натисніть ♡ на товарі.</p>`;
+  }
+
+  function addCart(id, size, silent = false) {
+    const p = PRODUCTS.find(x => x.id === id); if (!p) return;
+    const ex = cart.find(x => x.id === id && x.size === size);
+    ex ? ex.qty++ : cart.push({ id: p.id, name: p.name, color: p.color, price: p.price, size, qty: 1 });
+    setLS("rs_clone_cart", cart);
+    updateBadges();
+    if (!silent) toast(`Додано в кошик: ${p.name} • ${size}`);
+  }
+
+  document.addEventListener("click", e => {
+    const fb = e.target.closest("[data-fav]");
+    if (fb) {
+      e.stopPropagation();
+      const id = +fb.dataset.fav;
+      fav = fav.includes(id) ? fav.filter(x => x !== id) : [...fav, id];
+      setLS("rs_clone_fav", fav);
+      updateBadges(); renderHits(); renderCatalog(); renderFav();
+      return;
+    }
+    const pb = e.target.closest("[data-plus]");
+    if (pb) {
+      e.stopPropagation();
+      pickPid = +pb.dataset.plus;
+      const p = PRODUCTS.find(x => x.id === pickPid);
+      document.getElementById("szTitle").textContent = p.name;
+      document.getElementById("szSub").textContent = `${p.color} — ${fmt(p.price)} (50%: ${fmt(Math.round(p.price * 0.5))})`;
+      document.getElementById("szGrid").innerHTML = p.sizes.map(s => `<button class="sz-btn" data-pick="${s}">${s}</button>`).join("");
+      document.getElementById("szOverlay").classList.add("open");
+      return;
+    }
+    const card = e.target.closest(".card");
+    if (card) openDetail(+card.dataset.pid);
+  });
+
+  document.getElementById("szGrid").onclick = e => {
+    const b = e.target.closest("[data-pick]"); if (!b) return;
+    addCart(pickPid, b.dataset.pick);
+    document.getElementById("szOverlay").classList.remove("open");
+  };
+  document.getElementById("closeSz").onclick = () => document.getElementById("szOverlay").classList.remove("open");
+  document.getElementById("szDetailBtn").onclick = () => {
+    document.getElementById("szOverlay").classList.remove("open");
+    openDetail(pickPid);
+  };
+
+  function openDetail(id) {
+    const p = PRODUCTS.find(x => x.id === id); if (!p) return;
+    detailPid = id; detailSz = p.sizes[0];
+    document.getElementById("dArt").textContent = `Арт. ${p.art}`;
+    document.getElementById("dName").textContent = p.name;
+    document.getElementById("dColor").textContent = `Колір: ${p.color}`;
+    document.getElementById("dPrice").textContent = fmt(p.price);
+    document.getElementById("dHalfPrice").textContent = `Передплата 50%: ${fmt(Math.round(p.price * 0.5))} • Китай 12–15 днів`;
+    document.getElementById("calcSizeRes").style.display = "none";
+    document.getElementById("dImgBox").innerHTML = getProductImgHTML(
+      p,
+      "detail",
+      ""
+    );
+    document.getElementById("dSizes").innerHTML = p.sizes.map((s, i) => `<button class="sz-btn ${i===0?"active":""}" data-dsz="${s}">${s}</button>`).join("");
+    document.getElementById("itemOverlay").classList.add("open");
+  }
+  document.getElementById("closeItem").onclick = () => document.getElementById("itemOverlay").classList.remove("open");
+  document.getElementById("dSizes").onclick = e => {
+    const b = e.target.closest("[data-dsz]"); if (!b) return;
+    document.querySelectorAll("#dSizes .sz-btn").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); detailSz = b.dataset.dsz;
+  };
+  document.getElementById("dAddBtn").onclick = () => {
+    addCart(detailPid, detailSz);
+    document.getElementById("itemOverlay").classList.remove("open");
+  };
+
+  document.getElementById("dShareBtn").onclick = () => {
+    const p = PRODUCTS.find(x => x.id === detailPid); if (!p) return;
+    const shareText = `${p.name} (${p.color}) — ${fmt(p.price)} | Передплата 50%: ${fmt(Math.round(p.price * 0.5))} | Розміри: ${p.sizes[0]}–${p.sizes[p.sizes.length - 1]} | У Китаї часто маломірить ~0.5 | Доставка 12–15 днів | ReStok_Shop`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareText).catch(() => {});
+    }
+    toast("Опис товару скопійовано для відправки другу!");
+  };
+
+  document.getElementById("calcSizeBtn").onclick = () => {
+    const h = +document.getElementById("calcHeight").value;
+    const w = +document.getElementById("calcWeight").value;
+    const resEl = document.getElementById("calcSizeRes");
+    const p = PRODUCTS.find(x => x.id === detailPid);
+    if (!h || !w || h < 120 || h > 225 || w < 35 || w > 160) {
+      resEl.style.display = "block";
+      resEl.textContent = "Вкажіть реальний зріст (120–225 см) та вагу (35–160 кг).";
+      return;
+    }
+    if (p && (p.seg === "shoes" || p.seg === "acc")) {
+      resEl.style.display = "block";
+      resEl.textContent = p.seg === "shoes"
+        ? "Для взуття (38–46) враховуйте, що у Китаї часто маломірить ~на 0.5 розміру (але не на всіх моделях)."
+        : "У Китаї посадка в основному маломірить ~на 0.5 розміру, але не на всіх моделях — звіряйте за сіткою S–XL.";
+      return;
+    }
+    let rec = "M";
+    if (w < 64 && h < 175) rec = "S";
+    else if (w < 76 && h < 182) rec = "M";
+    else if (w < 88 && h < 188) rec = "L";
+    else rec = "XL";
+
+    resEl.style.display = "block";
+    resEl.textContent = `✅ Рекомендований розмір: ${rec} (сітка S–XL, з урахуванням маломірності ~0.5 у Китаї — не на всіх моделях).`;
+    detailSz = rec;
+    document.querySelectorAll("#dSizes .sz-btn").forEach(b => b.classList.toggle("active", b.dataset.dsz === rec));
+  };
+
+  function shrink(file) {
+    return new Promise(res => {
+      const r = new FileReader();
+      r.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const k = img.width > 480 ? 480 / img.width : 1;
+          const c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(img.width * k));
+          c.height = Math.max(1, Math.round(img.height * k));
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          res(c.toDataURL("image/jpeg", .62));
+        };
+        img.src = r.result;
+      };
+      r.readAsDataURL(file);
+    });
+  }
+  document.getElementById("dFile").onchange = async e => {
+    if (!detailPid || !e.target.files.length) return;
+    const pid = detailPid;
+    const arr = await Promise.all([...e.target.files].map(shrink));
+    const nextList = [...(photos[pid] || []), ...arr];
+    try {
+      await savePhotoItemToDB(pid, nextList);
+      photos[pid] = nextList;
+      openDetail(pid); renderCarousel(); renderHits(); renderCatalog();
+      toast("Фото збережено в базі браузера!");
+    } catch (err) {
+      toast("Не вдалося зберегти фото: " + ((err && err.message) || "помилка пам'яті"));
+    }
+    e.target.value = "";
+  };
+  document.getElementById("dClear").onclick = async () => {
+    if (!detailPid) return;
+    const pid = detailPid;
+    try {
+      await savePhotoItemToDB(pid, null);
+      delete photos[pid];
+      openDetail(pid); renderCarousel(); renderHits(); renderCatalog();
+      toast("Фото скинуто");
+    } catch {
+      toast("Не вдалося скинути фото");
+    }
+  };
+
+  document.getElementById("catChips").onclick = e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    cat = b.dataset.c; renderCatalog();
+  };
+  document.getElementById("priceChips").onclick = e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    priceFilter = b.dataset.pr; renderCatalog();
+  };
+  document.getElementById("searchInp").oninput = e => { query = e.target.value.trim().toLowerCase(); renderCatalog(); };
+
+  const cityInp = document.getElementById("cCity");
+  const cityAc = document.getElementById("cityAc");
+  const branchInp = document.getElementById("cBranch");
+  const branchAc = document.getElementById("branchAc");
+
+  function showCitySuggestions(val) {
+    const q = val.trim().toLowerCase();
+    const matches = UA_CITIES.filter(c => !q || c.name.toLowerCase().includes(q)).slice(0, 8);
+    if (!matches.length) { cityAc.classList.remove("open"); return; }
+    cityAc.innerHTML = matches.map(c =>
+      `<div class="ac-item" data-city="${c.name}"><span>🏙 ${c.name}</span><span class="ac-sub">${c.region}</span></div>`
+    ).join("");
+    cityAc.classList.add("open");
+  }
+
+  function showBranchSuggestions(val) {
+    const q = val.trim().toLowerCase();
+    const city = cityInp.value.trim();
+    const typeFilter = delType.includes("Поштомат") ? "Поштомат" : (delType.includes("Кур'єр") ? "Кур'єр" : "");
+    let list = NP_BRANCH_TEMPLATES.filter(b => !typeFilter || b.includes(typeFilter));
+    if (q) {
+      list = list.filter(b => b.toLowerCase().includes(q));
+      if (!list.length && /^\d+$/.test(q)) {
+        list = [`Відділення №${q}`, `Поштомат №${q}`];
+      }
+    }
+    if (!list.length) { branchAc.classList.remove("open"); return; }
+    branchAc.innerHTML = list.slice(0, 8).map(b =>
+      `<div class="ac-item" data-branch="${b}"><span>📦 ${b}</span><span class="ac-sub">${city || "Нова Пошта"}</span></div>`
+    ).join("");
+    branchAc.classList.add("open");
+  }
+
+  cityInp.addEventListener("focus", () => showCitySuggestions(cityInp.value));
+  cityInp.addEventListener("input", () => showCitySuggestions(cityInp.value));
+  cityAc.addEventListener("click", e => {
+    const item = e.target.closest("[data-city]"); if (!item) return;
+    cityInp.value = item.dataset.city;
+    cityAc.classList.remove("open");
+    branchInp.focus();
+    showBranchSuggestions(branchInp.value);
+  });
+
+  branchInp.addEventListener("focus", () => showBranchSuggestions(branchInp.value));
+  branchInp.addEventListener("input", () => showBranchSuggestions(branchInp.value));
+  branchAc.addEventListener("click", e => {
+    const item = e.target.closest("[data-branch]"); if (!item) return;
+    branchInp.value = item.dataset.branch;
+    branchAc.classList.remove("open");
+  });
+
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".ac-wrap")) {
+      cityAc.classList.remove("open");
+      branchAc.classList.remove("open");
+    }
+  });
+
+  function copyTextSafe(val, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(val).catch(() => {});
+    }
+    toast(label);
+  }
+
+  document.getElementById("copyCardBtn").onclick = () => {
+    copyTextSafe(CONFIG.CARD_NUMBER, "Номер картки скопійовано: " + CONFIG.CARD_NUMBER);
+  };
+
+  document.getElementById("applyPromoBtn").onclick = () => {
+    const code = document.getElementById("promoInp").value.trim().toUpperCase();
+    if (!code) {
+      appliedPromo = null;
+      renderCart();
+      return;
+    }
+    if (PROMO_CODES[code]) {
+      appliedPromo = { code, ...PROMO_CODES[code] };
+      toast(`Промокод ${code} активовано (${PROMO_CODES[code].label})!`);
+      renderCart();
+    } else {
+      toast("Невірний промокод. Спробуйте TIKTOK5 або RESTOK");
+    }
+  };
+
+  async function sendToTelegram(text) {
+    if (!CONFIG.TELEGRAM_BOT_TOKEN || !CONFIG.TELEGRAM_CHAT_ID) {
+      return { ok: false, reason: "Не задано токен бота або chat_id" };
+    }
+    const url = `https://api.telegram.org/bot${CONFIG.TELEGRAM_BOT_TOKEN}/sendMessage`;
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: CONFIG.TELEGRAM_CHAT_ID, text })
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok && data && data.ok) {
+        return { ok: true, reason: "" };
+      }
+      return { ok: false, reason: (data && data.description) || `HTTP ${res.status}` };
+    } catch (err) {
+      return { ok: false, reason: (err && err.message) || "Запит заблоковано браузером/мережею" };
+    }
+  }
+
+  function renderCart() {
+    const box = document.getElementById("cartItems");
+    const chk = document.getElementById("checkoutBox");
+    if (!cart.length) {
+      box.innerHTML = `<p style="color:var(--muted)">Кошик порожній. Натисніть «+» на картці товару.</p>`;
+      chk.style.display = "none"; return;
+    }
+    chk.style.display = "block";
+    box.innerHTML = cart.map((c, i) => {
+      return `<div class="cart-row">
+        <div>
+          <div style="font-weight:800;font-size:14px">${c.name}</div>
+          <div style="font-size:11px;color:var(--muted)">${c.color} • ${c.size}</div>
+          <div style="font-weight:900;font-size:13px;margin-top:3px">${fmt(c.price * c.qty)}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <button class="icon-btn" data-dec="${i}">−</button>
+          <strong>${c.qty}</strong>
+          <button class="icon-btn" data-inc="${i}">+</button>
+        </div>
+      </div>`;
+    }).join("");
+
+    const p = calcCartPricing();
+    const comboEl = document.getElementById("comboBanner");
+    if (p.comboPct > 0) {
+      comboEl.style.display = "block";
+      comboEl.textContent = `🎁 Активна знижка -5% за комплект (${p.totalQty} речі в кошику)!`;
+    } else {
+      comboEl.style.display = "none";
+    }
+
+    const discLine = document.getElementById("discountLine");
+    if (p.discountPct > 0) {
+      discLine.style.display = "block";
+      discLine.textContent = `Знижка ${p.discountPct}%: −${fmt(p.discountAmount)} (без знижки ${fmt(p.rawSum)})`;
+    } else {
+      discLine.style.display = "none";
+    }
+
+    document.getElementById("remCalcBox").innerHTML = payType === "prepay"
+      ? `💸 Зараз передплата 50%: <strong>${fmt(p.halfSum)}</strong> • Залишок на Новій Пошті через 12–15 днів: <strong>${fmt(p.remSum)}</strong>`
+      : `💳 Повна оплата зараз: <strong>${fmt(p.finalTotal)}</strong> • Залишок при отриманні: <strong>0 ₴</strong>`;
+
+    document.getElementById("cartSum").textContent = fmt(p.finalTotal);
+    document.getElementById("halfPaySum").textContent = fmt(p.halfSum);
+    document.getElementById("fullPaySum").textContent = fmt(p.finalTotal);
+    document.getElementById("paySubmitBtn").textContent = payType === "prepay"
+      ? `Оплатити 50% (${fmt(p.halfSum)})`
+      : `Оплатити повністю (${fmt(p.finalTotal)})`;
+  }
+
+  document.getElementById("cartItems").onclick = e => {
+    const inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]");
+    if (inc) cart[+inc.dataset.inc].qty++;
+    if (dec) { const i = +dec.dataset.dec; cart[i].qty--; if (cart[i].qty <= 0) cart.splice(i, 1); }
+    setLS("rs_clone_cart", cart); renderCart(); updateBadges();
+  };
+
+  document.getElementById("delChips").onclick = e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    document.querySelectorAll("#delChips .chip").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); delType = b.dataset.d;
+  };
+
+  document.querySelectorAll(".pay-opt").forEach(el => {
+    el.onclick = () => {
+      document.querySelectorAll(".pay-opt").forEach(x => x.classList.remove("active"));
+      el.classList.add("active"); payType = el.dataset.pay; renderCart();
+    };
+  });
+
+  document.getElementById("paySubmitBtn").onclick = async () => {
+    const last = document.getElementById("cLast").value.trim();
+    const first = document.getElementById("cFirst").value.trim();
+    const phone = document.getElementById("cPhone").value.trim();
+    const city = document.getElementById("cCity").value.trim();
+    const branch = document.getElementById("cBranch").value.trim();
+    const comment = document.getElementById("cComment").value.trim();
+    const msg = document.getElementById("orderMsg");
+
+    if (!last || !first || !phone || !city || !branch) {
+      msg.style.display = "block";
+      msg.innerHTML = `<div class="order-title">Заповніть обов'язкові поля</div>Прізвище, ім'я, телефон, місто та відділення НП.`;
+      return;
+    }
+
+    const btn = document.getElementById("paySubmitBtn");
+    btn.disabled = true;
+    const prevBtnTxt = btn.textContent;
+    btn.textContent = "Надсилаємо...";
+
+    const p = calcCartPricing();
+    const id = "#" + Math.floor(10000 + Math.random() * 90000);
+    const payLabel = payType === "prepay"
+      ? `Передплата 50%: ${fmt(p.halfSum)} (залишок при отриманні: ${fmt(p.remSum)})`
+      : `Повна оплата 100%: ${fmt(p.finalTotal)}`;
+
+    const text =
+      `❄️ НОВЕ ЗАМОВЛЕННЯ ReStok_Shop ${id}\n` +
+      `Клієнт: ${last} ${first} (${phone})\n` +
+      `Доставка (Китай 12–15 днів): ${delType}, ${city}, ${branch}\n` +
+      `Примітка: у Китаї часто маломірить ~0.5 (не на всіх моделях)\n` +
+      `Загальна сума: ${fmt(p.finalTotal)}` + (p.discountPct ? ` (знижка ${p.discountPct}%: −${fmt(p.discountAmount)})` : "") + `\n` +
+      `Оплата: ${payLabel}\n` +
+      (appliedPromo ? `Промокод: ${appliedPromo.code}\n` : "") +
+      `Картка: ${CONFIG.CARD_NUMBER}\n` +
+      (comment ? `Коментар: ${comment}\n` : "") +
+      `Товари:\n` +
+      cart.map(x => `• ${x.name} [${x.size}] ×${x.qty} — ${fmt(x.price * x.qty)}`).join("\n");
+
+    const tgRes = await sendToTelegram(text);
+
+    orders.unshift({ id, total: p.finalTotal, payLabel, city: `${city}, ${branch}`, date: new Date().toLocaleDateString("uk-UA"), text });
+    setLS("rs_clone_orders", orders);
+    cart = [];
+    appliedPromo = null;
+    setLS("rs_clone_cart", cart);
+    updateBadges();
+    renderCart();
+    btn.disabled = false;
+    btn.textContent = prevBtnTxt;
+
+    const tgShareUrl = `${CONFIG.BOT_URL}?text=${encodeURIComponent(text)}`;
+    const tgLine = tgRes.ok
+      ? `✅ Заявку надіслано продавцю в Telegram.`
+      : `<div class="err-note">⚠️ Прямий запит у Telegram не пройшов: <strong>${tgRes.reason}</strong>. Заявку збережено в профілі — натисніть «Відправити в Telegram» нижче або скопіюйте текст.</div>`;
+
+    msg.style.display = "block";
+    msg.innerHTML =
+      `<div class="order-title">✅ Замовлення ${id} прийнято!</div>` +
+      `<div>${tgLine}</div>` +
+      `<div style="margin-top:8px">Доставка з Китаю: <strong>12–15 днів</strong>. Щоб підтвердити бронь, перекажіть кошти (<strong>${payLabel}</strong>) на Банку або картку <strong>${CONFIG.CARD_NUMBER}</strong> — після перевірки оплати ми зв'яжемось з вами.</div>` +
+      `<div class="order-actions">` +
+        `<a class="btn-main" style="max-width:none;padding:9px 12px;font-size:12px" href="${CONFIG.PAYMENT_LINK}" target="_blank" rel="noopener noreferrer">🏺 Оплатити на Банку</a>` +
+        `<a class="btn-dark" style="max-width:none;padding:9px 12px;font-size:12px" href="${tgShareUrl}" target="_blank" rel="noopener noreferrer">✈ Відправити в Telegram</a>` +
+        `<button class="lang-pill" id="copyOrderBtn" type="button">📋 Скопіювати замовлення</button>` +
+      `</div>`;
+
+    const copyOrderBtn = document.getElementById("copyOrderBtn");
+    if (copyOrderBtn) {
+      copyOrderBtn.onclick = () => copyTextSafe(text, "Текст замовлення скопійовано!");
+    }
+  };
+
+  function renderProfile() {
+    document.getElementById("pPhone").value = prof.phone || "";
+    document.getElementById("pName").value = prof.name || "";
+    document.getElementById("pCity").value = prof.city || "";
+    document.getElementById("ordersBox").innerHTML = orders.length
+      ? orders.map(o => `<div class="info-card" style="margin-bottom:8px"><h4>Замовлення ${o.id} • ${fmt(o.total)}</h4><p>${o.date} • Китай 12–15 днів • ${o.payLabel}<br>${o.city}</p></div>`).join("")
+      : `<p style="color:var(--muted);font-size:12px">Замовлень поки немає.</p>`;
+  }
+
+  document.getElementById("saveProf").onclick = () => {
+    prof = {
+      phone: document.getElementById("pPhone").value.trim(),
+      name: document.getElementById("pName").value.trim(),
+      city: document.getElementById("pCity").value.trim()
+    };
+    setLS("rs_clone_prof", prof);
+    toast("Профіль збережено!");
+  };
+
+  document.querySelectorAll(".faq").forEach(f => {
+    f.onclick = () => {
+      f.classList.toggle("open");
+      f.querySelector(".faq-q span:last-child").textContent = f.classList.contains("open") ? "−" : "+";
+    };
+  });
+
+  const cvs = document.getElementById("snow"), ctx = cvs.getContext("2d");
+  let w = cvs.width = innerWidth, h = cvs.height = innerHeight;
+  onresize = () => { w = cvs.width = innerWidth; h = cvs.height = innerHeight; };
+  const fl = Array.from({ length: 42 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 1.2 + Math.random() * 2.2, v: .45 + Math.random() * .9 }));
+  (function loop() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "rgba(225,242,255,.72)";
+    for (const f of fl) { f.y += f.v; if (f.y > h) f.y = -5; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill(); }
+    requestAnimationFrame(loop);
+  })();
+
+  let sec = 86400 + 26 * 60 + 38;
+  setInterval(() => {
+    sec = sec > 0 ? sec - 1 : 86400;
+    document.getElementById("tD").textContent = String(Math.floor(sec / 86400)).padStart(2, "0");
+    document.getElementById("tH").textContent = String(Math.floor((sec % 86400) / 3600)).padStart(2, "0");
+    document.getElementById("tM").textContent = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+    document.getElementById("tS").textContent = String(sec % 60).padStart(2, "0");
+  }, 1000);
+
+  document.getElementById("totalModelsTxt").textContent = `${PRODUCTS.length} моделей доступно до замовлення`;
+  const statCountEl = document.getElementById("statCount");
+  if (statCountEl) statCountEl.textContent = String(PRODUCTS.length);
+
+  (async function initApp() {
+    photos = await loadAllPhotosFromDB();
+    updateBadges();
+    renderCarousel();
+    renderHits();
+    renderCatalog();
+  })();
+})();
+</script>
+</body>
+</html>
