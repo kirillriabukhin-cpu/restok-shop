@@ -30,36 +30,25 @@
   .splash {
     position: fixed; inset: 0; z-index: 999;
     perspective: 1100px;
-    transform-style: preserve-3d;
     background:
       radial-gradient(ellipse at 50% 42%, rgba(45, 125, 255, 0.45), transparent 58%),
       linear-gradient(180deg, #06142e 0%, #0b2452 48%, #030814 52%, #061530 100%);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    transition: opacity .35s ease, transform .35s ease;
+    transition: opacity .3s ease, transform .3s ease;
     cursor: pointer;
     overflow: hidden;
-  }
-  .splash::before {
-    content: "";
-    position: absolute;
-    width: 520px; height: 520px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(90,162,255,.22), transparent 65%);
-    transform: translateZ(-120px);
-    pointer-events: none;
   }
   .splash-3d-stage {
     --rx: 0deg;
     --ry: 0deg;
-    transform-style: preserve-3d;
     transform: rotateX(var(--rx)) rotateY(var(--ry));
-    transition: transform .18s ease-out;
+    transition: transform .16s ease-out;
     display: flex; flex-direction: column; align-items: center;
     padding: 20px;
   }
   .splash.out {
     opacity: 0;
-    transform: scale(1.08);
+    transform: scale(1.06);
     pointer-events: none;
   }
   .splash.hidden {
@@ -70,47 +59,40 @@
     font-size: clamp(42px, 11vw, 76px);
     font-weight: 900; line-height: 0.94; text-align: center; text-transform: uppercase;
     color: #fff;
-    transform: translateZ(65px);
     text-shadow:
       0 2px 0 #2b7cff,
       0 4px 0 #1f64d6,
       0 6px 0 #174aa6,
       0 8px 0 #103578,
-      0 22px 42px rgba(37,117,245,.88);
+      0 20px 38px rgba(37,117,245,.85);
     animation: splashFloat3d 3s ease-in-out infinite;
   }
-  .splash-logo span {
-    display: block;
-    color: #5aa2ff;
-    transform: translateZ(25px);
-  }
+  .splash-logo span { display: block; color: #5aa2ff; }
   .splash-line {
     width: min(360px, 82vw); height: 3px; margin: 16px 0 10px;
-    transform: translateZ(40px);
     background: linear-gradient(90deg, transparent, #8ec5ff, #ffffff, #8ec5ff, transparent);
-    box-shadow: 0 0 24px #5aa2ff, 0 0 48px #2575f5;
+    box-shadow: 0 0 20px #5aa2ff;
   }
   .splash-refl {
     font-size: clamp(38px, 9.5vw, 66px);
     font-weight: 900; line-height: 0.9; text-align: center; text-transform: uppercase;
-    transform: translateZ(15px) scaleY(-1);
+    transform: scaleY(-1);
     background: linear-gradient(180deg, rgba(140,198,255,.35), transparent 75%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: blur(1.4px);
+    filter: blur(1.2px);
   }
   .splash-enter-btn {
     margin-top: 26px;
-    transform: translateZ(50px);
     font-size: 13px; font-weight: 800; color: #fff; letter-spacing: .1em; text-transform: uppercase;
-    padding: 10px 22px; border-radius: 999px;
+    padding: 11px 24px; border-radius: 999px;
     background: linear-gradient(90deg, #2575f5, #4b96ff);
     border: 1px solid rgba(142,197,255,.55);
     box-shadow: 0 8px 24px rgba(37,117,245,.55);
     cursor: pointer;
   }
   @keyframes splashFloat3d {
-    0%,100% { transform: translateZ(65px) translateY(0px) rotateZ(-1deg); }
-    50% { transform: translateZ(85px) translateY(-8px) rotateZ(1deg); }
+    0%,100% { transform: translateY(0px) rotateZ(-1deg); }
+    50% { transform: translateY(-7px) rotateZ(1deg); }
   }
 
   .ticker {
@@ -123,7 +105,7 @@
 
   .header {
     position: sticky; top: 0; z-index: 40;
-    background: rgba(4, 9, 20, 0.92); backdrop-filter: blur(10px);
+    background: rgba(4, 9, 20, 0.94); backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border);
     padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
   }
@@ -144,9 +126,9 @@
 
   .container { position: relative; z-index: 5; max-width: 960px; margin: 0 auto; padding: 12px 14px 96px; }
   .view { display: none; }
-  .view.active { display: block; animation: viewIn .35s ease; }
+  .view.active { display: block; animation: viewIn .25s ease; }
   @keyframes viewIn {
-    from { opacity: 0; transform: translateY(10px); }
+    from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
@@ -307,15 +289,17 @@
     background: linear-gradient(180deg, #0f2142 0%, #081327 100%);
     border: 1px solid var(--border); border-radius: 18px; padding: 8px;
     display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
+    content-visibility: auto;
+    contain-intrinsic-size: 270px;
   }
   .thumb {
     position: relative; aspect-ratio: 1/1.05; border-radius: 14px;
     background: radial-gradient(circle at 50% 80%, rgba(47,128,255,.25), #060f20);
     overflow: hidden; display: flex; align-items: center; justify-content: center;
   }
-  .thumb img.full-photo { width: 100%; height: 100%; object-fit: cover; }
+  .thumb img.full-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
   .thumb img.crop-photo { position: absolute; max-width: none; pointer-events: none; }
-  .stub { padding: 10px; text-align: center; color: #b7d6ff; font-size: 11px; font-weight: 700; }
+  .stub { padding: 10px; text-align: center; color: #8ea4c2; font-size: 11px; font-weight: 700; }
   .fav-btn {
     position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 50%;
     border: 1px solid rgba(255,255,255,.2); background: rgba(5,13,28,.8); color: #fff; font-size: 14px; cursor: pointer; z-index: 2;
@@ -341,6 +325,8 @@
     display: inline-block; margin-top: 4px; background: rgba(230,126,34,.2);
     border: 1px solid rgba(230,126,34,.5); color: #f5b041; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 5px;
   }
+
+  .load-more-wrap { text-align: center; margin-top: 16px; }
 
   .nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
@@ -653,6 +639,9 @@
       </div>
       <input class="inp" id="searchInp" type="search" placeholder="Пошук: Moncler, Stone Island, Balenciaga, Jordan..." />
       <div class="prod-grid" id="catGrid"></div>
+      <div class="load-more-wrap" id="loadMoreWrap" style="display:none">
+        <button class="btn-dark" id="loadMoreBtn" type="button" style="max-width:260px;width:100%">Показати ще товари ↓</button>
+      </div>
     </section>
 
     <section class="view" id="v-fav">
@@ -1139,21 +1128,115 @@
     { id: 226, art: "RS-2326", name: "Stone Island x Supreme hoodie", color: "бірюзово-зелений", cat: "hoodie", seg: "clothes", price: 3499, drop: true, hit: true, soldOut: false },
     { id: 227, art: "RS-2327", name: "Stone Island x Supreme puffer", color: "чорний", cat: "outerwear", seg: "clothes", price: 4499, drop: true, hit: true, soldOut: false },
     { id: 228, art: "RS-2328", name: "Stone Island puffer", color: "хакі / оливковий", cat: "outerwear", seg: "clothes", price: 3999, soldOut: true }
-];const PRODUCT_IMAGES = { 1: "IMG_0465.JPEG", 2: "IMG_0466.png", 3: "IMG_0467.png", 4: "IMG_0468.png", 5: "IMG_0469.png", 6: "IMG_0470.png", 7: "IMG_0471.png", 8: "IMG_0472.png", 9: "IMG_0473.png", 10: "IMG_0474.png", 11: "IMG_0475.png", 12: "IMG_0476.png", 13: "IMG_0477.png", 14: "IMG_0478.png", 15: "IMG_0479.png", 16: "IMG_0480.png", 17: "IMG_0481.png", 18: "IMG_0482.png", 19: "IMG_0483.png", 20: "IMG_0484.png", 21: "IMG_0485 2.png", 22: "IMG_0486.png", 23: "IMG_0487.png", 24: "IMG_0488.png", 25: "IMG_0489.png", 26: "IMG_0490.png", 27: "IMG_0491.png", 28: "IMG_0492.png", 29: "IMG_0493.png", 30: "IMG_0494.png", 31: "IMG_0495.png", 32: "IMG_0496.png", 33: "IMG_0497.png", 34: "IMG_0498.png", 35: "IMG_0499.png", 36: "IMG_0501.png", 37: "IMG_0502.png", 38: "IMG_0504.png", 39: "IMG_0505.png", 40: "IMG_0506.png", 41: "IMG_0507.png", 42: "IMG_0508.png", 43: "IMG_0509.png", 44: "IMG_0510.png", 45: "IMG_0511.png", 46: "IMG_0512.png", 47: "IMG_0513.png", 48: "IMG_0514.png", 49: "IMG_0515.png", 50: "IMG_0516.png", 51: "IMG_0517.png", 52: "IMG_0518.png", 53: "IMG_0519.png", 54: "IMG_0520.png", 55: "IMG_0521.png", 56: "IMG_0522.png", 57: "IMG_0523.png", 58: "IMG_0524.png", 59: "IMG_0525.png", 60: "IMG_0526.png", 61: "IMG_0527.png", 62: "IMG_0528.png", 63: "IMG_0529.png", 64: "IMG_0530.png", 65: "IMG_0531.png", 66: "IMG_0532.png", 67: "IMG_0533.png", 68: "IMG_0534.png", 69: "IMG_0535.png", 70: "IMG_0536.png", 71: "IMG_0537.png", 72: "IMG_0538.png", 73: "IMG_0539.png", 74: "IMG_0540.png", 75: "IMG_0541.png", 76: "IMG_0542.png", 77: "IMG_0543.png", 78: "IMG_0544.png", 79: "IMG_0545.png", 80: "IMG_0546.png", 81: "IMG_0547.png", 82: "IMG_0548.png", 83: "IMG_0549.png", 84: "IMG_0550.png", 85: "IMG_0551.png", 86: "IMG_0552.png", 87: "IMG_0553.png", 88: "IMG_0554.png", 89: "IMG_0555.png", 90: "IMG_0556.png", 91: "IMG_0557.png", 92: "IMG_0559.png", 93: "IMG_0560.png", 94: "IMG_0561.png", 95: "IMG_0562.png", 96: "IMG_0563.png", 97: "IMG_0564.png", 98: "IMG_0565.png", 99: "IMG_0566.png", 100: "IMG_0567.png", 101: "IMG_0568.png", 102: "IMG_0569.png", 103: "IMG_0570.png", 104: "IMG_0571.png", 105: "IMG_0573.png", 106: "IMG_0574.png", 107: "IMG_0575.png", 108: "IMG_0576.png", 109: "IMG_0578.png", 110: "IMG_0579.png", 111: "IMG_0580.png", 112: "IMG_0581.png", 113: "IMG_0582.png", 114: "IMG_0583.png", 115: "IMG_0584.png", 116: "IMG_0585.png", 117: "IMG_0586.png", 118: "IMG_0587.png", 119: "IMG_0588.png", 120: "IMG_0589.png", 121: "IMG_0590.png", 122: "IMG_0591.png", 123: "IMG_0592.png", 124: "IMG_0593.png", 125: "IMG_0594.png", 126: "IMG_0595.png", 127: "IMG_0596.png", 128: "IMG_0597.png", 129: "IMG_0598.png", 130: "IMG_0599.png", 131: "IMG_0601.png", 132: "IMG_0602.png", 133: "IMG_0603.png", 134: "IMG_0604.png", 135: "IMG_0605.png", 136: "IMG_0606.png", 137: "IMG_0607.png", 138: "IMG_0608.png", 139: "IMG_0609.png", 140: "IMG_0610.png", 141: "IMG_0611.png", 142: "IMG_0612.png", 143: "IMG_0613.png", 144: "IMG_0614.png", 145: "IMG_0615.png", 146: "IMG_0616.png", 147: "IMG_0617.png", 148: "IMG_0618.png", 149: "IMG_0619.png", 150: "IMG_0620.png", 151: "IMG_0621.png", 152: "IMG_0622.png", 153: "IMG_0623.png", 154: "IMG_0624.png", 155: "IMG_0825.png", 156: "IMG_0626.png", 157: "IMG_0627.png", 158: "IMG_0628.png", 159: "IMG_0629.png", 160: "IMG_0630.png", 161: "IMG_0631.png", 162: "IMG_0632.png", 163: "IMG_0633.png", 164: "IMG_0634.png", 165: "IMG_0635.png", 166: "IMG_0636.png", 167: "IMG_0638.png", 168: "IMG_0639.png", 169: "IMG_0640.png", 170: "IMG_0641.png", 171: "IMG_0642.png", 172: "IMG_0643.png", 173: "IMG_0644.png", 174: "IMG_0645.png", 175: "IMG_0646.png", 176: "IMG_0647.png", 177: "IMG_0648.png", 178: "IMG_0649.png", 179: "IMG_0650.png", 180: "IMG_0651.png", 181: "IMG_0654.png", 182: "IMG_0855.png", 183: "IMG_0656.png", 184: "IMG_0657.png", 185: "IMG_0658.png", 186: "IMG_0659.png", 187: "IMG_0660.png", 188: "IMG_0661.png", 189: "IMG_0662.png", 190: "IMG_0663.png", 191: "IMG_0664.png", 192: "IMG_0665.png", 193: "IMG_0666.png", 194: "IMG_0667.png", 195: "IMG_0668.png", 196: "IMG_0669.png", 197: "IMG_0670.png", 198: "IMG_0671.png", 199: "IMG_0672.png", 200: "IMG_0673.png", 201: "IMG_0674.png", 202: "IMG_0675.png", 203: "IMG_0676.png", 204: "IMG_0677.png", 205: "IMG_0678.png", 206: "IMG_0679.png", 207: "IMG_0680.png", 208: "IMG_0681.png", 209: "IMG_0882.png", 210: "IMG_0937.png", 211: "IMG_0938.png", 212: "IMG_0939.png", 213: "IMG_0940.png", 214: "IMG_0941.png", 215: "IMG_0942.png", 216: "IMG_0958.png", 217: "IMG_0959.png", 218: "IMG_0960.png", 219: "IMG_0961.png", 220: "IMG_0962.png", 221: "IMG_0963.png", 222: "IMG_0964.png", 223: "IMG_0965.png" };
+  ];
 
-const PRODUCTS = RAW_PRODUCTS.map((p) => {
-  const file = PRODUCT_IMAGES[p.id];
-  const img = file ? file.replace(/\.png$/i, ".PNG").replace(/\.jpg$/i, ".JPEG") : "";
-  return {
-    ...p,
-    sizes:
-      p.cat === "shoes" || p.seg === "shoes"
-        ? [...SHOES_SIZES]
-        : [...CLOTHES_SIZES],
-    img,
+  const PRODUCT_IMAGES = {
+    1: "IMG_0465.JPEG", 2: "IMG_0466.png", 3: "IMG_0467.png", 4: "IMG_0468.png", 5: "IMG_0469.png",
+    6: "IMG_0470.png", 7: "IMG_0471.png", 8: "IMG_0472.png", 9: "IMG_0473.png", 10: "IMG_0474.png",
+    11: "IMG_0475.png", 12: "IMG_0476.png", 13: "IMG_0477.png", 14: "IMG_0478.png", 15: "IMG_0479.png",
+    16: "IMG_0480.png", 17: "IMG_0481.png", 18: "IMG_0482.png", 19: "IMG_0483.png", 20: "IMG_0484.png",
+    21: "IMG_0485 2.png", 22: "IMG_0486.png", 23: "IMG_0487.png", 24: "IMG_0488.png", 25: "IMG_0489.png",
+    26: "IMG_0490.png", 27: "IMG_0491.png", 28: "IMG_0492.png", 29: "IMG_0493.png", 30: "IMG_0494.png",
+    31: "IMG_0495.png", 32: "IMG_0496.png", 33: "IMG_0497.png", 34: "IMG_0498.png", 35: "IMG_0499.png",
+    36: "IMG_0501.png", 37: "IMG_0502.png", 38: "IMG_0504.png", 39: "IMG_0505.png", 40: "IMG_0506.png",
+    41: "IMG_0507.png", 42: "IMG_0508.png", 43: "IMG_0509.png", 44: "IMG_0510.png", 45: "IMG_0511.png",
+    46: "IMG_0512.png", 47: "IMG_0513.png", 48: "IMG_0514.png", 49: "IMG_0515.png", 50: "IMG_0516.png",
+    51: "IMG_0517.png", 52: "IMG_0518.png", 53: "IMG_0519.png", 54: "IMG_0520.png", 55: "IMG_0521.png",
+    56: "IMG_0522.png", 57: "IMG_0523.png", 58: "IMG_0524.png", 59: "IMG_0525.png", 60: "IMG_0526.png",
+    61: "IMG_0527.png", 62: "IMG_0528.png", 63: "IMG_0529.png", 64: "IMG_0530.png", 65: "IMG_0531.png",
+    66: "IMG_0532.png", 67: "IMG_0533.png", 68: "IMG_0534.png", 69: "IMG_0535.png", 70: "IMG_0536.png",
+    71: "IMG_0537.png", 72: "IMG_0538.png", 73: "IMG_0539.png", 74: "IMG_0540.png", 75: "IMG_0541.png",
+    76: "IMG_0542.png", 77: "IMG_0543.png", 78: "IMG_0544.png", 79: "IMG_0545.png", 80: "IMG_0546.png",
+    81: "IMG_0547.png", 82: "IMG_0548.png", 83: "IMG_0549.png", 84: "IMG_0550.png", 85: "IMG_0551.png",
+    86: "IMG_0552.png", 87: "IMG_0553.png", 88: "IMG_0554.png", 89: "IMG_0555.png", 90: "IMG_0556.png",
+    91: "IMG_0557.png", 92: "IMG_0559.png", 93: "IMG_0560.png", 94: "IMG_0561.png", 95: "IMG_0562.png",
+    96: "IMG_0563.png", 97: "IMG_0564.png", 98: "IMG_0565.png", 99: "IMG_0566.png", 100: "IMG_0567.png",
+    101: "IMG_0568.png", 102: "IMG_0569.png", 103: "IMG_0570.png", 104: "IMG_0571.png", 105: "IMG_0573.png",
+    106: "IMG_0574.png", 107: "IMG_0575.png", 108: "IMG_0576.png", 109: "IMG_0578.png", 110: "IMG_0579.png",
+    111: "IMG_0580.png", 112: "IMG_0581.png", 113: "IMG_0582.png", 114: "IMG_0583.png", 115: "IMG_0584.png",
+    116: "IMG_0585.png", 117: "IMG_0586.png", 118: "IMG_0587.png", 119: "IMG_0588.png", 120: "IMG_0589.png",
+    121: "IMG_0590.png", 122: "IMG_0591.png", 123: "IMG_0592.png", 124: "IMG_0593.png", 125: "IMG_0594.png",
+    126: "IMG_0595.png", 127: "IMG_0596.png", 128: "IMG_0597.png", 129: "IMG_0598.png", 130: "IMG_0599.png",
+    131: "IMG_0601.png", 132: "IMG_0602.png", 133: "IMG_0603.png", 134: "IMG_0604.png", 135: "IMG_0605.png",
+    136: "IMG_0606.png", 137: "IMG_0607.png", 138: "IMG_0608.png", 139: "IMG_0609.png", 140: "IMG_0610.png",
+    141: "IMG_0611.png", 142: "IMG_0612.png", 143: "IMG_0613.png", 144: "IMG_0614.png", 145: "IMG_0615.png",
+    146: "IMG_0616.png", 147: "IMG_0617.png", 148: "IMG_0618.png", 149: "IMG_0619.png", 150: "IMG_0620.png",
+    151: "IMG_0621.png", 152: "IMG_0622.png", 153: "IMG_0623.png", 154: "IMG_0624.png", 155: "IMG_0825.png",
+    156: "IMG_0626.png", 157: "IMG_0627.png", 158: "IMG_0628.png", 159: "IMG_0629.png", 160: "IMG_0630.png",
+    161: "IMG_0631.png", 162: "IMG_0632.png", 163: "IMG_0633.png", 164: "IMG_0634.png", 165: "IMG_0635.png",
+    166: "IMG_0636.png", 167: "IMG_0638.png", 168: "IMG_0639.png", 169: "IMG_0640.png", 170: "IMG_0641.png",
+    171: "IMG_0642.png", 172: "IMG_0643.png", 173: "IMG_0644.png", 174: "IMG_0645.png", 175: "IMG_0646.png",
+    176: "IMG_0647.png", 177: "IMG_0648.png", 178: "IMG_0649.png", 179: "IMG_0650.png", 180: "IMG_0651.png",
+    181: "IMG_0654.png", 182: "IMG_0855.png", 183: "IMG_0656.png", 184: "IMG_0657.png", 185: "IMG_0658.png",
+    186: "IMG_0659.png", 187: "IMG_0660.png", 188: "IMG_0661.png", 189: "IMG_0662.png", 190: "IMG_0663.png",
+    191: "IMG_0664.png", 192: "IMG_0665.png", 193: "IMG_0666.png", 194: "IMG_0667.png", 195: "IMG_0668.png",
+    196: "IMG_0669.png", 197: "IMG_0670.png", 198: "IMG_0671.png", 199: "IMG_0672.png", 200: "IMG_0673.png",
+    201: "IMG_0674.png", 202: "IMG_0675.png", 203: "IMG_0676.png", 204: "IMG_0677.png", 205: "IMG_0678.png",
+    206: "IMG_0679.png", 207: "IMG_0680.png", 208: "IMG_0681.png", 209: "IMG_0882.png", 210: "IMG_0937.png",
+    211: "IMG_0938.png", 212: "IMG_0939.png", 213: "IMG_0940.png", 214: "IMG_0941.png", 215: "IMG_0942.png",
+    216: "IMG_0958.png", 217: "IMG_0959.png", 218: "IMG_0960.png", 219: "IMG_0961.png", 220: "IMG_0962.png",
+    221: "IMG_0963.png", 222: "IMG_0964.png", 223: "IMG_0965.png"
   };
-});
 
+  // Автопідбір правильного розширення та регістру файлу без 404 і зайвих запитів
+  const RESOLVED_IMG_CACHE = (() => {
+    try { return JSON.parse(sessionStorage.getItem("rs_resolved_imgs") || "{}"); } catch { return {}; }
+  })();
+  const FAILED_IMG_CACHE = {};
+
+  function saveResolvedCache() {
+    try { sessionStorage.setItem("rs_resolved_imgs", JSON.stringify(RESOLVED_IMG_CACHE)); } catch {}
+  }
+
+  function buildImageCandidates(rawFile) {
+    if (!rawFile) return [];
+    const dotIdx = rawFile.lastIndexOf(".");
+    const base = dotIdx > 0 ? rawFile.slice(0, dotIdx) : rawFile;
+    const origExt = dotIdx > 0 ? rawFile.slice(dotIdx) : "";
+    const exts = [origExt, ".PNG", ".JPEG", ".JPG", ".png", ".jpeg", ".jpg"].filter(Boolean);
+    const seen = new Set();
+    const out = [];
+    for (const ext of exts) {
+      const candidate = encodeURI(base + ext);
+      if (!seen.has(candidate)) {
+        seen.add(candidate);
+        out.push(candidate);
+      }
+    }
+    return out;
+  }
+
+  window.__rsImgOk = function(imgEl) {
+    const pid = imgEl.dataset.pid;
+    if (pid && imgEl.getAttribute("src")) {
+      RESOLVED_IMG_CACHE[pid] = imgEl.getAttribute("src");
+      saveResolvedCache();
+    }
+  };
+
+  window.__rsImgErr = function(imgEl) {
+    const pid = imgEl.dataset.pid;
+    const list = (imgEl.dataset.cands || "").split("|").filter(Boolean);
+    let idx = Number(imgEl.dataset.try || "0") + 1;
+    if (idx < list.length) {
+      imgEl.dataset.try = String(idx);
+      imgEl.src = list[idx];
+    } else {
+      if (pid) FAILED_IMG_CACHE[pid] = true;
+      imgEl.style.display = "none";
+    }
+  };
+
+  const PRODUCTS = RAW_PRODUCTS.map(p => {
+    const rawFile = PRODUCT_IMAGES[p.id] || "";
+    const cands = buildImageCandidates(rawFile);
+    return {
+      ...p,
+      sizes: (p.cat === "shoes" || p.seg === "shoes") ? [...SHOES_SIZES] : [...CLOTHES_SIZES],
+      rawFile,
+      cands
+    };
+  });
 
   const getLS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   const setLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
@@ -1166,18 +1249,16 @@ const PRODUCTS = RAW_PRODUCTS.map((p) => {
     if (dbPromise) return dbPromise;
     dbPromise = new Promise((resolve, reject) => {
       if (!("indexedDB" in window)) {
-        reject(new Error("IndexedDB недоступний у цьому браузері"));
+        reject(new Error("IndexedDB недоступний"));
         return;
       }
       const req = indexedDB.open(DB_NAME, 1);
       req.onupgradeneeded = () => {
         const db = req.result;
-        if (!db.objectStoreNames.contains(DB_STORE)) {
-          db.createObjectStore(DB_STORE);
-        }
+        if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE);
       };
       req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error || new Error("Помилка відкриття бази фото"));
+      req.onerror = () => reject(req.error || new Error("Помилка бази фото"));
     });
     return dbPromise;
   }
@@ -1187,11 +1268,8 @@ const PRODUCTS = RAW_PRODUCTS.map((p) => {
     return new Promise((resolve, reject) => {
       const tx = db.transaction(DB_STORE, "readwrite");
       const store = tx.objectStore(DB_STORE);
-      if (Array.isArray(list) && list.length > 0) {
-        store.put(list, String(pid));
-      } else {
-        store.delete(String(pid));
-      }
+      if (Array.isArray(list) && list.length > 0) store.put(list, String(pid));
+      else store.delete(String(pid));
       tx.oncomplete = () => resolve(true);
       tx.onerror = () => reject(tx.error || new Error("Помилка збереження фото"));
     });
@@ -1208,23 +1286,12 @@ const PRODUCTS = RAW_PRODUCTS.map((p) => {
         const cursorReq = store.openCursor();
         cursorReq.onsuccess = e => {
           const cur = e.target.result;
-          if (cur) {
-            map[cur.key] = cur.value;
-            cur.continue();
-          } else {
-            resolve(map);
-          }
+          if (cur) { map[cur.key] = cur.value; cur.continue(); }
+          else resolve(map);
         };
         cursorReq.onerror = () => reject(cursorReq.error);
       });
-
-      const merged = { ...legacyPhotos, ...loaded };
-      for (const [k, v] of Object.entries(legacyPhotos)) {
-        if (!(k in loaded) && Array.isArray(v) && v.length) {
-          await savePhotoItemToDB(k, v).catch(() => {});
-        }
-      }
-      return merged;
+      return { ...legacyPhotos, ...loaded };
     } catch {
       return legacyPhotos;
     }
@@ -1239,6 +1306,7 @@ const PRODUCTS = RAW_PRODUCTS.map((p) => {
   let seg = "clothes", carIdx = 0, cat = "all", priceFilter = "all", query = "", delType = "Відділення НП", payType = "prepay";
   let pickPid = null, detailPid = null, detailSz = "S", appliedPromo = null;
   let tinderDeck = [], tinderIdx = 0, tinderLiked = [];
+  let catalogLimit = 24;
 
   const fmt = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₴";
   const toast = t => {
@@ -1252,23 +1320,26 @@ const PRODUCTS = RAW_PRODUCTS.map((p) => {
   function getProductImgHTML(p, mode = "card", fallbackText = "") {
     const customList = photos[p.id];
     const hasCustom = Array.isArray(customList) && customList.length > 0;
-    const src = hasCustom ? customList[0] : p.img;
-    if (!src) {
+    const lazyAttr = mode === "card" ? `loading="lazy" decoding="async"` : `decoding="async"`;
+
+    if (hasCustom) {
+      return `<img src="${customList[0]}" alt="${p.name}" class="full-photo" ${lazyAttr} onerror="this.style.display='none'">`;
+    }
+
+    if (FAILED_IMG_CACHE[p.id] || !p.cands || !p.cands.length) {
       return fallbackText ? `<div class="stub">${fallbackText}</div>` : "";
     }
-    if (hasCustom) {
-      return `<img src="${src}" alt="${p.name}" class="full-photo" onerror="this.style.display='none'">`;
-    }
-    if (Array.isArray(p.crop) && p.crop.length === 3) {
-      const [left, top, scale] = p.crop;
-      return `<img src="${src}" alt="${p.name}" class="crop-photo" style="left:${left}%;top:${top}%;width:${scale}%" onerror="this.style.display='none'">`;
-    }
-    return `<img src="${src}" alt="${p.name}" class="full-photo" onerror="this.style.display='none'">`;
+
+    const cachedSrc = RESOLVED_IMG_CACHE[p.id];
+    const firstSrc = cachedSrc || p.cands[0];
+    const candsStr = cachedSrc ? cachedSrc : p.cands.join("|");
+
+    return `<img src="${firstSrc}" data-pid="${p.id}" data-cands="${candsStr}" data-try="0" alt="${p.name}" class="full-photo" ${lazyAttr} onload="window.__rsImgOk(this)" onerror="window.__rsImgErr(this)">`;
   }
 
   function getPhotoCount(p) {
     const customCount = (photos[p.id] || []).length;
-    return customCount > 0 ? customCount : (p.img ? 1 : 0);
+    return customCount > 0 ? customCount : (p.rawFile ? 1 : 0);
   }
 
   function calcCartPricing() {
@@ -1292,7 +1363,7 @@ const PRODUCTS = RAW_PRODUCTS.map((p) => {
   function showView(v) {
     document.querySelectorAll(".view").forEach(el => el.classList.toggle("active", el.id === "v-" + v));
     document.querySelectorAll("#bottomNav button").forEach(b => b.classList.toggle("active", b.dataset.v === v));
-    if (v === "catalog") renderCatalog();
+    if (v === "catalog") renderCatalog(true);
     if (v === "fav") renderFav();
     if (v === "cart") renderCart();
     if (v === "profile") renderProfile();
@@ -1311,8 +1382,8 @@ const PRODUCTS = RAW_PRODUCTS.map((p) => {
   function updateSplashTilt(clientX, clientY) {
     const xRatio = (clientX / window.innerWidth - 0.5) * 2;
     const yRatio = (clientY / window.innerHeight - 0.5) * 2;
-    splashStage.style.setProperty("--ry", `${(xRatio * 18).toFixed(1)}deg`);
-    splashStage.style.setProperty("--rx", `${(-yRatio * 15).toFixed(1)}deg`);
+    splashStage.style.setProperty("--ry", `${(xRatio * 14).toFixed(1)}deg`);
+    splashStage.style.setProperty("--rx", `${(-yRatio * 12).toFixed(1)}deg`);
   }
   splash.addEventListener("mousemove", e => updateSplashTilt(e.clientX, e.clientY));
   splash.addEventListener("touchmove", e => {
@@ -1448,7 +1519,12 @@ const PRODUCTS = RAW_PRODUCTS.map((p) => {
     seg = b.dataset.seg; carIdx = 0; renderCarousel();
   });
   document.getElementById("carouselBox").onclick = function () { openDetail(+this.dataset.pid); };
-  setInterval(() => { carIdx++; renderCarousel(); }, 3400);
+  setInterval(() => {
+    if (document.getElementById("v-home").classList.contains("active")) {
+      carIdx++;
+      renderCarousel();
+    }
+  }, 4200);
 
   function cardHTML(p) {
     const isFav = fav.includes(p.id);
@@ -1475,10 +1551,11 @@ const PRODUCTS = RAW_PRODUCTS.map((p) => {
   }
 
   function renderHits() {
-    document.getElementById("hitsGrid").innerHTML = PRODUCTS.filter(p => p.hit).map(cardHTML).join("");
+    document.getElementById("hitsGrid").innerHTML = PRODUCTS.filter(p => p.hit).slice(0, 8).map(cardHTML).join("");
   }
 
-  function renderCatalog() {
+  function renderCatalog(resetLimit = false) {
+    if (resetLimit) catalogLimit = 24;
     document.querySelectorAll("#catChips .chip").forEach(c => c.classList.toggle("active", c.dataset.c === cat));
     document.querySelectorAll("#priceChips .chip").forEach(c => c.classList.toggle("active", c.dataset.pr === priceFilter));
     const list = PRODUCTS.filter(p => {
@@ -1490,8 +1567,23 @@ const PRODUCTS = RAW_PRODUCTS.map((p) => {
       return okCat && okPr && okQ;
     });
     document.getElementById("catCnt").textContent = `${list.length} товарів`;
-    document.getElementById("catGrid").innerHTML = list.map(cardHTML).join("");
+    const visibleList = list.slice(0, catalogLimit);
+    document.getElementById("catGrid").innerHTML = visibleList.map(cardHTML).join("");
+
+    const wrap = document.getElementById("loadMoreWrap");
+    const btn = document.getElementById("loadMoreBtn");
+    if (visibleList.length < list.length) {
+      wrap.style.display = "block";
+      btn.textContent = `Показати ще (${list.length - visibleList.length} залишилось) ↓`;
+    } else {
+      wrap.style.display = "none";
+    }
   }
+
+  document.getElementById("loadMoreBtn").onclick = () => {
+    catalogLimit += 24;
+    renderCatalog(false);
+  };
 
   function renderFav() {
     const list = PRODUCTS.filter(p => fav.includes(p.id));
@@ -1514,7 +1606,7 @@ const PRODUCTS = RAW_PRODUCTS.map((p) => {
       const id = +fb.dataset.fav;
       fav = fav.includes(id) ? fav.filter(x => x !== id) : [...fav, id];
       setLS("rs_clone_fav", fav);
-      updateBadges(); renderHits(); renderCatalog(); renderFav();
+      updateBadges(); renderHits(); renderCatalog(false); renderFav();
       return;
     }
     const pb = e.target.closest("[data-plus]");
@@ -1552,11 +1644,7 @@ const PRODUCTS = RAW_PRODUCTS.map((p) => {
     document.getElementById("dPrice").textContent = fmt(p.price);
     document.getElementById("dHalfPrice").textContent = `Передплата 50%: ${fmt(Math.round(p.price * 0.5))} • Китай 12–15 днів`;
     document.getElementById("calcSizeRes").style.display = "none";
-    document.getElementById("dImgBox").innerHTML = getProductImgHTML(
-      p,
-      "detail",
-      ""
-    );
+    document.getElementById("dImgBox").innerHTML = getProductImgHTML(p, "detail", "");
     document.getElementById("dSizes").innerHTML = p.sizes.map((s, i) => `<button class="sz-btn ${i===0?"active":""}" data-dsz="${s}">${s}</button>`).join("");
     document.getElementById("itemOverlay").classList.add("open");
   }
@@ -1635,7 +1723,7 @@ const PRODUCTS = RAW_PRODUCTS.map((p) => {
     try {
       await savePhotoItemToDB(pid, nextList);
       photos[pid] = nextList;
-      openDetail(pid); renderCarousel(); renderHits(); renderCatalog();
+      openDetail(pid); renderCarousel(); renderHits(); renderCatalog(false);
       toast("Фото збережено в базі браузера!");
     } catch (err) {
       toast("Не вдалося зберегти фото: " + ((err && err.message) || "помилка пам'яті"));
@@ -1648,7 +1736,7 @@ const PRODUCTS = RAW_PRODUCTS.map((p) => {
     try {
       await savePhotoItemToDB(pid, null);
       delete photos[pid];
-      openDetail(pid); renderCarousel(); renderHits(); renderCatalog();
+      openDetail(pid); renderCarousel(); renderHits(); renderCatalog(false);
       toast("Фото скинуто");
     } catch {
       toast("Не вдалося скинути фото");
@@ -1657,13 +1745,20 @@ const PRODUCTS = RAW_PRODUCTS.map((p) => {
 
   document.getElementById("catChips").onclick = e => {
     const b = e.target.closest(".chip"); if (!b) return;
-    cat = b.dataset.c; renderCatalog();
+    cat = b.dataset.c; renderCatalog(true);
   };
   document.getElementById("priceChips").onclick = e => {
     const b = e.target.closest(".chip"); if (!b) return;
-    priceFilter = b.dataset.pr; renderCatalog();
+    priceFilter = b.dataset.pr; renderCatalog(true);
   };
-  document.getElementById("searchInp").oninput = e => { query = e.target.value.trim().toLowerCase(); renderCatalog(); };
+  let searchTimer = null;
+  document.getElementById("searchInp").oninput = e => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      query = e.target.value.trim().toLowerCase();
+      renderCatalog(true);
+    }, 150);
+  };
 
   const cityInp = document.getElementById("cCity");
   const cityAc = document.getElementById("cityAc");
@@ -1945,13 +2040,24 @@ const PRODUCTS = RAW_PRODUCTS.map((p) => {
   const cvs = document.getElementById("snow"), ctx = cvs.getContext("2d");
   let w = cvs.width = innerWidth, h = cvs.height = innerHeight;
   onresize = () => { w = cvs.width = innerWidth; h = cvs.height = innerHeight; };
-  const fl = Array.from({ length: 42 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 1.2 + Math.random() * 2.2, v: .45 + Math.random() * .9 }));
-  (function loop() {
-    ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = "rgba(225,242,255,.72)";
-    for (const f of fl) { f.y += f.v; if (f.y > h) f.y = -5; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill(); }
+  const fl = Array.from({ length: 24 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 1.2 + Math.random() * 2, v: .4 + Math.random() * .7 }));
+  let lastSnow = 0;
+  (function loop(ts) {
+    if (ts - lastSnow > 32) {
+      lastSnow = ts;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "rgba(225,242,255,.65)";
+      ctx.beginPath();
+      for (const f of fl) {
+        f.y += f.v;
+        if (f.y > h) f.y = -5;
+        ctx.moveTo(f.x + f.r, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      }
+      ctx.fill();
+    }
     requestAnimationFrame(loop);
-  })();
+  })(0);
 
   let sec = 86400 + 26 * 60 + 38;
   setInterval(() => {
@@ -1971,7 +2077,7 @@ const PRODUCTS = RAW_PRODUCTS.map((p) => {
     updateBadges();
     renderCarousel();
     renderHits();
-    renderCatalog();
+    renderCatalog(true);
   })();
 })();
 </script>
