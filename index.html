@@ -808,6 +808,7 @@
 
   const CLOTHES_SIZES = ["S", "M", "L", "XL"];
   const SHOES_SIZES = ["38", "39", "40", "41", "42", "43", "44", "45", "46"];
+  const ONE_SIZE = ["One Size"];
 
   const UA_CITIES = [
     { name: "Київ", region: "Київська обл." },
@@ -1122,7 +1123,7 @@
     106: "IMG_0576.png", 107: "IMG_0578.png", 108: "IMG_0579.png", 109: "IMG_0580.png", 110: "IMG_0581.png",
     111: "IMG_0582.png", 112: "IMG_0583.png", 113: "IMG_0584.png", 114: "IMG_0585.png", 115: "IMG_0586.png",
     116: "IMG_0587.png", 117: "IMG_0588.png", 118: "IMG_0589.png", 119: "IMG_0590.png", 120: "IMG_0591.png",
-    121: "IMG_0592.png", 122: "IMG_0593.png", 123: "IMG_0594.png", 124: "IMG_0595.png", 125: "IMG_0596.png",
+    121: "IMG_0593.png", 122: "IMG_0592.png", 123: "IMG_0595.png", 124: "IMG_0594.png", 125: "IMG_0596.png",
     126: "IMG_0597.png", 127: "IMG_0598.png", 128: "IMG_0599.png", 129: "IMG_0601.png", 130: "IMG_0602.png",
     131: "IMG_0603.png", 132: "IMG_0604.png", 133: "IMG_0605.png", 134: "IMG_0606.png", 135: "IMG_0607.png",
     136: "IMG_0608.png", 137: "IMG_0609.png", 138: "IMG_0610.png", 139: "IMG_0611.png", 140: "IMG_0612.png",
@@ -1193,12 +1194,22 @@
     }
   };
 
+  function resolveProductSizes(p) {
+    if (p.cat === "shoes" || p.seg === "shoes") return [...SHOES_SIZES];
+    if (/\b(belt|ремінь)\b/i.test(p.name)) return [...ONE_SIZE];
+    return [...CLOTHES_SIZES];
+  }
+
+  function formatSizeRange(sizes) {
+    return sizes.length === 1 ? sizes[0] : `${sizes[0]}–${sizes[sizes.length - 1]}`;
+  }
+
   const PRODUCTS = RAW_PRODUCTS.map(p => {
     const rawFile = PRODUCT_IMAGES[p.id] || "";
     const cands = buildImageCandidates(rawFile);
     return {
       ...p,
-      sizes: (p.cat === "shoes" || p.seg === "shoes") ? [...SHOES_SIZES] : [...CLOTHES_SIZES],
+      sizes: resolveProductSizes(p),
       rawFile,
       cands
     };
@@ -1397,7 +1408,7 @@
           <button class="btn-main" id="tinderRestartBtn" type="button" style="max-width:none;width:100%">Почати заново</button>
         </div>`;
       } else {
-        const defaultSz = p => p.cat === "shoes" || p.seg === "shoes" ? "42" : "L";
+        const defaultSz = p => p.sizes.includes("42") ? "42" : (p.sizes.includes("L") ? "L" : p.sizes[0]);
         body.innerHTML = `
           <div style="font-size:13px;font-weight:800;margin-bottom:8px;color:#9be7ff">Твій лут із дропу (передплата 50% — ${fmt(Math.round(tinderLiked.reduce((s, x) => s + x.price, 0) * 0.5))}):</div>
           ${tinderLiked.map(p => `<div class="cart-row">
@@ -1415,7 +1426,7 @@
       const addAllBtn = document.getElementById("tinderAddAllBtn");
       if (addAllBtn) {
         addAllBtn.onclick = () => {
-          tinderLiked.forEach(p => addCart(p.id, p.cat === "shoes" || p.seg === "shoes" ? "42" : "L", true));
+          tinderLiked.forEach(p => addCart(p.id, p.sizes.includes("42") ? "42" : (p.sizes.includes("L") ? "L" : p.sizes[0]), true));
           document.getElementById("tinderOverlay").classList.remove("open");
           toast(`Додано ${tinderLiked.length} речей у кошик!`);
           showView("cart");
@@ -1432,7 +1443,7 @@
           ${getProductImgHTML(p, "tinder", `<div style="font-size:52px">🧥</div>`)}
         </div>
         <div style="font-size:16px;font-weight:900">${p.name}</div>
-        <div style="font-size:12px;color:var(--muted);margin:4px 0 8px">${p.color} • Розміри: ${p.sizes[0]}–${p.sizes[p.sizes.length - 1]}</div>
+        <div style="font-size:12px;color:var(--muted);margin:4px 0 8px">${p.color} • Розміри: ${formatSizeRange(p.sizes)}</div>
         <div style="font-size:18px;font-weight:900;color:#9be7ff">${fmt(p.price)} <span style="font-size:11px;color:var(--muted)">(50%: ${fmt(Math.round(p.price * 0.5))})</span></div>
         <div class="tinder-btns">
           <button class="t-act t-no" id="tNoBtn" type="button">✕ Ні</button>
@@ -1474,7 +1485,7 @@
     );
     document.getElementById("carName").textContent = `${p.name} — ${p.color}`;
     document.getElementById("carPrice").textContent = `${fmt(p.price)} • 50%: ${fmt(Math.round(p.price * 0.5))}`;
-    document.getElementById("nowTicker").textContent = `Щойно в дропі: ${p.name} — ${p.color} • ${p.sizes[0]}–${p.sizes[p.sizes.length - 1]}`;
+    document.getElementById("nowTicker").textContent = `Щойно в дропі: ${p.name} — ${p.color} • ${formatSizeRange(p.sizes)}`;
     document.getElementById("carouselBox").dataset.pid = p.id;
   }
 
@@ -1494,7 +1505,7 @@
 
   function cardHTML(p) {
     const isFav = fav.includes(p.id);
-    const szLabel = `${p.sizes[0]}–${p.sizes[p.sizes.length - 1]}`;
+    const szLabel = formatSizeRange(p.sizes);
     return `<article class="card" data-pid="${p.id}">
       <div class="thumb">
         ${getProductImgHTML(p, "card", "")}
@@ -1627,7 +1638,7 @@
 
   document.getElementById("dShareBtn").onclick = () => {
     const p = PRODUCTS.find(x => x.id === detailPid); if (!p) return;
-    const shareText = `${p.name} (${p.color}) — ${fmt(p.price)} | Передплата 50%: ${fmt(Math.round(p.price * 0.5))} | Розміри: ${p.sizes[0]}–${p.sizes[p.sizes.length - 1]} | У Китаї часто маломірить ~0.5 | Доставка 12–15 днів | ReStok_Shop`;
+    const shareText = `${p.name} (${p.color}) — ${fmt(p.price)} | Передплата 50%: ${fmt(Math.round(p.price * 0.5))} | Розміри: ${formatSizeRange(p.sizes)} | У Китаї часто маломірить ~0.5 | Доставка 12–15 днів | ReStok_Shop`;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(shareText).catch(() => {});
     }
@@ -1648,7 +1659,9 @@
       resEl.style.display = "block";
       resEl.textContent = p.seg === "shoes"
         ? "Для взуття (38–46) враховуйте, що у Китаї часто маломірить ~на 0.5 розміру (але не на всіх моделях)."
-        : "У Китаї посадка в основному маломірить ~на 0.5 розміру, але не на всіх моделях — звіряйте за сіткою S–XL.";
+        : (p.sizes.length === 1
+          ? "Для цієї позиції доступний єдиний розмір One Size."
+          : "У Китаї посадка в основному маломірить ~на 0.5 розміру, але не на всіх моделях — звіряйте за сіткою S–XL.");
       return;
     }
     let rec = "M";
