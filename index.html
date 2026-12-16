@@ -14,8 +14,6 @@
     --text: #f4f8ff;
     --muted: #8ea4c2;
     --border: rgba(110, 174, 255, 0.22);
-    --orange: #e67e22;
-    --green: #2ecc71;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -46,15 +44,8 @@
     display: flex; flex-direction: column; align-items: center;
     padding: 20px;
   }
-  .splash.out {
-    opacity: 0;
-    transform: scale(1.06);
-    pointer-events: none;
-  }
-  .splash.hidden {
-    display: none !important;
-    pointer-events: none !important;
-  }
+  .splash.out { opacity: 0; transform: scale(1.06); pointer-events: none; }
+  .splash.hidden { display: none !important; pointer-events: none !important; }
   .splash-logo {
     font-size: clamp(42px, 11vw, 76px);
     font-weight: 900; line-height: 0.94; text-align: center; text-transform: uppercase;
@@ -167,14 +158,8 @@
     border: 1px solid var(--border); border-radius: 22px; padding: 16px; margin-bottom: 16px; cursor: pointer;
   }
   .car-stage {
-    position: relative;
-    height: 190px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 10px;
-    border-radius: 14px;
-    overflow: hidden;
+    position: relative; height: 190px; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 10px; border-radius: 14px; overflow: hidden;
   }
   .car-stage img { max-height: 100%; max-width: 100%; border-radius: 14px; object-fit: contain; }
   .car-name { font-size: 15px; font-weight: 800; margin-bottom: 8px; }
@@ -223,9 +208,7 @@
     padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px;
   }
 
-  .reviews-scroll {
-    display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 18px;
-  }
+  .reviews-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 18px; }
   .rev-card {
     min-width: 245px; max-width: 260px; flex-shrink: 0;
     background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px;
@@ -298,7 +281,6 @@
     overflow: hidden; display: flex; align-items: center; justify-content: center;
   }
   .thumb img.full-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .thumb img.crop-photo { position: absolute; max-width: none; pointer-events: none; }
   .stub { padding: 10px; text-align: center; color: #8ea4c2; font-size: 11px; font-weight: 700; }
   .fav-btn {
     position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 50%;
@@ -391,11 +373,8 @@
     background: #040b18; border-radius: 14px; overflow: hidden; margin-bottom: 12px;
   }
   .tinder-img img.full-photo { max-width: 100%; max-height: 100%; object-fit: contain; }
-  .tinder-img img.crop-photo { position: absolute; max-width: none; pointer-events: none; }
   .tinder-btns { display: flex; justify-content: center; gap: 14px; margin-top: 14px; }
-  .t-act {
-    flex: 1; padding: 12px; border-radius: 14px; font-size: 14px; font-weight: 900; cursor: pointer; border: none;
-  }
+  .t-act { flex: 1; padding: 12px; border-radius: 14px; font-size: 14px; font-weight: 900; cursor: pointer; border: none; }
   .t-no { background: rgba(231, 76, 60, 0.2); border: 1px solid rgba(231, 76, 60, 0.55); color: #ff8a7a; }
   .t-yes { background: linear-gradient(90deg, #2575f5, #4b96ff); color: #fff; }
 
@@ -429,12 +408,7 @@
     font-size: 12px;
     line-height: 1.5;
   }
-  .order-title {
-    font-size: 15px;
-    font-weight: 900;
-    color: #9be7ff;
-    margin-bottom: 6px;
-  }
+  .order-title { font-size: 15px; font-weight: 900; color: #9be7ff; margin-bottom: 6px; }
   .err-note {
     margin-top: 8px;
     padding: 8px 10px;
@@ -445,12 +419,7 @@
     font-size: 11px;
     word-break: break-word;
   }
-  .order-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 10px;
-  }
+  .order-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
   .toast {
     position: fixed; left: 16px; right: 16px; bottom: 72px; max-width: 440px; margin: 0 auto; z-index: 120;
@@ -492,7 +461,7 @@
   <main class="container">
     <section class="view active" id="v-home">
       <div class="hero">
-        <div class="live-badge"><span class="green-dot"></span> <span id="totalModelsTxt">228 моделей доступно до замовлення</span></div><br>
+        <div class="live-badge"><span class="green-dot"></span> <span id="totalModelsTxt">229 моделей доступно до замовлення</span></div><br>
         <div class="now-pill" id="nowTicker">Щойно в дропі: Air force custom — червоно-жовті шнурки • 38–46</div>
         <div class="hero-logo">RESTOK<span>SHOP</span></div>
 
@@ -573,7 +542,7 @@
       </div>
 
       <div class="grid-2" style="margin-top:8px">
-        <div class="info-card"><div id="statCount" style="font-size:22px;font-weight:900">228</div><p>брендів та позицій доступно до замовлення</p></div>
+        <div class="info-card"><div id="statCount" style="font-size:22px;font-weight:900">229</div><p>брендів та позицій доступно до замовлення</p></div>
         <div class="info-card"><div style="font-size:22px;font-weight:900">12–15</div><p>днів доставка з Китаю</p></div>
       </div>
 
@@ -962,173 +931,174 @@
     { id: 60, art: "RS-2160", name: "Chrome Hearts longsleeve", color: "чорний з кольоровими рукавами", cat: "hoodie", seg: "clothes", price: 1250, old: 1490, disc: "-16%", soldOut: true },
     { id: 61, art: "RS-2161", name: "Chrome Hearts hoodie", color: "темно-сірий з кольоровими рукавами", cat: "hoodie", seg: "clothes", price: 1799, old: 2090, disc: "-14%", soldOut: true },
     { id: 62, art: "RS-2162", name: "Chrome Hearts socks", color: "білий", cat: "acc", seg: "acc", price: 350, drop: true, low: true, soldOut: false },
-    { id: 64, art: "RS-2164", name: "Chrome Hearts longsleeve", color: "чорний", cat: "hoodie", seg: "clothes", price: 1850, drop: true, soldOut: false },
-    { id: 65, art: "RS-2165", name: "Chrome Hearts Hoodie", color: "синій", cat: "hoodie", seg: "clothes", price: 2300, soldOut: true },
-    { id: 66, art: "RS-2166", name: "Chrome Hearts Hoodie", color: "чорний", cat: "hoodie", seg: "clothes", price: 2300, soldOut: true },
-    { id: 67, art: "RS-2167", name: "Chrome Hearts longsleeve", color: "світлий", cat: "hoodie", seg: "clothes", price: 1850, drop: true, soldOut: false },
-    { id: 68, art: "RS-2168", name: "Chrome Hearts Pants", color: "світло-сірий", cat: "pants", seg: "clothes", price: 2300, drop: true, soldOut: false },
-    { id: 69, art: "RS-2169", name: "Chrome Hearts Pants", color: "чорний", cat: "pants", seg: "clothes", price: 2300, drop: true, hit: true, soldOut: false },
-    { id: 70, art: "RS-2170", name: "Corteiz pants", color: "чорний", cat: "pants", seg: "clothes", price: 1750, old: 2100, disc: "-17%", soldOut: true },
-    { id: 71, art: "RS-2171", name: "Cp company puffer", color: "гірчично-жовтий", cat: "outerwear", seg: "clothes", price: 4300, drop: true, soldOut: false },
-    { id: 72, art: "RS-2172", name: "Cp company puffer", color: "коричневий", cat: "outerwear", seg: "clothes", price: 3499, drop: true, soldOut: false },
-    { id: 73, art: "RS-2173", name: "Cp company puffer", color: "сіро-сталевий", cat: "outerwear", seg: "clothes", price: 3499, drop: true, soldOut: false },
-    { id: 74, art: "RS-2174", name: "Cp company puffer", color: "червоний", cat: "outerwear", seg: "clothes", price: 3500, drop: true, soldOut: false },
-    { id: 75, art: "RS-2175", name: "Cp Company puffer", color: "темно-сірий / чорний", cat: "outerwear", seg: "clothes", price: 4500, hit: true, soldOut: false },
-    { id: 76, art: "RS-2176", name: "Cp Company puffer", color: "синій", cat: "outerwear", seg: "clothes", price: 3499, soldOut: true },
-    { id: 77, art: "RS-2177", name: "Cp Company puffer", color: "чорний", cat: "outerwear", seg: "clothes", price: 4499, drop: true, hit: true, soldOut: false },
-    { id: 78, art: "RS-2178", name: "Cp Company outline puffer", color: "синій глянцевий", cat: "outerwear", seg: "clothes", price: 3999, old: 4499, disc: "-11%", soldOut: true },
-    { id: 79, art: "RS-2179", name: "Cp Company outline puffer", color: "червоний глянцевий", cat: "outerwear", seg: "clothes", price: 3999, old: 4499, disc: "-11%", soldOut: true },
-    { id: 80, art: "RS-2180", name: "Cp Company outline puffer", color: "чорний глянцевий", cat: "outerwear", seg: "clothes", price: 3999, old: 4500, disc: "-11%", soldOut: true },
-    { id: 81, art: "RS-2181", name: "Cp outline puffer", color: "салатово-жовтий", cat: "outerwear", seg: "clothes", price: 3999, old: 4500, disc: "-11%", soldOut: true },
-    { id: 82, art: "RS-2182", name: "Diesel pants", color: "чорний", cat: "pants", seg: "clothes", price: 1999, soldOut: true },
-    { id: 83, art: "RS-2183", name: "Diesel sweatshirt", color: "чорний", cat: "hoodie", seg: "clothes", price: 1850, drop: true, soldOut: false },
-    { id: 84, art: "RS-2184", name: "Dior b22", color: "білий", cat: "shoes", seg: "shoes", price: 3750, drop: true, hit: true, soldOut: false },
-    { id: 85, art: "RS-2185", name: "Dior b30", color: "чорно-білий", cat: "shoes", seg: "shoes", price: 3650, drop: true, hit: true, soldOut: false },
-    { id: 86, art: "RS-2186", name: "Dior b9", color: "чорний", cat: "shoes", seg: "shoes", price: 4999, soldOut: true },
-    { id: 87, art: "RS-2187", name: "Dior Zip-Hoodie", color: "чорний у клітинку", cat: "hoodie", seg: "clothes", price: 3499, drop: true, soldOut: false },
-    { id: 88, art: "RS-2188", name: "Double Mash sweatshirt", color: "оливково-зелений", cat: "hoodie", seg: "clothes", price: 2499, old: 2999, disc: "-17%", soldOut: true },
-    { id: 89, art: "RS-2189", name: "Droland Miller hoodie", color: "бежевий", cat: "hoodie", seg: "clothes", price: 1999, drop: true, soldOut: false },
-    { id: 90, art: "RS-2190", name: "Dsquared2 світшот", color: "біло-червоний", cat: "hoodie", seg: "clothes", price: 2199, drop: true, soldOut: false },
-    { id: 91, art: "RS-2191", name: "Dsquared2 світшот", color: "чорний", cat: "hoodie", seg: "clothes", price: 2200, soldOut: true },
-    { id: 92, art: "RS-2192", name: "Erd flared jeans", color: "сірий з потертостями", cat: "pants", seg: "clothes", price: 1999, old: 2300, disc: "-13%", soldOut: true },
-    { id: 93, art: "RS-2193", name: "Essentials pants", color: "світло-сірий", cat: "pants", seg: "clothes", price: 1650, drop: true, soldOut: false },
-    { id: 94, art: "RS-2194", name: "Essentials pants", color: "чорний", cat: "pants", seg: "clothes", price: 1650, drop: true, hit: true, soldOut: false },
-    { id: 95, art: "RS-2195", name: "Essentials wide pants", color: "чорний", cat: "pants", seg: "clothes", price: 1650, drop: true, soldOut: false },
-    { id: 96, art: "RS-2196", name: "Essentials hoodie", color: "темно-сірий", cat: "hoodie", seg: "clothes", price: 1850, drop: true, hit: true, soldOut: false },
-    { id: 97, art: "RS-2197", name: "Essentials hoodie", color: "бежевий", cat: "hoodie", seg: "clothes", price: 1899, drop: true, soldOut: false },
-    { id: 98, art: "RS-2198", name: "Essentials pants", color: "світло-сірий v2", cat: "pants", seg: "clothes", price: 1650, soldOut: false },
-    { id: 99, art: "RS-2199", name: "Essentials Zip-Hoodie", color: "світло-сірий", cat: "hoodie", seg: "clothes", price: 1850, soldOut: true },
-    { id: 100, art: "RS-2200", name: "Essentials Zip-Hoodie", color: "темно-коричневий / сірий", cat: "hoodie", seg: "clothes", price: 1850, drop: true, soldOut: false },
-    { id: 101, art: "RS-2201", name: "Ferragamo belt", color: "чорний", cat: "acc", seg: "acc", price: 950, drop: true, low: true, soldOut: false },
-    { id: 102, art: "RS-2202", name: "Ferragamo Belt", color: "чорний v2", cat: "acc", seg: "acc", price: 950, low: true, soldOut: false },
-    { id: 103, art: "RS-2203", name: "Flared jeans", color: "світлий", cat: "pants", seg: "clothes", price: 1890, soldOut: true },
-    { id: 104, art: "RS-2204", name: "Flared jeans", color: "темно-сірий", cat: "pants", seg: "clothes", price: 1890, soldOut: true },
-    { id: 105, art: "RS-2205", name: "Gallery dept jeans", color: "чорно-сірий", cat: "pants", seg: "clothes", price: 2190, soldOut: true },
-    { id: 106, art: "RS-2206", name: "Gallery dept zip-hoodie", color: "чорно-білий", cat: "hoodie", seg: "clothes", price: 1800, old: 2100, disc: "-14%", soldOut: true },
-    { id: 107, art: "RS-2207", name: "Gallery dept zip-hoodie", color: "сіро-білий", cat: "hoodie", seg: "clothes", price: 1800, old: 2100, disc: "-14%", soldOut: true },
-    { id: 108, art: "RS-2208", name: "Gallery dept flared jeans", color: "блакитний", cat: "pants", seg: "clothes", price: 2200, soldOut: true },
-    { id: 109, art: "RS-2209", name: "Gallery dept flared jeans", color: "сірий", cat: "pants", seg: "clothes", price: 1999, old: 2200, disc: "-9%", soldOut: true },
-    { id: 110, art: "RS-2210", name: "Gallery dept flared jeans", color: "темно-сірий", cat: "pants", seg: "clothes", price: 1999, old: 2200, disc: "-9%", soldOut: true },
-    { id: 111, art: "RS-2211", name: "Gallery dept jeans", color: "синій", cat: "pants", seg: "clothes", price: 1999, drop: true, soldOut: false },
-    { id: 112, art: "RS-2212", name: "Gallery dept jeans", color: "чорний кльош", cat: "pants", seg: "clothes", price: 1999, soldOut: true },
-    { id: 113, art: "RS-2213", name: "Givenchy zip-hoodie", color: "чорний", cat: "hoodie", seg: "clothes", price: 1999, old: 2499, disc: "-20%", soldOut: true },
-    { id: 114, art: "RS-2214", name: "Givenchy sweatshirt", color: "чорний з принтом", cat: "hoodie", seg: "clothes", price: 1650, drop: true, soldOut: false },
-    { id: 115, art: "RS-2215", name: "Givenchy bracelet", color: "чорний", cat: "acc", seg: "acc", price: 1499, soldOut: true },
-    { id: 116, art: "RS-2216", name: "Givenchy bracelet", color: "сріблястий", cat: "acc", seg: "acc", price: 1499, soldOut: true },
-    { id: 117, art: "RS-2217", name: "Givenchy hoodie", color: "темно-сірий", cat: "hoodie", seg: "clothes", price: 1999, drop: true, soldOut: false },
-    { id: 118, art: "RS-2218", name: "Givenchy hoodie", color: "білий", cat: "hoodie", seg: "clothes", price: 2200, drop: true, soldOut: false },
-    { id: 119, art: "RS-2219", name: "Givenchy Rottweiler sweatshirt", color: "з принтом", cat: "hoodie", seg: "clothes", price: 1999, soldOut: true },
-    { id: 120, art: "RS-2220", name: "Givenchy type shoes", color: "чорний", cat: "shoes", seg: "shoes", price: 3599, soldOut: true },
-    { id: 121, art: "RS-2221", name: "Givenchy Tyson", color: "біло-чорний", cat: "shoes", seg: "shoes", price: 3999, drop: true, soldOut: false },
-    { id: 122, art: "RS-2222", name: "Givenchy Ремінь", color: "чорний", cat: "acc", seg: "acc", price: 950, drop: true, low: true, soldOut: false },
-    { id: 123, art: "RS-2223", name: "Gucci hoodie", color: "темно-сірий", cat: "hoodie", seg: "clothes", price: 2499, old: 2999, disc: "-17%", soldOut: true },
-    { id: 124, art: "RS-2224", name: "Gucci belt", color: "чорний v1", cat: "acc", seg: "acc", price: 950, soldOut: true },
-    { id: 125, art: "RS-2225", name: "Gucci belt", color: "чорний v2", cat: "acc", seg: "acc", price: 950, soldOut: true },
-    { id: 126, art: "RS-2226", name: "Gucci Hoodie", color: "чорний зі смужками", cat: "hoodie", seg: "clothes", price: 2300, drop: true, soldOut: false },
-    { id: 127, art: "RS-2227", name: "Gucci hoodie", color: "чорний з червоним принтом", cat: "hoodie", seg: "clothes", price: 2750, soldOut: true },
-    { id: 128, art: "RS-2228", name: "Hellstar hoodie", color: "синій", cat: "hoodie", seg: "clothes", price: 1750, old: 1999, disc: "-12%", soldOut: true },
-    { id: 129, art: "RS-2229", name: "Hellstar hoodie", color: "сіро-чорний", cat: "hoodie", seg: "clothes", price: 1750, old: 1999, disc: "-12%", soldOut: true },
-    { id: 130, art: "RS-2230", name: "Hellstar pants", color: "чорний", cat: "pants", seg: "clothes", price: 1890, drop: true, soldOut: false },
-    { id: 131, art: "RS-2231", name: "Hellstar hoodie", color: "темно-сірий з принтом", cat: "hoodie", seg: "clothes", price: 2300, drop: true, hit: true, soldOut: false },
-    { id: 132, art: "RS-2232", name: "Hellstar pants", color: "чорно-білий", cat: "pants", seg: "clothes", price: 1890, drop: true, soldOut: false },
-    { id: 133, art: "RS-2233", name: "Hellstar Pants", color: "сіро-бежевий", cat: "pants", seg: "clothes", price: 1850, drop: true, soldOut: false },
-    { id: 134, art: "RS-2234", name: "Hermes belt", color: "з літерою H", cat: "acc", seg: "acc", price: 950, drop: true, low: true, soldOut: false },
-    { id: 135, art: "RS-2235", name: "Jeremy scott", color: "різнокольоровий", cat: "shoes", seg: "shoes", price: 3600, old: 3999, disc: "-10%", soldOut: true },
-    { id: 136, art: "RS-2236", name: "Jeremy scott", color: "червоно-біло-синій", cat: "shoes", seg: "shoes", price: 3750, drop: true, soldOut: false },
-    { id: 137, art: "RS-2237", name: "Jeremy scott", color: "чорно-білий", cat: "shoes", seg: "shoes", price: 3600, old: 3999, disc: "-10%", soldOut: true },
-    { id: 138, art: "RS-2238", name: "Jeremy scott", color: "рожевий", cat: "shoes", seg: "shoes", price: 3999, soldOut: true },
-    { id: 139, art: "RS-2239", name: "Jordan puffer", color: "жовтий", cat: "outerwear", seg: "clothes", price: 3200, old: 3750, disc: "-15%", soldOut: true },
-    { id: 140, art: "RS-2240", name: "Jordan 12", color: "чорно-червоний", cat: "shoes", seg: "shoes", price: 3499, drop: true, soldOut: false },
-    { id: 141, art: "RS-2241", name: "Jordan 12", color: "чорний", cat: "shoes", seg: "shoes", price: 3299, drop: true, soldOut: false },
-    { id: 142, art: "RS-2242", name: "Jordan 13", color: "чорний із золотим лого", cat: "shoes", seg: "shoes", price: 3499, soldOut: true },
-    { id: 143, art: "RS-2243", name: "Jordan 13", color: "чорний із жовтим акцентом", cat: "shoes", seg: "shoes", price: 3399, drop: true, soldOut: false },
-    { id: 144, art: "RS-2244", name: "Jordan 3", color: "чорний із червоним лого", cat: "shoes", seg: "shoes", price: 3499, drop: true, soldOut: false },
-    { id: 145, art: "RS-2245", name: "Jordan 5", color: "чорний", cat: "shoes", seg: "shoes", price: 3499, soldOut: true },
-    { id: 146, art: "RS-2246", name: "Jordan 6", color: "чорно-білий", cat: "shoes", seg: "shoes", price: 3499, drop: true, soldOut: false },
-    { id: 147, art: "RS-2247", name: "Jordan x off white", color: "сіро-жовтий", cat: "shoes", seg: "shoes", price: 3650, drop: true, soldOut: false },
-    { id: 148, art: "RS-2248", name: "Kenzo sweatshirt", color: "білий", cat: "hoodie", seg: "clothes", price: 1999, drop: true, soldOut: false },
-    { id: 149, art: "RS-2249", name: "Kenzo sweatshirt", color: "чорний", cat: "hoodie", seg: "clothes", price: 1999, drop: true, soldOut: false },
-    { id: 150, art: "RS-2250", name: "Ksubi flared jeans", color: "сірий", cat: "pants", seg: "clothes", price: 2400, soldOut: true },
-    { id: 151, art: "RS-2251", name: "Lanvin hoodie", color: "темний з бірюзовою вставкою", cat: "hoodie", seg: "clothes", price: 2500, old: 2750, disc: "-9%", soldOut: true },
-    { id: 152, art: "RS-2252", name: "Lanvin hoodie", color: "темний з коричнево-оранжевою вставкою", cat: "hoodie", seg: "clothes", price: 2500, old: 2750, disc: "-9%", soldOut: true },
-    { id: 153, art: "RS-2253", name: "Lanvin Curb", color: "чорно-білий", cat: "shoes", seg: "shoes", price: 5999, soldOut: true },
-    { id: 154, art: "RS-2254", name: "Lanvin curb", color: "хакі / коричневий", cat: "shoes", seg: "shoes", price: 3699, soldOut: true },
-    { id: 155, art: "RS-2255", name: "Lanvin Curb", color: "чорний", cat: "shoes", seg: "shoes", price: 3750, soldOut: true },
-    { id: 156, art: "RS-2256", name: "Lanvin Curb", color: "сіро-чорний", cat: "shoes", seg: "shoes", price: 3750, drop: true, soldOut: false },
-    { id: 157, art: "RS-2257", name: "Lanvin Curb", color: "чорний v2", cat: "shoes", seg: "shoes", price: 5999, drop: true, low: true, soldOut: false },
-    { id: 158, art: "RS-2258", name: "Lanvin Curb", color: "білий", cat: "shoes", seg: "shoes", price: 3750, drop: true, hit: true, soldOut: false },
-    { id: 159, art: "RS-2259", name: "Louis vuitton puffer", color: "з принтом", cat: "outerwear", seg: "clothes", price: 4999, drop: true, soldOut: false },
-    { id: 160, art: "RS-2260", name: "Louis Vuitton Swarovski", color: "чорний", cat: "shoes", seg: "shoes", price: 4500, soldOut: true },
-    { id: 161, art: "RS-2261", name: "LV Skate", color: "білий", cat: "shoes", seg: "shoes", price: 4499, drop: true, hit: true, soldOut: false },
-    { id: 162, art: "RS-2262", name: "LV Skate", color: "синьо-білий", cat: "shoes", seg: "shoes", price: 4499, soldOut: true },
-    { id: 163, art: "RS-2263", name: "Lv trainer", color: "чорний", cat: "shoes", seg: "shoes", price: 4499, drop: true, soldOut: false },
-    { id: 164, art: "RS-2264", name: "Maison Margiela evolution", color: "світлий", cat: "shoes", seg: "shoes", price: 3499, drop: true, soldOut: false },
-    { id: 165, art: "RS-2265", name: "Maison Margiela sweater", color: "молочний", cat: "hoodie", seg: "clothes", price: 1750, soldOut: true },
-    { id: 166, art: "RS-2266", name: "Maison Margiela Zip-Hoodie", color: "сірий", cat: "hoodie", seg: "clothes", price: 2300, drop: true, soldOut: false },
-    { id: 167, art: "RS-2267", name: "Marcelo Burlon puffer", color: "чорний з блакитними крилами", cat: "outerwear", seg: "clothes", price: 3300, old: 3750, disc: "-12%", soldOut: true },
-    { id: 168, art: "RS-2268", name: "Marcelo Burlon hoodie", color: "з блакитними крилами", cat: "hoodie", seg: "clothes", price: 2300, old: 2599, disc: "-12%", soldOut: true },
-    { id: 169, art: "RS-2269", name: "Marcelo Burlon puffer", color: "чорний з червоними крилами", cat: "outerwear", seg: "clothes", price: 3300, old: 3750, disc: "-12%", soldOut: true },
-    { id: 170, art: "RS-2270", name: "Marcelo Burlon hoodie", color: "з синьо-жовтими крилами", cat: "hoodie", seg: "clothes", price: 2300, old: 2599, disc: "-12%", soldOut: true },
-    { id: 171, art: "RS-2271", name: "Mcqueen hoodie", color: "білий", cat: "hoodie", seg: "clothes", price: 1999, soldOut: true },
-    { id: 172, art: "RS-2272", name: "Mcqueen hoodie", color: "чорний", cat: "hoodie", seg: "clothes", price: 1999, soldOut: true },
-    { id: 173, art: "RS-2273", name: "Mertra puffer", color: "коричневий", cat: "outerwear", seg: "clothes", price: 3200, old: 3750, disc: "-15%", soldOut: true },
-    { id: 174, art: "RS-2274", name: "Mertra sweatshirt", color: "світлий", cat: "hoodie", seg: "clothes", price: 1499, old: 1799, disc: "-17%", soldOut: true },
-    { id: 175, art: "RS-2275", name: "MM6 Future", color: "чорний високий", cat: "shoes", seg: "shoes", price: 3790, soldOut: true },
-    { id: 176, art: "RS-2276", name: "Moncler puffer", color: "чорний з хутром", cat: "outerwear", seg: "clothes", price: 3999, drop: true, soldOut: false },
-    { id: 177, art: "RS-2277", name: "Moncler puffer", color: "темний", cat: "outerwear", seg: "clothes", price: 3999, drop: true, soldOut: false },
-    { id: 178, art: "RS-2278", name: "Moncler puffer", color: "темно-сірий з лого збоку", cat: "outerwear", seg: "clothes", price: 4500, drop: true, hit: true, soldOut: false },
-    { id: 179, art: "RS-2279", name: "Moncler puffer", color: "чорний", cat: "outerwear", seg: "clothes", price: 3500, soldOut: true },
-    { id: 180, art: "RS-2280", name: "Moose Knuckles puffer", color: "чорний з білим хутром", cat: "outerwear", seg: "clothes", price: 5490, soldOut: true },
-    { id: 181, art: "RS-2281", name: "Moose Knuckles puffer", color: "чорний з темним хутром", cat: "outerwear", seg: "clothes", price: 5750, drop: true, hit: true, soldOut: false },
-    { id: 182, art: "RS-2282", name: "Numeris", color: "світлий", cat: "shoes", seg: "shoes", price: 2999, soldOut: true },
-    { id: 183, art: "RS-2283", name: "Off dye pants", color: "темний з ефектом фарбування", cat: "pants", seg: "clothes", price: 2500, old: 2999, disc: "-17%", soldOut: true },
-    { id: 184, art: "RS-2284", name: "Off-White hoodie", color: "білий", cat: "hoodie", seg: "clothes", price: 2300, drop: true, soldOut: false },
-    { id: 185, art: "RS-2285", name: "Off-White hoodie", color: "темно-сірий / оливковий", cat: "hoodie", seg: "clothes", price: 1999, old: 2300, disc: "-13%", soldOut: true },
-    { id: 186, art: "RS-2286", name: "Off-White wide pants", color: "темно-сірий", cat: "pants", seg: "clothes", price: 2190, drop: true, soldOut: false },
-    { id: 187, art: "RS-2287", name: "Off-White hoodie", color: "білий із синім принтом", cat: "hoodie", seg: "clothes", price: 1550, old: 1750, disc: "-11%", soldOut: true },
-    { id: 188, art: "RS-2288", name: "Off-White hoodie", color: "білий з принтом на рукавах", cat: "hoodie", seg: "clothes", price: 1750, old: 2300, disc: "-24%", soldOut: true },
-    { id: 189, art: "RS-2289", name: "Off-White hoodie", color: "темно-сірий v2", cat: "hoodie", seg: "clothes", price: 1999, old: 2300, disc: "-13%", soldOut: true },
-    { id: 190, art: "RS-2290", name: "Off-White odsy 1000", color: "чорно-білий", cat: "shoes", seg: "shoes", price: 3650, drop: true, soldOut: false },
-    { id: 191, art: "RS-2291", name: "Off-White Odsy 1000", color: "бежево-бузковий", cat: "shoes", seg: "shoes", price: 3400, old: 3650, disc: "-7%", soldOut: true },
-    { id: 192, art: "RS-2292", name: "Palm angels pants", color: "жовтий зі смужками", cat: "pants", seg: "clothes", price: 1899, old: 2300, disc: "-17%", soldOut: true },
-    { id: 193, art: "RS-2293", name: "Palm angels track jacket", color: "оливковий", cat: "outerwear", seg: "clothes", price: 1599, old: 1799, disc: "-11%", soldOut: true },
-    { id: 194, art: "RS-2294", name: "Palm angels pants", color: "коричневий з білими смужками", cat: "pants", seg: "clothes", price: 1550, old: 1750, disc: "-11%", soldOut: true },
-    { id: 195, art: "RS-2295", name: "Palm Angels Pants", color: "темно-синій зі смужками", cat: "pants", seg: "clothes", price: 1750, drop: true, soldOut: false },
-    { id: 196, art: "RS-2296", name: "Peace in war hoodie", color: "темно-синій з лого ЄС", cat: "hoodie", seg: "clothes", price: 2200, old: 2499, disc: "-12%", soldOut: true },
-    { id: 197, art: "RS-2297", name: "Peace in war pants", color: "темно-синій з лого ЄС", cat: "pants", seg: "clothes", price: 2100, old: 2499, disc: "-16%", soldOut: true },
-    { id: 198, art: "RS-2298", name: "Peace in war hoodie", color: "синій із жовтим хрестом", cat: "hoodie", seg: "clothes", price: 2499, soldOut: true },
-    { id: 199, art: "RS-2299", name: "Pepe Studio pants", color: "сірий", cat: "pants", seg: "clothes", price: 2200, drop: true, soldOut: false },
-    { id: 200, art: "RS-2300", name: "Philipp Plein hoodie", color: "чорний", cat: "hoodie", seg: "clothes", price: 2100, old: 2500, disc: "-16%", soldOut: true },
-    { id: 201, art: "RS-2301", name: "Polo Raulph Куртка", color: "чорний", cat: "outerwear", seg: "clothes", price: 2999, soldOut: true },
-    { id: 202, art: "RS-2302", name: "Polo Raulph Куртка", color: "темно-синій", cat: "outerwear", seg: "clothes", price: 2999, drop: true, soldOut: false },
-    { id: 203, art: "RS-2303", name: "Prada puffer", color: "сіро-коричневий", cat: "outerwear", seg: "clothes", price: 4200, old: 4499, disc: "-7%", soldOut: true },
-    { id: 204, art: "RS-2304", name: "Prada puffer", color: "оливково-коричневий", cat: "outerwear", seg: "clothes", price: 3750, drop: true, soldOut: false },
-    { id: 205, art: "RS-2305", name: "Prada puffer", color: "темний", cat: "outerwear", seg: "clothes", price: 3999, drop: true, hit: true, soldOut: false },
-    { id: 206, art: "RS-2306", name: "Project hoodie", color: "білий", cat: "hoodie", seg: "clothes", price: 1999, drop: true, soldOut: false },
-    { id: 207, art: "RS-2307", name: "Project hoodie", color: "сірий", cat: "hoodie", seg: "clothes", price: 1999, drop: true, soldOut: false },
-    { id: 208, art: "RS-2308", name: "Purple flared jeans", color: "темно-сірий", cat: "pants", seg: "clothes", price: 2400, drop: true, soldOut: false },
-    { id: 209, art: "RS-2309", name: "Purple flared jeans", color: "сірий", cat: "pants", seg: "clothes", price: 2400, soldOut: true },
-    { id: 210, art: "RS-2310", name: "Purple flared jeans", color: "світло-сірий з бризками", cat: "pants", seg: "clothes", price: 2400, drop: true, soldOut: false },
-    { id: 211, art: "RS-2311", name: "Purple flared jeans", color: "світлий", cat: "pants", seg: "clothes", price: 2400, drop: true, soldOut: false },
-    { id: 212, art: "RS-2312", name: "Purple flared jeans", color: "чорний", cat: "pants", seg: "clothes", price: 2400, soldOut: true },
-    { id: 213, art: "RS-2313", name: "Racer Worldwide pants", color: "чорний з білими смужками", cat: "pants", seg: "clothes", price: 2400, soldOut: true },
-    { id: 214, art: "RS-2314", name: "Racer Worldwide pants", color: "бежевий з темними смужками", cat: "pants", seg: "clothes", price: 2400, drop: true, soldOut: false },
-    { id: 215, art: "RS-2315", name: "Racer Worldwide pants", color: "світло-сірий", cat: "pants", seg: "clothes", price: 2400, drop: true, soldOut: false },
-    { id: 216, art: "RS-2316", name: "Runner Multicolour", color: "різнокольоровий", cat: "shoes", seg: "shoes", price: 4750, drop: true, soldOut: false },
-    { id: 217, art: "RS-2317", name: "Sprayground backpack", color: "темно-коричневий", cat: "acc", seg: "acc", price: 3499, drop: true, soldOut: false },
-    { id: 218, art: "RS-2318", name: "Sprayground pants", color: "світлий", cat: "pants", seg: "clothes", price: 2500, old: 2900, disc: "-14%", soldOut: true },
-    { id: 219, art: "RS-2319", name: "Stone island puffer", color: "коричнево-бронзовий", cat: "outerwear", seg: "clothes", price: 3750, soldOut: true },
-    { id: 220, art: "RS-2320", name: "Stone island hoodie", color: "світло-сірий", cat: "hoodie", seg: "clothes", price: 2499, drop: true, soldOut: false },
-    { id: 221, art: "RS-2321", name: "Stone island comfort tech jacket", color: "синій", cat: "outerwear", seg: "clothes", price: 3999, old: 4499, disc: "-11%", soldOut: true },
-    { id: 222, art: "RS-2322", name: "Stone island comfort tech jacket", color: "оливково-коричневий", cat: "outerwear", seg: "clothes", price: 3999, old: 4499, disc: "-11%", soldOut: true },
-    { id: 223, art: "RS-2323", name: "Stone island dazzle camo", color: "синьо-сірий у смужку", cat: "outerwear", seg: "clothes", price: 2999, old: 3499, disc: "-14%", soldOut: true },
-    { id: 224, art: "RS-2324", name: "Stone island x Supreme hoodie", color: "темно-сірий у смужку", cat: "hoodie", seg: "clothes", price: 2999, drop: true, soldOut: false },
-    { id: 225, art: "RS-2325", name: "Stone Island x Supreme hoodie", color: "біло-чорний", cat: "hoodie", seg: "clothes", price: 2999, drop: true, soldOut: false },
-    { id: 226, art: "RS-2326", name: "Stone Island x Supreme hoodie", color: "бірюзово-зелений", cat: "hoodie", seg: "clothes", price: 3499, drop: true, hit: true, soldOut: false },
-    { id: 227, art: "RS-2327", name: "Stone Island x Supreme puffer", color: "чорний", cat: "outerwear", seg: "clothes", price: 4499, drop: true, hit: true, soldOut: false },
-    { id: 228, art: "RS-2328", name: "Stone Island puffer", color: "хакі / оливковий", cat: "outerwear", seg: "clothes", price: 3999, soldOut: true }
+    { id: 63, art: "RS-2163", name: "Chrome Hearts longsleeve", color: "чорний", cat: "hoodie", seg: "clothes", price: 1850, drop: true, soldOut: false },
+    { id: 64, art: "RS-2164", name: "Chrome Hearts Hoodie", color: "синій", cat: "hoodie", seg: "clothes", price: 2300, soldOut: true },
+    { id: 65, art: "RS-2165", name: "Chrome Hearts Hoodie", color: "чорний", cat: "hoodie", seg: "clothes", price: 2300, soldOut: true },
+    { id: 66, art: "RS-2166", name: "Chrome Hearts longsleeve", color: "світлий", cat: "hoodie", seg: "clothes", price: 1850, drop: true, soldOut: false },
+    { id: 67, art: "RS-2167", name: "Chrome Hearts Pants", color: "світло-сірий", cat: "pants", seg: "clothes", price: 2300, drop: true, soldOut: false },
+    { id: 68, art: "RS-2168", name: "Chrome Hearts Pants", color: "чорний", cat: "pants", seg: "clothes", price: 2300, drop: true, hit: true, soldOut: false },
+    { id: 69, art: "RS-2169", name: "Corteiz pants", color: "чорний", cat: "pants", seg: "clothes", price: 1750, old: 2100, disc: "-17%", soldOut: true },
+    { id: 70, art: "RS-2170", name: "Cp company puffer", color: "гірчично-жовтий", cat: "outerwear", seg: "clothes", price: 4300, drop: true, soldOut: false },
+    { id: 71, art: "RS-2171", name: "Cp company puffer", color: "коричневий", cat: "outerwear", seg: "clothes", price: 3499, drop: true, soldOut: false },
+    { id: 72, art: "RS-2172", name: "Cp company puffer", color: "сіро-сталевий", cat: "outerwear", seg: "clothes", price: 3499, drop: true, soldOut: false },
+    { id: 73, art: "RS-2173", name: "Cp company puffer", color: "червоний", cat: "outerwear", seg: "clothes", price: 3500, drop: true, soldOut: false },
+    { id: 74, art: "RS-2174", name: "Cp Company puffer", color: "темно-сірий / чорний", cat: "outerwear", seg: "clothes", price: 4500, hit: true, soldOut: false },
+    { id: 75, art: "RS-2175", name: "Cp Company puffer", color: "синій", cat: "outerwear", seg: "clothes", price: 3499, soldOut: true },
+    { id: 76, art: "RS-2176", name: "Cp Company puffer", color: "чорний", cat: "outerwear", seg: "clothes", price: 4499, drop: true, hit: true, soldOut: false },
+    { id: 77, art: "RS-2177", name: "Cp Company outline puffer", color: "синій глянцевий", cat: "outerwear", seg: "clothes", price: 3999, old: 4499, disc: "-11%", soldOut: true },
+    { id: 78, art: "RS-2178", name: "Cp Company outline puffer", color: "червоний глянцевий", cat: "outerwear", seg: "clothes", price: 3999, old: 4499, disc: "-11%", soldOut: true },
+    { id: 79, art: "RS-2179", name: "Cp Company outline puffer", color: "чорний глянцевий", cat: "outerwear", seg: "clothes", price: 3999, old: 4500, disc: "-11%", soldOut: true },
+    { id: 80, art: "RS-2180", name: "Cp outline puffer", color: "салатово-жовтий", cat: "outerwear", seg: "clothes", price: 3999, old: 4500, disc: "-11%", soldOut: true },
+    { id: 81, art: "RS-2181", name: "Diesel pants", color: "чорний", cat: "pants", seg: "clothes", price: 1999, soldOut: true },
+    { id: 82, art: "RS-2182", name: "Diesel sweatshirt", color: "чорний", cat: "hoodie", seg: "clothes", price: 1850, drop: true, soldOut: false },
+    { id: 83, art: "RS-2183", name: "Dior b22", color: "білий", cat: "shoes", seg: "shoes", price: 3750, drop: true, hit: true, soldOut: false },
+    { id: 84, art: "RS-2184", name: "Dior b30", color: "чорно-білий", cat: "shoes", seg: "shoes", price: 3650, drop: true, hit: true, soldOut: false },
+    { id: 85, art: "RS-2185", name: "Dior b9", color: "чорний", cat: "shoes", seg: "shoes", price: 4999, soldOut: true },
+    { id: 86, art: "RS-2186", name: "Dior Zip-Hoodie", color: "чорний у клітинку", cat: "hoodie", seg: "clothes", price: 3499, drop: true, soldOut: false },
+    { id: 87, art: "RS-2187", name: "Double Mash sweatshirt", color: "оливково-зелений", cat: "hoodie", seg: "clothes", price: 2499, old: 2999, disc: "-17%", soldOut: true },
+    { id: 88, art: "RS-2188", name: "Droland Miller hoodie", color: "бежевий", cat: "hoodie", seg: "clothes", price: 1999, drop: true, soldOut: false },
+    { id: 89, art: "RS-2189", name: "Dsquared2 світшот", color: "біло-червоний", cat: "hoodie", seg: "clothes", price: 2199, drop: true, soldOut: false },
+    { id: 90, art: "RS-2190", name: "Dsquared2 світшот", color: "чорний", cat: "hoodie", seg: "clothes", price: 2200, soldOut: true },
+    { id: 91, art: "RS-2191", name: "Erd flared jeans", color: "сірий з потертостями", cat: "pants", seg: "clothes", price: 1999, old: 2300, disc: "-13%", soldOut: true },
+    { id: 92, art: "RS-2192", name: "Essentials pants", color: "світло-сірий", cat: "pants", seg: "clothes", price: 1650, drop: true, soldOut: false },
+    { id: 93, art: "RS-2193", name: "Essentials pants", color: "чорний", cat: "pants", seg: "clothes", price: 1650, drop: true, hit: true, soldOut: false },
+    { id: 94, art: "RS-2194", name: "Essentials wide pants", color: "чорний", cat: "pants", seg: "clothes", price: 1650, drop: true, soldOut: false },
+    { id: 95, art: "RS-2195", name: "Essentials hoodie", color: "темно-сірий", cat: "hoodie", seg: "clothes", price: 1850, drop: true, hit: true, soldOut: false },
+    { id: 96, art: "RS-2196", name: "Essentials hoodie", color: "бежевий", cat: "hoodie", seg: "clothes", price: 1899, drop: true, soldOut: false },
+    { id: 97, art: "RS-2197", name: "Essentials pants", color: "світло-сірий v2", cat: "pants", seg: "clothes", price: 1650, soldOut: false },
+    { id: 98, art: "RS-2198", name: "Essentials Zip-Hoodie", color: "світло-сірий", cat: "hoodie", seg: "clothes", price: 1850, soldOut: true },
+    { id: 99, art: "RS-2199", name: "Essentials Zip-Hoodie", color: "темно-коричневий / сірий", cat: "hoodie", seg: "clothes", price: 1850, drop: true, soldOut: false },
+    { id: 100, art: "RS-2200", name: "Ferragamo belt", color: "чорний", cat: "acc", seg: "acc", price: 950, drop: true, low: true, soldOut: false },
+    { id: 101, art: "RS-2201", name: "Ferragamo Belt", color: "чорний v2", cat: "acc", seg: "acc", price: 950, low: true, soldOut: false },
+    { id: 102, art: "RS-2202", name: "Flared jeans", color: "світлий", cat: "pants", seg: "clothes", price: 1890, soldOut: true },
+    { id: 103, art: "RS-2203", name: "Flared jeans", color: "темно-сірий", cat: "pants", seg: "clothes", price: 1890, soldOut: true },
+    { id: 104, art: "RS-2204", name: "Gallery dept jeans", color: "чорно-сірий", cat: "pants", seg: "clothes", price: 2190, soldOut: true },
+    { id: 105, art: "RS-2205", name: "Gallery dept zip-hoodie", color: "чорно-білий", cat: "hoodie", seg: "clothes", price: 1800, old: 2100, disc: "-14%", soldOut: true },
+    { id: 106, art: "RS-2206", name: "Gallery dept zip-hoodie", color: "сіро-білий", cat: "hoodie", seg: "clothes", price: 1800, old: 2100, disc: "-14%", soldOut: true },
+    { id: 107, art: "RS-2207", name: "Gallery dept flared jeans", color: "блакитний", cat: "pants", seg: "clothes", price: 2200, soldOut: true },
+    { id: 108, art: "RS-2208", name: "Gallery dept flared jeans", color: "сірий", cat: "pants", seg: "clothes", price: 1999, old: 2200, disc: "-9%", soldOut: true },
+    { id: 109, art: "RS-2209", name: "Gallery dept flared jeans", color: "темно-сірий", cat: "pants", seg: "clothes", price: 1999, old: 2200, disc: "-9%", soldOut: true },
+    { id: 110, art: "RS-2210", name: "Gallery dept jeans", color: "синій", cat: "pants", seg: "clothes", price: 1999, drop: true, soldOut: false },
+    { id: 111, art: "RS-2211", name: "Gallery dept jeans", color: "чорний кльош", cat: "pants", seg: "clothes", price: 1999, soldOut: true },
+    { id: 112, art: "RS-2212", name: "Givenchy zip-hoodie", color: "чорний", cat: "hoodie", seg: "clothes", price: 1999, old: 2499, disc: "-20%", soldOut: true },
+    { id: 113, art: "RS-2213", name: "Givenchy sweatshirt", color: "чорний з принтом", cat: "hoodie", seg: "clothes", price: 1650, drop: true, soldOut: false },
+    { id: 114, art: "RS-2214", name: "Givenchy bracelet", color: "чорний", cat: "acc", seg: "acc", price: 1499, soldOut: true },
+    { id: 115, art: "RS-2215", name: "Givenchy bracelet", color: "сріблястий", cat: "acc", seg: "acc", price: 1499, soldOut: true },
+    { id: 116, art: "RS-2216", name: "Givenchy hoodie", color: "темно-сірий", cat: "hoodie", seg: "clothes", price: 1999, drop: true, soldOut: false },
+    { id: 117, art: "RS-2217", name: "Givenchy hoodie", color: "білий", cat: "hoodie", seg: "clothes", price: 2200, drop: true, soldOut: false },
+    { id: 118, art: "RS-2218", name: "Givenchy Rottweiler sweatshirt", color: "з принтом", cat: "hoodie", seg: "clothes", price: 1999, soldOut: true },
+    { id: 119, art: "RS-2219", name: "Givenchy type shoes", color: "чорний", cat: "shoes", seg: "shoes", price: 3599, soldOut: true },
+    { id: 120, art: "RS-2220", name: "Givenchy Tyson", color: "біло-чорний", cat: "shoes", seg: "shoes", price: 3999, drop: true, soldOut: false },
+    { id: 121, art: "RS-2221", name: "Givenchy Ремінь", color: "чорний", cat: "acc", seg: "acc", price: 950, drop: true, low: true, soldOut: false },
+    { id: 122, art: "RS-2222", name: "Gucci hoodie", color: "темно-сірий", cat: "hoodie", seg: "clothes", price: 2499, old: 2999, disc: "-17%", soldOut: true },
+    { id: 123, art: "RS-2223", name: "Gucci belt", color: "чорний v1", cat: "acc", seg: "acc", price: 950, soldOut: true },
+    { id: 124, art: "RS-2224", name: "Gucci belt", color: "чорний v2", cat: "acc", seg: "acc", price: 950, soldOut: true },
+    { id: 125, art: "RS-2225", name: "Gucci Hoodie", color: "чорний зі смужками", cat: "hoodie", seg: "clothes", price: 2300, drop: true, soldOut: false },
+    { id: 126, art: "RS-2226", name: "Gucci hoodie", color: "чорний з червоним принтом", cat: "hoodie", seg: "clothes", price: 2750, soldOut: true },
+    { id: 127, art: "RS-2227", name: "Hellstar hoodie", color: "синій", cat: "hoodie", seg: "clothes", price: 1750, old: 1999, disc: "-12%", soldOut: true },
+    { id: 128, art: "RS-2228", name: "Hellstar hoodie", color: "сіро-чорний", cat: "hoodie", seg: "clothes", price: 1750, old: 1999, disc: "-12%", soldOut: true },
+    { id: 129, art: "RS-2229", name: "Hellstar pants", color: "чорний", cat: "pants", seg: "clothes", price: 1890, drop: true, soldOut: false },
+    { id: 130, art: "RS-2230", name: "Hellstar hoodie", color: "темно-сірий з принтом", cat: "hoodie", seg: "clothes", price: 2300, drop: true, hit: true, soldOut: false },
+    { id: 131, art: "RS-2231", name: "Hellstar pants", color: "чорно-білий", cat: "pants", seg: "clothes", price: 1890, drop: true, soldOut: false },
+    { id: 132, art: "RS-2232", name: "Hellstar Pants", color: "сіро-бежевий", cat: "pants", seg: "clothes", price: 1850, drop: true, soldOut: false },
+    { id: 133, art: "RS-2233", name: "Hermes belt", color: "з літерою H", cat: "acc", seg: "acc", price: 950, drop: true, low: true, soldOut: false },
+    { id: 134, art: "RS-2234", name: "Jeremy scott", color: "різнокольоровий", cat: "shoes", seg: "shoes", price: 3600, old: 3999, disc: "-10%", soldOut: true },
+    { id: 135, art: "RS-2235", name: "Jeremy scott", color: "червоно-біло-синій", cat: "shoes", seg: "shoes", price: 3750, drop: true, soldOut: false },
+    { id: 136, art: "RS-2236", name: "Jeremy scott", color: "чорно-білий", cat: "shoes", seg: "shoes", price: 3600, old: 3999, disc: "-10%", soldOut: true },
+    { id: 137, art: "RS-2237", name: "Jeremy scott", color: "рожевий", cat: "shoes", seg: "shoes", price: 3999, soldOut: true },
+    { id: 138, art: "RS-2238", name: "Jordan puffer", color: "жовтий", cat: "outerwear", seg: "clothes", price: 3200, old: 3750, disc: "-15%", soldOut: true },
+    { id: 139, art: "RS-2239", name: "Jordan 12", color: "чорно-червоний", cat: "shoes", seg: "shoes", price: 3499, drop: true, soldOut: false },
+    { id: 140, art: "RS-2240", name: "Jordan 12", color: "чорний", cat: "shoes", seg: "shoes", price: 3299, drop: true, soldOut: false },
+    { id: 141, art: "RS-2241", name: "Jordan 13", color: "чорний із золотим лого", cat: "shoes", seg: "shoes", price: 3499, soldOut: true },
+    { id: 142, art: "RS-2242", name: "Jordan 13", color: "чорний із жовтим акцентом", cat: "shoes", seg: "shoes", price: 3399, drop: true, soldOut: false },
+    { id: 143, art: "RS-2243", name: "Jordan 3", color: "чорний із червоним лого", cat: "shoes", seg: "shoes", price: 3499, drop: true, soldOut: false },
+    { id: 144, art: "RS-2244", name: "Jordan 5", color: "чорний", cat: "shoes", seg: "shoes", price: 3499, soldOut: true },
+    { id: 145, art: "RS-2245", name: "Jordan 6", color: "чорно-білий", cat: "shoes", seg: "shoes", price: 3499, drop: true, soldOut: false },
+    { id: 146, art: "RS-2246", name: "Jordan x off white", color: "сіро-жовтий", cat: "shoes", seg: "shoes", price: 3650, drop: true, soldOut: false },
+    { id: 147, art: "RS-2247", name: "Kenzo sweatshirt", color: "білий", cat: "hoodie", seg: "clothes", price: 1999, drop: true, soldOut: false },
+    { id: 148, art: "RS-2248", name: "Kenzo sweatshirt", color: "чорний", cat: "hoodie", seg: "clothes", price: 1999, drop: true, soldOut: false },
+    { id: 149, art: "RS-2249", name: "Ksubi flared jeans", color: "сірий", cat: "pants", seg: "clothes", price: 2400, soldOut: true },
+    { id: 150, art: "RS-2250", name: "Lanvin hoodie", color: "темний з бірюзовою вставкою", cat: "hoodie", seg: "clothes", price: 2500, old: 2750, disc: "-9%", soldOut: true },
+    { id: 151, art: "RS-2251", name: "Lanvin hoodie", color: "темний з коричнево-оранжевою вставкою", cat: "hoodie", seg: "clothes", price: 2500, old: 2750, disc: "-9%", soldOut: true },
+    { id: 152, art: "RS-2252", name: "Lanvin Curb", color: "чорно-білий", cat: "shoes", seg: "shoes", price: 5999, soldOut: true },
+    { id: 153, art: "RS-2253", name: "Lanvin curb", color: "хакі / коричневий", cat: "shoes", seg: "shoes", price: 3699, soldOut: true },
+    { id: 154, art: "RS-2254", name: "Lanvin Curb", color: "чорний", cat: "shoes", seg: "shoes", price: 3750, soldOut: true },
+    { id: 155, art: "RS-2255", name: "Lanvin Curb", color: "сіро-чорний", cat: "shoes", seg: "shoes", price: 3750, drop: true, soldOut: false },
+    { id: 156, art: "RS-2256", name: "Lanvin Curb", color: "чорний v2", cat: "shoes", seg: "shoes", price: 5999, drop: true, low: true, soldOut: false },
+    { id: 157, art: "RS-2257", name: "Lanvin Curb", color: "білий", cat: "shoes", seg: "shoes", price: 3750, drop: true, hit: true, soldOut: false },
+    { id: 158, art: "RS-2258", name: "Louis vuitton puffer", color: "з принтом", cat: "outerwear", seg: "clothes", price: 4999, drop: true, soldOut: false },
+    { id: 159, art: "RS-2259", name: "Louis Vuitton Swarovski", color: "чорний", cat: "shoes", seg: "shoes", price: 4500, soldOut: true },
+    { id: 160, art: "RS-2260", name: "LV Skate", color: "білий", cat: "shoes", seg: "shoes", price: 4499, drop: true, hit: true, soldOut: false },
+    { id: 161, art: "RS-2261", name: "LV Skate", color: "синьо-білий", cat: "shoes", seg: "shoes", price: 4499, soldOut: true },
+    { id: 162, art: "RS-2262", name: "Lv trainer", color: "чорний", cat: "shoes", seg: "shoes", price: 4499, drop: true, soldOut: false },
+    { id: 163, art: "RS-2263", name: "Maison Margiela evolution", color: "світлий", cat: "shoes", seg: "shoes", price: 3499, drop: true, soldOut: false },
+    { id: 164, art: "RS-2264", name: "Maison Margiela sweater", color: "молочний", cat: "hoodie", seg: "clothes", price: 1750, soldOut: true },
+    { id: 165, art: "RS-2265", name: "Maison Margiela Zip-Hoodie", color: "сірий", cat: "hoodie", seg: "clothes", price: 2300, drop: true, soldOut: false },
+    { id: 166, art: "RS-2266", name: "Marcelo Burlon puffer", color: "чорний з блакитними крилами", cat: "outerwear", seg: "clothes", price: 3300, old: 3750, disc: "-12%", soldOut: true },
+    { id: 167, art: "RS-2267", name: "Marcelo Burlon hoodie", color: "з блакитними крилами", cat: "hoodie", seg: "clothes", price: 2300, old: 2599, disc: "-12%", soldOut: true },
+    { id: 168, art: "RS-2268", name: "Marcelo Burlon puffer", color: "чорний з червоними крилами", cat: "outerwear", seg: "clothes", price: 3300, old: 3750, disc: "-12%", soldOut: true },
+    { id: 169, art: "RS-2269", name: "Marcelo Burlon hoodie", color: "з синьо-жовтими крилами", cat: "hoodie", seg: "clothes", price: 2300, old: 2599, disc: "-12%", soldOut: true },
+    { id: 170, art: "RS-2270", name: "Mcqueen hoodie", color: "білий", cat: "hoodie", seg: "clothes", price: 1999, soldOut: true },
+    { id: 171, art: "RS-2271", name: "Mcqueen hoodie", color: "чорний", cat: "hoodie", seg: "clothes", price: 1999, soldOut: true },
+    { id: 172, art: "RS-2272", name: "Mertra puffer", color: "коричневий", cat: "outerwear", seg: "clothes", price: 3200, old: 3750, disc: "-15%", soldOut: true },
+    { id: 173, art: "RS-2273", name: "Mertra sweatshirt", color: "світлий", cat: "hoodie", seg: "clothes", price: 1499, old: 1799, disc: "-17%", soldOut: true },
+    { id: 174, art: "RS-2274", name: "MM6 Future", color: "чорний високий", cat: "shoes", seg: "shoes", price: 3790, soldOut: true },
+    { id: 175, art: "RS-2275", name: "Moncler puffer", color: "чорний з хутром", cat: "outerwear", seg: "clothes", price: 3999, drop: true, soldOut: false },
+    { id: 176, art: "RS-2276", name: "Moncler puffer", color: "темний", cat: "outerwear", seg: "clothes", price: 3999, drop: true, soldOut: false },
+    { id: 177, art: "RS-2277", name: "Moncler puffer", color: "темно-сірий з лого збоку", cat: "outerwear", seg: "clothes", price: 4500, drop: true, hit: true, soldOut: false },
+    { id: 178, art: "RS-2278", name: "Moncler puffer", color: "чорний", cat: "outerwear", seg: "clothes", price: 3500, soldOut: true },
+    { id: 179, art: "RS-2279", name: "Moose Knuckles puffer", color: "чорний з білим хутром", cat: "outerwear", seg: "clothes", price: 5490, soldOut: true },
+    { id: 180, art: "RS-2280", name: "Moose Knuckles puffer", color: "чорний з темним хутром", cat: "outerwear", seg: "clothes", price: 5750, drop: true, hit: true, soldOut: false },
+    { id: 181, art: "RS-2281", name: "Numeris", color: "світлий", cat: "shoes", seg: "shoes", price: 2999, soldOut: true },
+    { id: 182, art: "RS-2282", name: "Off dye pants", color: "темний з ефектом фарбування", cat: "pants", seg: "clothes", price: 2500, old: 2999, disc: "-17%", soldOut: true },
+    { id: 183, art: "RS-2283", name: "Off-White hoodie", color: "білий", cat: "hoodie", seg: "clothes", price: 2300, drop: true, soldOut: false },
+    { id: 184, art: "RS-2284", name: "Off-White hoodie", color: "темно-сірий / оливковий", cat: "hoodie", seg: "clothes", price: 1999, old: 2300, disc: "-13%", soldOut: true },
+    { id: 185, art: "RS-2285", name: "Off-White wide pants", color: "темно-сірий", cat: "pants", seg: "clothes", price: 2190, drop: true, soldOut: false },
+    { id: 186, art: "RS-2286", name: "Off-White hoodie", color: "білий із синім принтом", cat: "hoodie", seg: "clothes", price: 1550, old: 1750, disc: "-11%", soldOut: true },
+    { id: 187, art: "RS-2287", name: "Off-White hoodie", color: "білий з принтом на рукавах", cat: "hoodie", seg: "clothes", price: 1750, old: 2300, disc: "-24%", soldOut: true },
+    { id: 188, art: "RS-2288", name: "Off-White hoodie", color: "темно-сірий v2", cat: "hoodie", seg: "clothes", price: 1999, old: 2300, disc: "-13%", soldOut: true },
+    { id: 189, art: "RS-2289", name: "Off-White odsy 1000", color: "чорно-білий", cat: "shoes", seg: "shoes", price: 3650, drop: true, soldOut: false },
+    { id: 190, art: "RS-2290", name: "Off-White Odsy 1000", color: "бежево-бузковий", cat: "shoes", seg: "shoes", price: 3400, old: 3650, disc: "-7%", soldOut: true },
+    { id: 191, art: "RS-2291", name: "Palm angels pants", color: "жовтий зі смужками", cat: "pants", seg: "clothes", price: 1899, old: 2300, disc: "-17%", soldOut: true },
+    { id: 192, art: "RS-2292", name: "Palm angels track jacket", color: "оливковий", cat: "outerwear", seg: "clothes", price: 1599, old: 1799, disc: "-11%", soldOut: true },
+    { id: 193, art: "RS-2293", name: "Palm angels pants", color: "коричневий з білими смужками", cat: "pants", seg: "clothes", price: 1550, old: 1750, disc: "-11%", soldOut: true },
+    { id: 194, art: "RS-2294", name: "Palm Angels Pants", color: "темно-синій зі смужками", cat: "pants", seg: "clothes", price: 1750, drop: true, soldOut: false },
+    { id: 195, art: "RS-2295", name: "Peace in war hoodie", color: "темно-синій з лого ЄС", cat: "hoodie", seg: "clothes", price: 2200, old: 2499, disc: "-12%", soldOut: true },
+    { id: 196, art: "RS-2296", name: "Peace in war pants", color: "темно-синій з лого ЄС", cat: "pants", seg: "clothes", price: 2100, old: 2499, disc: "-16%", soldOut: true },
+    { id: 197, art: "RS-2297", name: "Peace in war hoodie", color: "синій із жовтим хрестом", cat: "hoodie", seg: "clothes", price: 2499, soldOut: true },
+    { id: 198, art: "RS-2298", name: "Pepe Studio pants", color: "сірий", cat: "pants", seg: "clothes", price: 2200, drop: true, soldOut: false },
+    { id: 199, art: "RS-2299", name: "Philipp Plein hoodie", color: "чорний", cat: "hoodie", seg: "clothes", price: 2100, old: 2500, disc: "-16%", soldOut: true },
+    { id: 200, art: "RS-2300", name: "Polo Raulph Куртка", color: "чорний", cat: "outerwear", seg: "clothes", price: 2999, soldOut: true },
+    { id: 201, art: "RS-2301", name: "Polo Raulph Куртка", color: "темно-синій", cat: "outerwear", seg: "clothes", price: 2999, drop: true, soldOut: false },
+    { id: 202, art: "RS-2302", name: "Prada puffer", color: "сіро-коричневий", cat: "outerwear", seg: "clothes", price: 4200, old: 4499, disc: "-7%", soldOut: true },
+    { id: 203, art: "RS-2303", name: "Prada puffer", color: "оливково-коричневий", cat: "outerwear", seg: "clothes", price: 3750, drop: true, soldOut: false },
+    { id: 204, art: "RS-2304", name: "Prada puffer", color: "темний", cat: "outerwear", seg: "clothes", price: 3999, drop: true, hit: true, soldOut: false },
+    { id: 205, art: "RS-2305", name: "Project hoodie", color: "білий", cat: "hoodie", seg: "clothes", price: 1999, drop: true, soldOut: false },
+    { id: 206, art: "RS-2306", name: "Project hoodie", color: "сірий", cat: "hoodie", seg: "clothes", price: 1999, drop: true, soldOut: false },
+    { id: 207, art: "RS-2307", name: "Purple flared jeans", color: "темно-сірий", cat: "pants", seg: "clothes", price: 2400, drop: true, soldOut: false },
+    { id: 208, art: "RS-2308", name: "Purple flared jeans", color: "сірий", cat: "pants", seg: "clothes", price: 2400, soldOut: true },
+    { id: 209, art: "RS-2309", name: "Purple flared jeans", color: "світло-сірий з бризками", cat: "pants", seg: "clothes", price: 2400, drop: true, soldOut: false },
+    { id: 210, art: "RS-2310", name: "Purple flared jeans", color: "світлий", cat: "pants", seg: "clothes", price: 2400, drop: true, soldOut: false },
+    { id: 211, art: "RS-2311", name: "Purple flared jeans", color: "чорний", cat: "pants", seg: "clothes", price: 2400, soldOut: true },
+    { id: 212, art: "RS-2312", name: "Racer Worldwide pants", color: "чорний з білими смужками", cat: "pants", seg: "clothes", price: 2400, soldOut: true },
+    { id: 213, art: "RS-2313", name: "Racer Worldwide pants", color: "бежевий з темними смужками", cat: "pants", seg: "clothes", price: 2400, drop: true, soldOut: false },
+    { id: 214, art: "RS-2314", name: "Racer Worldwide pants", color: "світло-сірий", cat: "pants", seg: "clothes", price: 2400, drop: true, soldOut: false },
+    { id: 215, art: "RS-2315", name: "Runner Multicolour", color: "різнокольоровий", cat: "shoes", seg: "shoes", price: 4750, drop: true, soldOut: false },
+    { id: 216, art: "RS-2316", name: "Sprayground backpack", color: "темно-коричневий", cat: "acc", seg: "acc", price: 3499, drop: true, soldOut: false },
+    { id: 217, art: "RS-2317", name: "Sprayground pants", color: "світлий", cat: "pants", seg: "clothes", price: 2500, old: 2900, disc: "-14%", soldOut: true },
+    { id: 218, art: "RS-2318", name: "Stone island puffer", color: "коричнево-бронзовий", cat: "outerwear", seg: "clothes", price: 3750, soldOut: true },
+    { id: 219, art: "RS-2319", name: "Stone island hoodie", color: "світло-сірий", cat: "hoodie", seg: "clothes", price: 2499, drop: true, soldOut: false },
+    { id: 220, art: "RS-2320", name: "Stone island comfort tech jacket", color: "синій", cat: "outerwear", seg: "clothes", price: 3999, old: 4499, disc: "-11%", soldOut: true },
+    { id: 221, art: "RS-2321", name: "Stone island comfort tech jacket", color: "оливково-коричневий", cat: "outerwear", seg: "clothes", price: 3999, old: 4499, disc: "-11%", soldOut: true },
+    { id: 222, art: "RS-2322", name: "Stone island dazzle camo", color: "синьо-сірий у смужку", cat: "outerwear", seg: "clothes", price: 2999, old: 3499, disc: "-14%", soldOut: true },
+    { id: 223, art: "RS-2323", name: "Stone island x Supreme hoodie", color: "темно-сірий у смужку", cat: "hoodie", seg: "clothes", price: 2999, drop: true, soldOut: false },
+    { id: 224, art: "RS-2324", name: "Stone Island x Supreme hoodie", color: "біло-чорний", cat: "hoodie", seg: "clothes", price: 2999, drop: true, soldOut: false },
+    { id: 225, art: "RS-2325", name: "Stone Island x Supreme hoodie", color: "бірюзово-зелений", cat: "hoodie", seg: "clothes", price: 3499, drop: true, hit: true, soldOut: false },
+    { id: 226, art: "RS-2326", name: "Stone Island x Supreme puffer", color: "чорний", cat: "outerwear", seg: "clothes", price: 4499, drop: true, hit: true, soldOut: false },
+    { id: 227, art: "RS-2327", name: "Stone Island puffer", color: "хакі / оливковий", cat: "outerwear", seg: "clothes", price: 3999, soldOut: true }
   ];
-     const PRODUCT_IMAGES = {
+
+  const PRODUCT_IMAGES = {
     1: "IMG_0465.JPEG", 2: "IMG_0466.png", 3: "IMG_0467.png", 4: "IMG_0468.png", 5: "IMG_0469.png",
     6: "IMG_0470.png", 7: "IMG_0472.png", 8: "IMG_0473.png", 9: "IMG_0474.png", 10: "IMG_0475.png",
     11: "IMG_0476.png", 12: "IMG_0477.png", 13: "IMG_0478.png", 14: "IMG_0479.png", 15: "IMG_0480.png",
@@ -1141,43 +1111,41 @@
     46: "IMG_0514.png", 47: "IMG_0515.png", 48: "IMG_0516.png", 49: "IMG_0517.png", 50: "IMG_0518.png",
     51: "IMG_0519.png", 52: "IMG_0520.png", 53: "IMG_0521.png", 54: "IMG_0522.png", 55: "IMG_0523.png",
     56: "IMG_0524.png", 57: "IMG_0525.png", 58: "IMG_0526.png", 59: "IMG_0527.png", 60: "IMG_0528.png",
-    61: "IMG_0529.png", 62: "IMG_0530.PNG", 63: "IMG_0532.png", 64: "IMG_0533.png", 65: "IMG_0534.png",
-    66: "IMG_0535.png", 67: "IMG_0536.png", 68: "IMG_0537.png", 69: "IMG_0538.png", 70: "IMG_0539.png",
-    71: "IMG_0540.png", 72: "IMG_0541.png", 73: "IMG_0542.png", 74: "IMG_0543.png", 75: "IMG_0544.png",
-    76: "IMG_0545.png", 77: "IMG_0546.png", 78: "IMG_0547.png", 79: "IMG_0548.png", 80: "IMG_0549.png",
-    81: "IMG_0550.png", 82: "IMG_0551.png", 83: "IMG_0552.png", 84: "IMG_0553.png", 85: "IMG_0554.png",
-    86: "IMG_0555.png", 87: "IMG_0556.png", 88: "IMG_0557.png", 89: "IMG_0559.png", 90: "IMG_0560.png",
-    91: "IMG_0561.png", 92: "IMG_0562.png", 93: "IMG_0563.png", 94: "IMG_0564.png", 95: "IMG_0565.png",
-    96: "IMG_0566.png", 97: "IMG_0567.png", 98: "IMG_0568.png", 99: "IMG_0569.png", 100: "IMG_0570.png",
-    101: "IMG_0571.png", 102: "IMG_0573.png", 103: "IMG_0574.png", 104: "IMG_0575.png", 105: "IMG_0576.png",
-    106: "IMG_0578.png", 107: "IMG_0579.png", 108: "IMG_0580.png", 109: "IMG_0581.png", 110: "IMG_0582.png",
-    111: "IMG_0583.png", 112: "IMG_0584.png", 113: "IMG_0585.png", 114: "IMG_0586.png", 115: "IMG_0587.png",
-    116: "IMG_0588.png", 117: "IMG_0589.png", 118: "IMG_0590.png", 119: "IMG_0591.png", 120: "IMG_0592.png",
-    121: "IMG_0593.png", 122: "IMG_0594.png", 123: "IMG_0595.png", 124: "IMG_0596.png", 125: "IMG_0597.png",
-    126: "IMG_0598.png", 127: "IMG_0599.png", 128: "IMG_0601.png", 129: "IMG_0602.png", 130: "IMG_0603.png",
-    131: "IMG_0604.png", 132: "IMG_0605.png", 133: "IMG_0606.png", 134: "IMG_0607.png", 135: "IMG_0608.png",
-    136: "IMG_0609.png", 137: "IMG_0610.png", 138: "IMG_0611.png", 139: "IMG_0612.png", 140: "IMG_0613.png",
-    141: "IMG_0614.png", 142: "IMG_0615.png", 143: "IMG_0616.png", 144: "IMG_0617.png", 145: "IMG_0618.png",
-    146: "IMG_0619.png", 147: "IMG_0620.png", 148: "IMG_0621.png", 149: "IMG_0622.png", 150: "IMG_0623.png",
-    151: "IMG_0624.png", 152: "IMG_0625.png", 153: "IMG_0626.png", 154: "IMG_0627.png", 155: "IMG_0628.png",
-    156: "IMG_0629.png", 157: "IMG_0630.png", 158: "IMG_0631.png", 159: "IMG_0632.png", 160: "IMG_0633.png",
-    161: "IMG_0634.png", 162: "IMG_0635.png", 163: "IMG_0636.png", 164: "IMG_0638.png", 165: "IMG_0639.png",
-    166: "IMG_0640.png", 167: "IMG_0641.png", 168: "IMG_0642.png", 169: "IMG_0643.png", 170: "IMG_0644.png",
-    171: "IMG_0645.png", 172: "IMG_0646.png", 173: "IMG_0647.png", 174: "IMG_0648.png", 175: "IMG_0649.png",
-    176: "IMG_0650.png", 177: "IMG_0651.png", 178: "IMG_0654.png", 179: "IMG_0655.png", 180: "IMG_0656.png",
-    181: "IMG_0657.png", 182: "IMG_0658.png", 183: "IMG_0659.png", 184: "IMG_0660.png", 185: "IMG_0661.png",
-    186: "IMG_0662.png", 187: "IMG_0663.png", 188: "IMG_0664.png", 189: "IMG_0665.png", 190: "IMG_0666.png",
-    191: "IMG_0667.png", 192: "IMG_0668.png", 193: "IMG_0669.png", 194: "IMG_0670.png", 195: "IMG_0671.png",
-    196: "IMG_0672.png", 197: "IMG_0673.png", 198: "IMG_0674.png", 199: "IMG_0675.png", 200: "IMG_0676.png",
-    201: "IMG_0677.png", 202: "IMG_0678.png", 203: "IMG_0679.png", 204: "IMG_0680.png", 205: "IMG_0681.png",
-    206: "IMG_0682.png", 207: "IMG_0937.png", 208: "IMG_0938.png", 209: "IMG_0939.png", 210: "IMG_0940.png",
-    211: "IMG_0941.png", 212: "IMG_0942.png", 213: "IMG_0958.png", 214: "IMG_0959.png", 215: "IMG_0960.png",
-    216: "IMG_0961.png", 217: "IMG_0962.png", 218: "IMG_0963.png", 219: "IMG_0964.png", 220: "IMG_0965.png"
+    61: "IMG_0529.png", 62: "IMG_0530.PNG", 63: "IMG_0531.png", 64: "IMG_0532.png", 65: "IMG_0533.png",
+    66: "IMG_0534.png", 67: "IMG_0535.png", 68: "IMG_0536.png", 69: "IMG_0537.png", 70: "IMG_0538.png",
+    71: "IMG_0539.png", 72: "IMG_0540.png", 73: "IMG_0541.png", 74: "IMG_0542.png", 75: "IMG_0543.png",
+    76: "IMG_0544.png", 77: "IMG_0545.png", 78: "IMG_0546.png", 79: "IMG_0547.png", 80: "IMG_0548.png",
+    81: "IMG_0549.png", 82: "IMG_0550.png", 83: "IMG_0551.png", 84: "IMG_0552.png", 85: "IMG_0553.png",
+    86: "IMG_0554.png", 87: "IMG_0555.png", 88: "IMG_0556.png", 89: "IMG_0557.png", 90: "IMG_0559.png",
+    91: "IMG_0560.png", 92: "IMG_0561.png", 93: "IMG_0562.png", 94: "IMG_0563.png", 95: "IMG_0564.png",
+    96: "IMG_0565.png", 97: "IMG_0566.png", 98: "IMG_0567.png", 99: "IMG_0568.png", 100: "IMG_0569.png",
+    101: "IMG_0570.png", 102: "IMG_0571.png", 103: "IMG_0573.png", 104: "IMG_0574.png", 105: "IMG_0575.png",
+    106: "IMG_0576.png", 107: "IMG_0578.png", 108: "IMG_0579.png", 109: "IMG_0580.png", 110: "IMG_0581.png",
+    111: "IMG_0582.png", 112: "IMG_0583.png", 113: "IMG_0584.png", 114: "IMG_0585.png", 115: "IMG_0586.png",
+    116: "IMG_0587.png", 117: "IMG_0588.png", 118: "IMG_0589.png", 119: "IMG_0590.png", 120: "IMG_0591.png",
+    121: "IMG_0592.png", 122: "IMG_0593.png", 123: "IMG_0594.png", 124: "IMG_0595.png", 125: "IMG_0596.png",
+    126: "IMG_0597.png", 127: "IMG_0598.png", 128: "IMG_0599.png", 129: "IMG_0601.png", 130: "IMG_0602.png",
+    131: "IMG_0603.png", 132: "IMG_0604.png", 133: "IMG_0605.png", 134: "IMG_0606.png", 135: "IMG_0607.png",
+    136: "IMG_0608.png", 137: "IMG_0609.png", 138: "IMG_0610.png", 139: "IMG_0611.png", 140: "IMG_0612.png",
+    141: "IMG_0613.png", 142: "IMG_0614.png", 143: "IMG_0615.png", 144: "IMG_0616.png", 145: "IMG_0617.png",
+    146: "IMG_0618.png", 147: "IMG_0619.png", 148: "IMG_0620.png", 149: "IMG_0621.png", 150: "IMG_0622.png",
+    151: "IMG_0623.png", 152: "IMG_0624.png", 153: "IMG_0625.png", 154: "IMG_0626.png", 155: "IMG_0627.png",
+    156: "IMG_0628.png", 157: "IMG_0629.png", 158: "IMG_0630.png", 159: "IMG_0631.png", 160: "IMG_0632.png",
+    161: "IMG_0633.png", 162: "IMG_0634.png", 163: "IMG_0635.png", 164: "IMG_0636.png", 165: "IMG_0638.png",
+    166: "IMG_0639.png", 167: "IMG_0640.png", 168: "IMG_0641.png", 169: "IMG_0642.png", 170: "IMG_0643.png",
+    171: "IMG_0644.png", 172: "IMG_0645.png", 173: "IMG_0646.png", 174: "IMG_0647.png", 175: "IMG_0648.png",
+    176: "IMG_0649.png", 177: "IMG_0650.png", 178: "IMG_0651.png", 179: "IMG_0654.png", 180: "IMG_0655.png",
+    181: "IMG_0656.png", 182: "IMG_0657.png", 183: "IMG_0658.png", 184: "IMG_0659.png", 185: "IMG_0660.png",
+    186: "IMG_0661.png", 187: "IMG_0662.png", 188: "IMG_0663.png", 189: "IMG_0664.png", 190: "IMG_0665.png",
+    191: "IMG_0666.png", 192: "IMG_0667.png", 193: "IMG_0668.png", 194: "IMG_0669.png", 195: "IMG_0670.png",
+    196: "IMG_0671.png", 197: "IMG_0672.png", 198: "IMG_0673.png", 199: "IMG_0674.png", 200: "IMG_0675.png",
+    201: "IMG_0676.png", 202: "IMG_0677.png", 203: "IMG_0678.png", 204: "IMG_0679.png", 205: "IMG_0680.png",
+    206: "IMG_0681.png", 207: "IMG_0682.png", 208: "IMG_0937.png", 209: "IMG_0938.png", 210: "IMG_0939.png",
+    211: "IMG_0940.png", 212: "IMG_0941.png", 213: "IMG_0942.png", 214: "IMG_0958.png", 215: "IMG_0959.png",
+    216: "IMG_0960.png", 217: "IMG_0961.png", 218: "IMG_0962.png", 219: "IMG_0963.png", 220: "IMG_0964.png",
+    221: "IMG_0965.png"
   };
-  
-  
 
-  // Автопідбір правильного розширення та регістру файлу без 404 і зайвих запитів
   const RESOLVED_IMG_CACHE = (() => {
     try { return JSON.parse(sessionStorage.getItem("rs_resolved_imgs") || "{}"); } catch { return {}; }
   })();
